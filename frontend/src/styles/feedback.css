@@ -1,0 +1,135 @@
+/* Alerts (.al), status chip (.s), icon box (.ei), dialogs (.ov/.dl) and the error pages. */
+.al {
+  padding: 12px 16px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--canvas);
+}
+
+.al.er {
+  background: var(--err-soft);
+  color: var(--err-ink);
+}
+
+.al.wa {
+  background: var(--clay);
+  color: var(--clay-ink);
+}
+
+.s {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.s i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.s.n {
+  background: var(--sand);
+  color: var(--sand-ink);
+}
+
+.s.n i {
+  background: var(--sand-dot);
+}
+
+.ei {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--olive-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.et {
+  margin: 0;
+  font-size: var(--fs-empty-title);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--forest);
+}
+
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dl {
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  width: 440px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-pop);
+}
+
+.dl-title {
+  font-size: 20px;
+}
+
+.dl-actions {
+  justify-content: flex-end;
+  margin-top: 10px;
+  gap: 20px;
+}
+
+.err {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+.err-top {
+  padding: 0 64px;
+}
+
+.ec {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 56px 40px;
+  margin: auto;
+  max-width: 520px;
+}
+
+.err-body {
+  padding-left: 64px;
+}
+
+.err-code {
+  font-size: 72px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--forest);
+}
+
+.err-actions {
+  margin-top: 6px;
+}

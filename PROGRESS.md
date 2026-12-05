@@ -13,7 +13,7 @@ The team works one person at a time. This file is committed together with the co
 | # | Module | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Status | Last touched |
 | --- | --- | --- | --- | --- |
 | F0 | 11 | Project setup, database and storage | Done | 2026-12-05 Ayan |
-| F1 | 1 | Login, logout, sessions, role routing | Not started | |
+| F1 | 1 | Login, logout, sessions, role routing | In progress (landing on PAT-01/PAT-02 waits for F7) | 2026-12-05 Ayan |
 | F2 | 1 | Registration and email verification | Not started | |
 | F3 | 1 | Password reset and change password | Not started | |
 | F4 | 1 | Profiles | Not started | |
@@ -57,6 +57,20 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-05 (PKT) · Ayan · F1 and Auth emails
+
+**Asked:** start the next step (F1) and give the verification and reset emails proper ADDS branding in the designed layout, without filler text.
+**Done:**
+- Decisions recorded (`docs/DECISIONS.md`): Ayan builds F1; F1 builds the app frame; unverified-email message; D15 Gmail SMTP sender "ADDS"; logo in a public `brand` bucket; templates applied by script; two extra lines in emails.
+- Auth emails (applied to Supabase; site URL set to `FRONTEND_ORIGIN` so the links open the React app; test signup and reset emails sent to the team inbox alias and accepted by Gmail SMTP): `backend/app/email_templates/layout.html` (NTF-28 layout, table-based for email clients, copy from the ntf-EmailsPatient board) and `app/scripts/apply_auth_emails.py` (uploads the logo PNG to the public `brand` bucket, applies the "Verify your email" and "Reset your password" templates and the Gmail SMTP sender through the Supabase Management API).
+- Backend: `services/account_service.py` (`check_account_status`: PENDING, REJECTED, BLOCKED refused with their own codes); `api/deps.py` (`active_user`, `require_role`); `GET /me` refuses non-active accounts; token check allows 30 s clock leeway (fixed intermittent 401s on fresh tokens).
+- Frontend: Supabase client with "Remember me" (localStorage vs sessionStorage); API client that signs out when the backend ends the session; `AuthProvider`; sign-in flow of sequence 5.4.1; LoginPage wired with the AUTH-02 to AUTH-06, AUTH-23 and unverified alerts; AdminLoginPage (AUTH-07); LoggedOutPage (AUTH-22); AccessDeniedPage (ERR-02); `RequireAuth` (login then back to the asked page; other role's page shows ERR-02); app frame (sidebar with the Phase 1 items, top bar breadcrumb, user card, log out dialog); idle timer with ERR-19 warning and timeout (`VITE_SESSION_TIMEOUT_MINUTES`, `VITE_SESSION_WARNING_MINUTES`); dashboard pages with their header only (F7 fills them).
+**Verified by Claude Code:** with temporary Supabase accounts (active patient and doctor, pending, rejected, blocked, unverified; deleted afterwards). API: `/me` 200 for active, 403 `ACCOUNT_PENDING`/`ACCOUNT_REJECTED`/`ACCOUNT_BLOCKED`, 401 without or with a bad token; role routes (test-only app outside the repo) 200 for the own role and 403 for the others; blocking a signed-in user makes the same token fail on the next request, re-activating restores it. Playwright: each login state shows its alert (and drops the register line as the boards do); patient, doctor and admin land on their dashboards; admin via main login and admin console; patient refused at the admin console with the neutral error; signed-out `/doctor/patients` goes to login and back after it; patient opening `/admin` sees ERR-02; logout dialog cancel and confirm, AUTH-22, session cleared; blocked while signed in goes to login with the blocked alert; "Remember me" keeps the session over a reload; idle warning counts down, ignores mouse moves, "Stay logged in" resets, timeout shows AUTH-23; rate limit (35 attempts) shows AUTH-06. Pixel diffs against the boards: auth-LoginInvalid, auth-LoginLocked, auth-AdminLogin, auth-LoggedOut, err-403 match (only anti-aliasing and the test email text differ); sidebar matches pat-Navigation minus the hidden items; dialogs match cmp-Dialogs1 and err-SessionWarning; emails rendered locally match ntf-EmailsPatient (plus the two agreed lines) and fit a phone width. Real emails: Supabase read-back shows Gmail SMTP, sender "ADDS", both subjects and templates; logo public; `mri-scans` still private; signup and reset to `<team gmail>+addstest` returned 200 (temporary user deleted). Not checked: how the emails look in the Gmail inbox (Claude Code cannot open it). All test files deleted.
+**Decisions:** see above; AUTH-06 keeps Supabase's limit and the board text (Ayan, 5 Dec 2026).
+**Plan check:** F1 ticked: login and remember me; admin console; pending, rejected, blocked and unverified; AUTH-06; protected URL and ERR-02 with API 403; logout and idle timeout; blocked session. Open: landing on PAT-01 or PAT-02 (dashboard content and the "new user" choice come with F7).
+**Git:** not committed.
+**Next:** Ayan tests F1 by hand; then commit; then F7 dashboards (Yahya per D14) or F5 (Ayan).
 
 ### 2026-12-05 (PKT) · Ayan · F0
 

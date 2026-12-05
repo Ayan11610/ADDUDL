@@ -40,6 +40,7 @@ alembic upgrade head                      # creates the Phase 1 tables
 python -m app.scripts.setup_storage       # creates the private mri-scans bucket
 python -m app.scripts.seed_admin          # creates the first admin from .env
 python -m app.scripts.seed_questionnaire  # seeds the screening questionnaire (placeholder until D1)
+python -m app.scripts.apply_auth_emails   # ADDS verification and reset emails, Gmail sender (needs SMTP_* and SUPABASE_ACCESS_TOKEN)
 ```
 
 Run the API (http://localhost:8000, check http://localhost:8000/health):

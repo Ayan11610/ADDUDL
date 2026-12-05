@@ -54,6 +54,22 @@ a {
   align-items: center;
 }
 
+.ic {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.ic.b {
+  width: 24px;
+  height: 24px;
+}
+
 .mu {
   color: var(--text-muted);
 }

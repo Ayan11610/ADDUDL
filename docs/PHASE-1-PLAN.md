@@ -98,21 +98,21 @@ Needs: Supabase project URL, anon key, service role key and database connection 
 
 ## F1 Login, logout, sessions, role routing (module 1)
 UC-01, SFR-002, sequence 5.4.1, state machine 5.5. Boards: `auth-Login`, `auth-LoginInvalid`, `auth-LoginPending`, `auth-LoginRejected`, `auth-LoginBlocked`, `auth-LoginLocked`, `auth-AdminLogin`, `auth-LoggedOut`, `auth-SessionExpired`, `err-SessionWarning`, `err-401`, `err-403`.
-- [ ] Login with email and password, "Remember me", one neutral error for wrong credentials (AUTH-02). The board has no role selector: the backend identifies the role (UC-01 step 4).
-- [ ] Admin console login (AUTH-07) is separate; only `ADMIN` accounts get in through it, and patients and doctors get in only through the main login.
-- [ ] `PENDING` doctors see AUTH-03, `REJECTED` doctors AUTH-04, `BLOCKED` users AUTH-05 (generic text: no reason or date is stored). Unverified emails are refused with the verify-email message.
-- [ ] Supabase rate-limiting shows AUTH-06.
+- [x] Login with email and password, "Remember me", one neutral error for wrong credentials (AUTH-02). The board has no role selector: the backend identifies the role (UC-01 step 4).
+- [x] Admin console login (AUTH-07) is separate; only `ADMIN` accounts get in through it, and patients and doctors get in only through the main login.
+- [x] `PENDING` doctors see AUTH-03, `REJECTED` doctors AUTH-04, `BLOCKED` users AUTH-05 (generic text: no reason or date is stored). Unverified emails are refused with the verify-email message.
+- [x] Supabase rate-limiting shows AUTH-06.
 - [ ] Patients land on PAT-01 (or PAT-02 when new), doctors on DOC-01, admins on ADM-01.
-- [ ] Signed-out users who open a protected URL go to login, then back to that URL; a user opening another role's URL sees ERR-02 and the API returns 403.
-- [ ] Logout asks first (CMP: Log out), ends the Supabase session and shows AUTH-22. After 28 idle minutes ERR-19 warns; after 30 the session ends with AUTH-23.
-- [ ] A blocked user's current session stops working on their next request (backend checks `account_status` every time).
+- [x] Signed-out users who open a protected URL go to login, then back to that URL; a user opening another role's URL sees ERR-02 and the API returns 403.
+- [x] Logout asks first (CMP: Log out), ends the Supabase session and shows AUTH-22. After 28 idle minutes ERR-19 warns; after 30 the session ends with AUTH-23.
+- [x] A blocked user's current session stops working on their next request (backend checks `account_status` every time).
 
 **Claude Code verifies:**
 - **API:** each account status, missing and expired tokens (401), another role's routes (403), a blocked user's token rejected.
 - **Playwright:** logs in as each role and lands on the right dashboard; wrong password; pending, rejected and blocked accounts; admin console login with a patient account; protected URL then return after login; another role's URL (ERR-02); idle warning and timeout; logout dialog; compares every screen and state with its PNG.
 
 ## F2 Registration and email verification (module 1)
-UC-02, SFR-001, sequence 5.4.2. Boards: `auth-RegisterRole`, `auth-RegisterPatient`, `auth-RegisterPatient2`, `auth-RegisterDoctor`, `auth-RegisterDoctor2`, `auth-RegisterErrors`, `auth-RegisterDuplicate`, `auth-RegisterSuccess`, `auth-DoctorSubmitted`, `auth-VerifyEmail`, `auth-EmailVerified`, `auth-LinkExpired`, `ntf-EmailBase`, `ntf-EmailsPatient`; onboarding boards only if D16 says so. Depends on: D3, D15, D16.
+UC-02, SFR-001, sequence 5.4.2. Boards: `auth-RegisterRole`, `auth-RegisterPatient`, `auth-RegisterPatient2`, `auth-RegisterDoctor`, `auth-RegisterDoctor2`, `auth-RegisterErrors`, `auth-RegisterDuplicate`, `auth-RegisterSuccess`, `auth-DoctorSubmitted`, `auth-VerifyEmail`, `auth-EmailVerified`, `auth-LinkExpired`, `ntf-EmailBase`, `ntf-EmailsPatient`; onboarding boards only if D16 says so. Depends on: D3, D15 (decided 5 Dec 2026), D16.
 - [ ] Choose account type (AUTH-08), then two steps for patients and doctors with only the ERD's fields (D3).
 - [ ] Password rule "8+ characters" (and "1 number" as AUTH-19 shows); missing-field and format errors (AUTH-11); an existing email shows AUTH-12.
 - [ ] Supabase sends the verification email in the NTF-28 layout; AUTH-15, AUTH-16a, AUTH-16b.

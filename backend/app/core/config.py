@@ -18,10 +18,22 @@ class Settings(BaseSettings):
     admin_password: str = ""
     admin_access_level: str = "FULL"
 
+    # Auth emails (D15): Gmail SMTP, applied to Supabase by app/scripts/apply_auth_emails.py
+    supabase_access_token: str = ""
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 465
+    smtp_user: str = ""
+    smtp_pass: str = ""
+    smtp_sender_name: str = "ADDS"
+
     @property
     def sqlalchemy_url(self) -> str:
         # Supabase gives a plain postgresql:// URI; SQLAlchemy needs the psycopg 3 driver named.
         return self.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+
+    @property
+    def project_ref(self) -> str:
+        return self.supabase_url.split("//", 1)[1].split(".", 1)[0]
 
     @property
     def auth_issuer(self) -> str:

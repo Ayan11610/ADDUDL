@@ -19,11 +19,20 @@ This file records what the team has decided and what is still open. Where a deci
 | D10 | Upload page states with no design: the gate message, and the data consent dialog (CMP-14) | Gate: use the empty-state pattern (ERR-17) with the reason ("Take the screening first" or "Your latest screening did not recommend an MRI") and one action (Start screening / Book a doctor). Consent: show CMP-14 before the first upload with nothing stored (no ERD field), or leave it out. | Gate as described; leave the consent dialog out (it would store nothing and its "research" option is not in the SRDS). Claude Code shows a screenshot of the gate state for approval before finishing F9. | None | F9 |
 | D11 | Who counts as a doctor's patient (DOC-10, doctor uploads, viewing scans) | Patients with any appointment with that doctor (`PENDING` or `CONFIRMED`), or only `CONFIRMED` | `CONFIRMED` only, so a doctor sees records after accepting the patient | None | F9, F10, F13 |
 | D12 | How AD appears in results and reports under dataset Option B (`docs/DATASET.md`) | Its own label, or reported as the most advanced stage | Decide in the 8th semester | Deviation noted in the final report | 8th |
-| D15 | Email sender for Supabase Auth (verification and reset emails) | Supabase's built-in sender (low hourly limit, fine for development), or custom SMTP such as Gmail with an app password | Built-in for development, Gmail SMTP before the demo | None | F2, F3 |
 | D16 | First-login onboarding (AUTH-24, AUTH-25) | The sage onboarding boards only hold data the ERD does not store (patient: emergency contact, preferred doctor, email reminders; doctor: clinic hours, slot length, new case alerts). A: no onboarding; first login goes straight to the dashboard (PAT-02 already guides a new patient). B: show the doctor board with the fixed clinic hours read-only and skip the patient one. | A | None | F2 |
 | D17 | Text of the Disclaimer, Privacy and Terms pages | The boards hold placeholder clauses ("Short clause text."). The team writes the text, or Claude Code drafts it from the SRDS (4.2.1.3 decision support, 4.3 security and privacy) for the team to approve. | Claude Code drafts from the SRDS; the team approves before F14 is marked done | None | F14 |
 
 ## Decided
+
+### Decisions for F1 and the Auth emails, 5 Dec 2026 (decided by Ayan)
+- **F1 is built by Ayan** (D14 gave it to Muhammad Yahya; the rest of D14 is unchanged).
+- **Landing after login:** F1 builds the app frame (sidebar with the Phase 1 items of PAT-03, DOC-03 and ADM-02, top bar, user card with log out). Each dashboard shows only its header until F7.
+- **Unverified email at login** (no board): the login alert in the AUTH-02 style with "Verify your email first. Check your inbox."
+- **D15 Email sender:** Gmail SMTP from a team Gmail account with an app password; sender name "ADDS".
+- **Logo in emails:** a public Storage bucket `brand` that holds only the logo PNG (email clients block SVG and inline images). The `mri-scans` bucket stays private.
+- **Auth email templates** (NTF-28 layout: "Verify your email" and the password reset) live in the repository and are applied, with the SMTP settings, by a script through the Supabase Management API (`SUPABASE_ACCESS_TOKEN` in `backend/.env`).
+- **AUTH-06:** only Supabase's own sign-in rate limit; no app lockout. The board text "Too many attempts. Try in 15 min." stays.
+- **Two lines added under the email button:** a plain link for when the button does not work, and "If you did not ask for this, you can ignore this email."
 
 ### Decisions for F0, 5 Dec 2026 (decided by Ayan)
 - **D13 Display IDs:** designed formats with a counter per type: `P-` patient, `D-` doctor, `ADM-` admin, `A-` scan, `SC-` screening, `AP-` appointment (for example `P-1042`). `user_id` stays the Supabase Auth UUID.

@@ -1,4 +1,4 @@
-/* Buttons (.btn): quiet by default; .bp primary, .bt text, .bk block. */
+/* Buttons (.btn): quiet by default; .bp primary, .bt text, .bi icon, .bk block. */
 .btn {
   height: var(--h-button);
   padding: 0 16px;
@@ -43,7 +43,16 @@
   border-color: transparent;
 }
 
+.bi {
+  width: var(--h-button);
+  padding: 0;
+}
+
 .bk {
   width: 100%;
   height: var(--h-button-block);
+}
+
+.btn:disabled {
+  cursor: default;
 }

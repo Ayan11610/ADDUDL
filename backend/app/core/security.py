@@ -10,6 +10,9 @@ from app.core.errors import ApiError
 
 _settings = get_settings()
 _jwks = jwt.PyJWKClient(f"{_settings.auth_issuer}/.well-known/jwks.json", cache_keys=True)
+# Supabase stamps "iat" in whole seconds, so a fresh token can look issued slightly in the future
+# when the two clocks differ by a fraction of a second; a small tolerance avoids false 401s.
+CLOCK_LEEWAY_SECONDS = 30
 
 
 def verify_access_token(token: str) -> dict:
@@ -22,6 +25,7 @@ def verify_access_token(token: str) -> dict:
             algorithms=["ES256", "RS256"],
             audience="authenticated",
             issuer=_settings.auth_issuer,
+            leeway=CLOCK_LEEWAY_SECONDS,
         )
     except jwt.PyJWTError as exc:
         raise ApiError(401, "INVALID_TOKEN", "Your session is not valid. Please log in again.") from exc

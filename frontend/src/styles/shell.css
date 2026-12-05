@@ -1,0 +1,150 @@
+/* Portal layout (pat/doc/adm boards): sidebar on the page colour, main panel with top bar and
+   content. The boards' fixed 1440 x 900 frame becomes the full browser window. */
+.app {
+  height: 100vh;
+  display: flex;
+  background: var(--page);
+}
+
+.sb {
+  width: var(--w-sidebar);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 14px 16px;
+  gap: 2px;
+  flex: none;
+  overflow-y: auto;
+}
+
+.sb .lg {
+  padding: 4px 12px 22px;
+}
+
+.sb-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nh {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-subtle);
+  padding: 16px 12px 6px;
+  letter-spacing: 0.02em;
+}
+
+.ni {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-control);
+  color: var(--olive);
+  text-decoration: none;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ni:hover {
+  background: rgba(35, 55, 80, 0.05);
+  color: var(--forest);
+}
+
+.ni.on {
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+.sbf {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.sbf b {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.sbf small {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+.sbf-out {
+  margin-left: auto;
+}
+
+.av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  flex: none;
+}
+
+.mn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 10px 10px 10px 0;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+.tb {
+  height: var(--h-topbar);
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  gap: 12px;
+  flex: none;
+  background: var(--surface);
+}
+
+.ctx {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.ctx b {
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.ct {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--canvas);
+}
+
+.hd {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
