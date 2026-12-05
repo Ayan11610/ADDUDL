@@ -38,6 +38,15 @@
   flex: none;
 }
 
+.s.g {
+  background: var(--cream);
+  color: var(--text);
+}
+
+.s.g i {
+  background: var(--text-subtle);
+}
+
 .s.n {
   background: var(--sand);
   color: var(--sand-ink);
@@ -106,6 +115,21 @@
 
 .err-top {
   padding: 0 64px;
+}
+
+/* The shared EmptyState card: same surface, border and radius as the section cards. */
+.empty {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.empty .ec {
+  padding: 48px 40px;
+}
+
+.empty-actions {
+  margin-top: 8px;
 }
 
 .ec {

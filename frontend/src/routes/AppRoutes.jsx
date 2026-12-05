@@ -5,7 +5,6 @@ import AppShell from '../components/layout/AppShell.jsx';
 import AdminLoginPage from '../features/auth/AdminLoginPage.jsx';
 import EmailVerifiedPage from '../features/auth/EmailVerifiedPage.jsx';
 import ForgotPasswordPage from '../features/auth/ForgotPasswordPage.jsx';
-import LoggedOutPage from '../features/auth/LoggedOutPage.jsx';
 import LoginPage from '../features/auth/LoginPage.jsx';
 import PasswordUpdatedPage from '../features/auth/PasswordUpdatedPage.jsx';
 import RegisterDonePage from '../features/auth/RegisterDonePage.jsx';
@@ -24,6 +23,9 @@ import ApplicationPage from '../features/verifications/ApplicationPage.jsx';
 import HistoryTab from '../features/verifications/HistoryTab.jsx';
 import PendingTab from '../features/verifications/PendingTab.jsx';
 import VerificationsPage from '../features/verifications/VerificationsPage.jsx';
+import UserPage from '../features/users/UserPage.jsx';
+import UsersPage from '../features/users/UsersPage.jsx';
+import UsersTab from '../features/users/UsersTab.jsx';
 import RequireAuth from './RequireAuth.jsx';
 
 // Settings with Profile and Password tabs (patients and doctors, UC-03). Admins only view their
@@ -34,7 +36,8 @@ const settings = (
     <Route path="password" element={<PasswordTab />} />
   </Route>
 );
-// Admin pages: verifications (F5, UC-04 Verify Doctor) and the view-only account.
+// Admin pages: verifications (F5, UC-04 Verify Doctor), users (F6, UC-04 View User Details and
+// Update Account Status) and the view-only account.
 const adminPages = (
   <>
     <Route path="verifications" element={<VerificationsPage />}>
@@ -43,6 +46,11 @@ const adminPages = (
       <Route path="rejected" element={<HistoryTab key="REJECTED" status="REJECTED" />} />
     </Route>
     <Route path="verifications/:doctorId" element={<ApplicationPage />} />
+    <Route path="users" element={<UsersPage />}>
+      <Route index element={<UsersTab key="PATIENT" role="PATIENT" />} />
+      <Route path="doctors" element={<UsersTab key="DOCTOR" role="DOCTOR" />} />
+    </Route>
+    <Route path="users/:userId" element={<UserPage />} />
     <Route path="settings" element={<SettingsPage />}>
       <Route index element={<ProfileTab />} />
     </Route>
@@ -61,7 +69,6 @@ export default function AppRoutes() {
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/logged-out" element={<LoggedOutPage />} />
       <Route path="/register" element={<RegisterRolePage />} />
       <Route path="/register/done" element={<RegisterDonePage />} />
       <Route path="/register/:role" element={<RegisterPage />} />

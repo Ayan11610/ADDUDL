@@ -13,13 +13,13 @@ The team works one person at a time. This file is committed together with the co
 | # | Module | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Status | Last touched |
 | --- | --- | --- | --- | --- |
 | F0 | 11 | Project setup, database and storage | Done | 2026-12-05 Ayan |
-| F1 | 1 | Login, logout, sessions, role routing | In progress (landing on PAT-01/PAT-02 waits for F7) | 2026-12-05 Ayan |
+| F1 | 1 | Login, logout, sessions, role routing | In progress (PAT-01/PAT-02 landing now built in F7; Ayan to tick it) | 2026-12-05 Ayan |
 | F2 | 1 | Registration and email verification | In progress (ADM-03 listing now built in F5; Ayan to tick it) | 2026-12-05 Ayan |
 | F3 | 1 | Password reset and change password | Done | 2026-12-05 Muhammad Yahya |
 | F4 | 1 | Profiles | Done | 2026-12-05 Muhammad Yahya |
 | F5 | 1 | Doctor verification | Done | 2026-12-05 Muhammad Yahya |
-| F6 | 1 | User account management | Not started | |
-| F7 | 1 | Dashboards and navigation | Not started | |
+| F6 | 1 | User account management | Done | 2026-12-05 Muhammad Yahya |
+| F7 | 1 | Dashboards and navigation | In progress (Muhammad Yahya; phone layout open) | 2026-12-05 Muhammad Yahya |
 | F8 | 3 | Cognitive screening | Not started | |
 | F9 | 4 | MRI upload and validation (gated) | Not started | |
 | F10 | 4 | MRI scan list and viewer | Not started | |
@@ -58,6 +58,80 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-05 (PKT) · Muhammad Yahya · Login always opens the dashboard
+
+**Asked:** stop sending the user, after login, to the page they typed while signed out; always open the dashboard.
+**Done:** `RequireAuth` redirects to login without remembering the page; `AuthProvider.signIn` always navigates to `ROLE_HOME`; `useLogin` simplified. The previous fix's `loggedOut` flag and `landingPage` helper are removed (no longer needed). Plan F1 check line and DECISIONS updated.
+**Verified by Claude Code:** Playwright: signed out on `/admin/users`, `/patient/settings`, `/doctor/settings` → login → each role lands on its own dashboard (also when the typed page was another role's); switching doctor → patient → admin → patient in one tab lands on each dashboard; Back after logout shows no protected page. Test accounts deleted.
+**Git:** committed and pushed to main ("Add user management, dashboards and loading screen").
+**Next:** Ayan pulls; open questions: F7 phone layout (`cmp-MobileNav`).
+
+### 2026-12-05 (PKT) · Muhammad Yahya · Fix 403 after switching accounts
+
+**Asked:** why logging in after another account's logout lands on the 403 page; fix it.
+**Cause:** on logout the user was cleared before the move to the login page finished, so the page guard saw a signed-out visitor on the old page and sent them to login remembering it (`from: "/doctor"`). The next login (any role) went back to that page; for another role that is ERR-02.
+**Done:** a confirmed logout sets `loggedOut` in `AuthProvider`, and `RequireAuth` then redirects to login without remembering the page; `landingPage(role, from)` in `auth/roles.js` only returns to a remembered page inside the user's own area, otherwise the dashboard.
+**Verified by Claude Code:** Playwright, one browser tab: doctor → patient → admin → doctor → admin → patient, each landing on their own dashboard, login state empty after every logout; Back after logout shows no protected page; signed out on `/patient/settings` → patient login returns there; signed out on `/doctor/settings` → patient login lands on `/patient`. Test accounts deleted.
+**Git:** committed and pushed to main ("Add user management, dashboards and loading screen").
+**Next:** user reviews; commit.
+
+### 2026-12-05 (PKT) · Muhammad Yahya · Five changes across F1 to F7
+
+**Asked:** lock the PMDC number, put empty states in a card, remove the logged-out screen, add a branded loading screen, fix the status capsule on the admin's user page.
+**Done:**
+- PMDC: locked field on the doctor's profile edit form (`ProfileEditForm.jsx`, `.locked` in `forms.css`); backend unchanged (it already refuses `license_no`).
+- Empty states: `components/ui/EmptyState.jsx` and `.empty` card (`feedback.css`); `NoUsers.jsx` and verifications `ListState.jsx` use it.
+- Logout: `LogoutDialog` and the session warning call `logOut` from `AuthProvider` (loader, sign out, login page). `LoggedOutPage.jsx`, its route and `.auth-spaced` deleted.
+- Loader: `components/ui/LoadingScreen.jsx`, `styles/loading.css`, `lib/loading.js` (`BRAND_LOADER_MIN_MS = 1500`, 15 s timeout, network failure helpers), static copy in `index.html`. `AuthProvider` restores the session behind it with "Try again" on failure; login shows it only after Supabase accepts the credentials (`signIn` `onAccepted`); new login notice `network`. `RequireAuth` no longer waits on `loading`.
+- Capsule: `.kv > span` / `.kv > div` in `settings.css` (the chip's own span was getting the row padding).
+**Verified by Claude Code:**
+- API: `PATCH /me` with `license_no` (alone, with other fields, nested) → 422 "This field cannot be changed"; a normal edit 200; PMDC unchanged.
+- Playwright (24/24): wrong password shows the error with no loader; login loader 1.65 s then dashboard; slow `/me` (3 s) keeps it until done; login network failure shows the message on the login page; refresh shows the loader only while the session loads (no added wait); load with the network down shows the message and "Try again", which recovers; in-app navigation never shows it; logout for patient, doctor and admin keeps the confirmation, shows the loader ≥ 1.5 s, lands on login, no logged-out screen, Back shows no protected page, `/logged-out` gone; reduced motion stops the animation; PMDC locked with icon and hint; empty states in a card; Active and Blocked capsules on the user page fit their text and match the table chip height.
+- Test accounts deleted.
+**Decisions:** recorded in docs/DECISIONS.md ("Changes across F1 to F7").
+**Git:** committed and pushed to main ("Add user management, dashboards and loading screen").
+**Next:** user reviews; commit; phone layout question for F7 still open.
+
+### 2026-12-05 (PKT) · Muhammad Yahya · F7 Dashboards
+
+**Asked:** build F7 (dashboards and navigation).
+**Done:**
+- Backend: `GET /patient/dashboard`, `GET /doctor/dashboard`, `GET /admin/dashboard`, each for its own role only (`api/routes/dashboard.py`, `services/patient_dashboard_service.py`, `services/staff_dashboard_service.py`, `services/clock.py` for Pakistan dates, `schemas/dashboard.py`). No new tables or columns.
+- Frontend: `features/dashboard/` (patient PAT-01 and PAT-02, doctor DOC-01, admin ADM-01 with stat tiles, step bar, Recent activity, Upcoming / Today list, Scans per month chart, Pending verifications), `api/dashboard.js`, `styles/dashboard.css`, `--chart-bar` token (board colour of past months), neutral chip `.s.g`, icons upload and inbox, `formatDayMonth` / `monthName`.
+**Verified by Claude Code:**
+- API (28/28): 401 signed out and 403 for every other role (and a pending doctor) on all three routes; patient score, next visit, upcoming (no cancelled), activity order; new patient empty; a patient with only a request is not "new" and has no next visit; doctor today count and order, Patients = 1 (D11, the pending-only patient not counted); admin users, new this week, doctors, pending and this month's scans equal direct database counts.
+- Playwright (16/16): each dashboard with data, PAT-02 for a new patient, Review on the admin list opens the application; compared with `pat-Dashboard`, `pat-DashboardNew`, `doc-Dashboard`, `adm-Dashboard`: match apart from the 8th-semester parts and the decided tile row. Fixed while checking: the score chip had no background (`.s.g` was missing).
+- Test users, screenings, scans and appointments deleted.
+**Not done:** `cmp-MobileNav` (phone layout); asked the user.
+**Decisions:** F7 entry in docs/DECISIONS.md (D11 CONFIRMED only, PAT-02 rule, links ahead, tile row).
+**Plan check:** the five F7 criteria ticked; the phone layout is open.
+**Git:** committed and pushed to main ("Add user management, dashboards and loading screen").
+**Next:** user decides on the phone layout and commits F6 and F7; then F8 screening.
+
+### 2026-12-05 (PKT) · Muhammad Yahya · F6 User account management
+
+**Asked:** build F6, with patients and doctors kept in separate lists.
+**Done:**
+- Backend: `GET /admin/users?role=PATIENT|DOCTOR&status=&search=&page=`, `GET /admin/users/{id}`, `POST /admin/users/{id}/block`, `POST /admin/users/{id}/activate` (admin only; `api/routes/users.py`, `services/user_admin_service.py` viewUsers / viewUserDetails, `services/account_status_service.py` updateAccountStatus / setAccountStatus as in sequence 5.4.4, `schemas/users.py`). Lists patients and approved doctors only; "Last active" / "Last login" read from Supabase `auth.users.last_sign_in_at` (no new column). Block bans the user in Supabase Auth and sets BLOCKED; activate lifts the ban; if Supabase or the database fails, 502 "Couldn't update status. Try again." and the old status stays.
+- Frontend: `features/users/` (Users page with Patients and Doctors tabs, search, Status menu, table, pager, no-results state, user page with Profile and Account cards, Block confirmation, Update status dialog, failure alert), `api/users.js`, `styles/users.css`; icons search, chevron, more; `formatLastLogin`. The F5 `DoctorCell` became the shared `components/ui/NameCell.jsx`. Login maps Supabase `user_banned` to the AUTH-05 "Account blocked" notice.
+**Verified by Claude Code:**
+- API (47/47): 401 signed out and 403 for patient, doctor and pending doctor on all four routes; search by name (any case) and email; 20 per page and page 2; doctors tab holds only approved doctors; admins, pending and rejected doctors never listed (404 on their pages and on block, so an admin cannot block themselves); bad role, status or page 422; patient and doctor detail; block → BLOCKED, the user's old token refused and Supabase refuses their login (`user_banned`); activate → they log in again; repeat block or activate 409; Status filter. A forced Supabase failure gives 502 and keeps ACTIVE.
+- Playwright (29 checks, 0 fails): tabs, search, 20 rows and pager, status menu (open, Escape, choice), no results and Clear filters; a patient logged in elsewhere is blocked from "⋯" → their next page load goes to login with "Account blocked. Contact support.", and logging in shows the same; user page (P- id, profile rows, no Block while blocked), activate, "Block user?" dialog, block and activate again, the patient logs in again; doctors tab and doctor page; a forced failure shows ADM-13 and keeps Active; a patient on `/admin/users` gets the 403 page.
+- Compared with `adm-Users`, `adm-UsersNoResults`, `adm-UpdateStatus`, `adm-PatientUser`, `adm-DoctorUser`, `adm-StatusFailed`, `cmp-Dialogs1`: match apart from the decided changes (tabs, no Role column, pager) and the ERD leave-outs (Date of birth → Age, City → Medical history, Hospital, doctor phone, Deactivated, Reason).
+- 25 temporary accounts and the check files deleted. No new file over 140 lines.
+**Decisions:** recorded in docs/DECISIONS.md (F6 entry): tabs instead of a role filter, patients and approved doctors only, 20 per page, custom filter menu, Supabase ban on block.
+**Plan check:** all four F6 criteria ticked.
+**Git:** committed and pushed to main ("Add user management, dashboards and loading screen").
+**Next:** user reviews; commit F6. Then F8 screening (Yahya); Ayan F9.
+
+### 2026-12-05 (PKT) · Muhammad Yahya · F6 (decisions only)
+
+**Asked:** build F6 (user account management) next.
+**Done:** read the F6 plan, boards (`adm-Users`, `adm-UsersNoResults`, `adm-PatientUser`, `adm-DoctorUser`, `adm-UpdateStatus`, `adm-StatusFailed`, `cmp-Dialogs1`) and diagrams (use case 3.5, sequence 5.4.4, class 5.3, state machine 5.5). No code yet.
+**Decisions:** F6 built by Muhammad Yahya; list = patients + approved doctors, in separate Patients and Doctors tabs; 20 per page with Previous/Next; custom filter menu; Supabase ban on block (Muhammad Yahya, 5 Dec 2026; in docs/DECISIONS.md).
+**Git:** not committed.
+**Next:** build F6 after the go-ahead. **Ayan:** F5 and F6 are taken; start with F9.
 
 ### 2026-12-05 (PKT) · Muhammad Yahya · F5 Doctor verification
 

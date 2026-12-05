@@ -1,16 +1,29 @@
 // Holds the signed-in user. On load it restores the Supabase session and asks the backend who it
-// is; if the backend later refuses the session (blocked, expired), the user is signed out.
+// is, behind the branded loader; if the backend later refuses the session (blocked, expired), the
+// user is signed out. Login and logout also pass through the loader, for at least
+// BRAND_LOADER_MIN_MS (decided 5 Dec 2026).
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getMe } from '../api/me.js';
 import { SESSION_ENDED_EVENT } from '../api/client.js';
+import LoadingScreen from '../components/ui/LoadingScreen.jsx';
+import {
+  BRAND_LOADER_MIN_MS,
+  NETWORK_FAILURE,
+  isNetworkFailure,
+  wait,
+  withTimeout,
+} from '../lib/loading.js';
 import { AuthContext } from './authContext.js';
+import { ROLE_HOME } from './roles.js';
 import signIn from './signIn.js';
 import { supabase } from './supabase.js';
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [restoring, setRestoring] = useState(true);
+  const [failure, setFailure] = useState(null);
+  const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
 
   const signOut = useCallback(async () => {
@@ -18,18 +31,27 @@ export default function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
-  useEffect(() => {
-    supabase.auth.getSession().then(async ({ data }) => {
+  const restore = useCallback(async () => {
+    setFailure(null);
+    try {
+      const { data } = await withTimeout(supabase.auth.getSession());
       if (data.session) {
         try {
-          setUser(await getMe());
-        } catch {
+          setUser(await withTimeout(getMe()));
+        } catch (error) {
+          if (isNetworkFailure(error)) throw error;
           await signOut();
         }
       }
-      setLoading(false);
-    });
+      setRestoring(false);
+    } catch {
+      setFailure(NETWORK_FAILURE);
+    }
   }, [signOut]);
+
+  useEffect(() => {
+    restore();
+  }, [restore]);
 
   useEffect(() => {
     const endSession = (event) => {
@@ -43,18 +65,47 @@ export default function AuthProvider({ children }) {
   const value = useMemo(
     () => ({
       user,
-      loading,
       signOut,
       // After a profile update (F4) the backend returns the new account; the sidebar follows it.
       updateUser: setUser,
+      // The loader appears only once Supabase accepts the credentials, so a wrong password shows
+      // its error at once. After the loader the user always lands on their dashboard (UC-01 step 5).
       signIn: async (details) => {
-        const result = await signIn(details);
-        if (result.user) setUser(result.user);
+        let shownAt = 0;
+        const result = await signIn({
+          ...details,
+          onAccepted: () => {
+            shownAt = Date.now();
+            setBusy(true);
+          },
+        });
+        if (!result.user) {
+          setBusy(false);
+          return result;
+        }
+        await wait(BRAND_LOADER_MIN_MS - (Date.now() - shownAt));
+        navigate(ROLE_HOME[result.user.role], { replace: true });
+        setUser(result.user);
+        setBusy(false);
         return result;
       },
+      // Confirmed logout: loader, end the session, then the page guard replaces the protected
+      // page with login. Every protected route needs a user, so Back cannot show one.
+      logOut: async () => {
+        setBusy(true);
+        await Promise.all([supabase.auth.signOut({ scope: 'local' }), wait(BRAND_LOADER_MIN_MS)]);
+        setUser(null);
+        setBusy(false);
+      },
     }),
-    [user, loading, signOut],
+    [user, signOut, navigate],
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  if (restoring) return <LoadingScreen failure={failure} onRetry={restore} />;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+      {busy && <LoadingScreen />}
+    </AuthContext.Provider>
+  );
 }

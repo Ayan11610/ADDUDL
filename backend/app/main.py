@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import auth, health, me, verifications
+from app.api.routes import auth, dashboard, health, me, users, verifications
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 
@@ -20,3 +20,5 @@ app.include_router(health.router)
 app.include_router(me.router)
 app.include_router(auth.router)
 app.include_router(verifications.router)
+app.include_router(users.router)
+app.include_router(dashboard.router)

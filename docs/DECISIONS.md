@@ -16,11 +16,36 @@ This file records what the team has decided and what is still open. Where a deci
 | D5 | Reschedule (PAT-38) and the state machine, which has no "rescheduled" state | A: cancel the old appointment and create a new `PENDING` one for the new slot. B: change the date and slot of the same appointment and set it back to `PENDING`. | A: it uses only the states drawn in figure 5.5. The UI shows it as one action. | None | F12 |
 | D9 | Contact form (PUB-08) with no table to store messages | A: "Send message" opens the user's email app addressed to the support email, with the form text filled in. B: show contact details only and leave out the form. | A | None | F14 |
 | D10 | Upload page states with no design: the gate message, and the data consent dialog (CMP-14) | Gate: use the empty-state pattern (ERR-17) with the reason ("Take the screening first" or "Your latest screening did not recommend an MRI") and one action (Start screening / Book a doctor). Consent: show CMP-14 before the first upload with nothing stored (no ERD field), or leave it out. | Gate as described; leave the consent dialog out (it would store nothing and its "research" option is not in the SRDS). Claude Code shows a screenshot of the gate state for approval before finishing F9. | None | F9 |
-| D11 | Who counts as a doctor's patient (DOC-10, doctor uploads, viewing scans) | Patients with any appointment with that doctor (`PENDING` or `CONFIRMED`), or only `CONFIRMED` | `CONFIRMED` only, so a doctor sees records after accepting the patient | None | F9, F10, F13 |
 | D12 | How AD appears in results and reports under dataset Option B (`docs/DATASET.md`) | Its own label, or reported as the most advanced stage | Decide in the 8th semester | Deviation noted in the final report | 8th |
 | D17 | Text of the Disclaimer, Privacy and Terms pages | The boards hold placeholder clauses ("Short clause text."). The team writes the text, or Claude Code drafts it from the SRDS (4.2.1.3 decision support, 4.3 security and privacy) for the team to approve. | Claude Code drafts from the SRDS; the team approves before F14 is marked done | None | F14 |
 
 ## Decided
+
+### Changes across F1 to F7, 5 Dec 2026 (decided by Muhammad Yahya)
+
+- **Login always opens the role's dashboard:** a protected page opened while signed out goes to login, and after login the user lands on their dashboard, not on that page (UC-01 step 5, sequence 5.4.1). The app does not remember the page; this also stops a previous account's page carrying over to the next login.
+
+- **PMDC number is locked for doctors:** shown on the profile edit form as a locked field (canvas fill, lock icon, hint "Set at registration. It can't be changed."); the backend already refuses `license_no` in `PATCH /me` (422). Registration entry unchanged.
+- **Empty states sit in a card:** one shared `EmptyState` (icon box, line, optional actions) inside a card with the section cards' surface, border and radius. Used by Users (no results) and the Verifications tabs. Icons and wording unchanged.
+- **No logged-out screen (AUTH-22 removed):** confirming "Log out?" (sidebar or the session warning) shows the loading screen, ends the session and opens the login page. `/logged-out` and `LoggedOutPage` are deleted. Idle timeout still goes to login with "Session expired".
+- **Branded loading screen (no board):** the logo mark breathing over the page background, the wordmark and a slim progress line; still for reduced-motion users. Shown on first load and refresh (no added delay; also as static markup in `index.html` while the app downloads), after accepted credentials until the dashboard, and after confirmed logout, for at least `BRAND_LOADER_MIN_MS` (1.5 s) at login and logout. A wrong password shows its error with no loader. Network failure or a 15 s timeout: "Could not reach ADDS. Check your connection and try again." with "Try again" on load, or as a login notice.
+- **Status capsule on the admin's user page:** `.kv` rules now apply to its direct children only, so the chip keeps its own size (it was getting the row padding).
+
+### Decisions for F7, 5 Dec 2026 (decided by Muhammad Yahya)
+
+- **D11 Who counts as a doctor's patient:** a patient with at least one `CONFIRMED` appointment with that doctor. Used by the doctor dashboard's Patients tile and later by DOC-10, doctor uploads and scan access (F9, F10, F13).
+- **New patient dashboard (PAT-02):** shown while the patient has no screening, no scan and no appointment; as soon as one exists, PAT-01.
+- **Dashboard actions for features not built yet** (Start screening, Upload MRI, Book appointment / Find doctor, doctor Upload scan) are shown as on the boards and link to the routes those features will use; until each is built the link opens the "page not found" screen.
+- **Tile rows:** with the 8th-semester tiles hidden, the remaining tiles share the row equally (patient 2, doctor 2, admin 3); the first keeps the dark green style.
+
+### Decisions for F6, 5 Dec 2026 (decided by Muhammad Yahya)
+
+- **F6 is built by Muhammad Yahya** (D14 gave it to Ayan; the rest of D14 is unchanged).
+- **Who the Users list shows:** every patient and the doctors the admin has approved, Active or Blocked. Pending and rejected doctors appear only on Verifications (F5). Admins are not listed, so an admin cannot block themselves. Status filter: All, Active, Blocked.
+- **Patients and doctors are kept separate:** the Users page has two tabs, Patients and Doctors (styled like the Verifications tabs), each with its own table, search, Status filter and paging. The board's Role chip and Role column are dropped.
+- **Paging:** 20 users per page, with quiet "Previous" / "Next" buttons and "Showing 1–20 of N" under the table (no board; same button style as the boards).
+- **Filter chips open a custom menu:** a small card under the chip in the boards' card style (white, card border and radius, pop-up shadow) listing the options, the chosen one marked. No board shows it open; Claude Code shows a screenshot for approval.
+- **Blocking in Supabase:** blocking bans the user in Supabase Auth (ends their sessions and stops new logins) and sets BLOCKED; activating lifts the ban and sets ACTIVE. Their login shows AUTH-05 "Account blocked. Contact support."
 
 ### Decisions for F5, 5 Dec 2026 (decided by Muhammad Yahya)
 

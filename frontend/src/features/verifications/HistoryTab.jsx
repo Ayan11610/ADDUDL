@@ -1,6 +1,6 @@
 // Approved and Rejected tabs (adm-VerifyHistory ADM-07): doctor, decision and the admin who made
 // it (verified_by). The board's "Date" column is left out: the ERD stores no decision date.
-import DoctorCell from './DoctorCell.jsx';
+import NameCell from '../../components/ui/NameCell.jsx';
 import ListState from './ListState.jsx';
 import useApplications from './useApplications.js';
 
@@ -29,7 +29,7 @@ export default function HistoryTab({ status }) {
         <tbody>
           {applications.map((doctor) => (
             <tr key={doctor.doctor_id}>
-              <td><DoctorCell name={doctor.full_name} /></td>
+              <td><NameCell name={doctor.full_name} /></td>
               <td>
                 <span className={`s ${decision.tone}`}>
                   <i />

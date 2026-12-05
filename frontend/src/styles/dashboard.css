@@ -1,0 +1,201 @@
+/* Dashboards (pat-Dashboard, pat-DashboardNew, doc-Dashboard, adm-Dashboard): stat tiles (.st/.sc),
+   list rows (.li), the warm side card (.tint-b), the three action cards (.g3) and the scans chart.
+   Tiles share the row whatever their number (decided 5 Dec 2026). */
+.st {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.sc {
+  position: relative;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.sc:hover {
+  border-color: var(--line-control);
+}
+
+.sl {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.sv {
+  margin-top: 8px;
+  font-size: var(--fs-stat);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--forest);
+}
+
+.sc .sd {
+  margin-top: 6px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--ok);
+}
+
+.sk2 {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--olive-soft);
+  color: var(--olive);
+}
+
+.sk2.tn {
+  background: var(--tint);
+  color: var(--primary);
+}
+
+.sk2.sa {
+  background: var(--sand);
+  color: var(--sand-ink);
+}
+
+.sc.hero {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.sc.hero:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.sc.hero .sl,
+.sc.hero .sd {
+  color: var(--sage-soft);
+}
+
+.sc.hero .sv {
+  color: var(--surface);
+}
+
+.sc.hero .sk2 {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--sage-soft);
+}
+
+.li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 -10px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  font-size: var(--fs-small);
+  transition: background 0.12s;
+}
+
+.li:hover {
+  background: var(--canvas);
+}
+
+.li b {
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.li small {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+.li .x {
+  margin-left: auto;
+}
+
+.li > .ic {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--olive-soft);
+  color: var(--olive);
+}
+
+.li .time {
+  width: 44px;
+}
+
+.sec.tint-b {
+  background: var(--cream);
+  border-color: var(--cream-line);
+}
+
+.tint-b .li:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.sh a {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.sh a:hover {
+  background: var(--tint);
+}
+
+.g3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.action-card .ei {
+  margin-bottom: 14px;
+}
+
+.action-card .row {
+  margin-top: 14px;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 220px;
+  padding: 10px 0 10px;
+}
+
+.chart div {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+.chart i {
+  width: 72%;
+  border-radius: 8px;
+  background: var(--chart-bar);
+}
+
+.chart div:last-child i {
+  background: var(--primary);
+}

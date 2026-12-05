@@ -10,7 +10,7 @@ function formatTime(seconds) {
 }
 
 export default function SessionTimeout() {
-  const { signOut } = useAuth();
+  const { signOut, logOut } = useAuth();
   const navigate = useNavigate();
 
   // Navigate before signing out, so the page guard does not redirect first (see LogoutDialog).
@@ -21,11 +21,6 @@ export default function SessionTimeout() {
 
   const { warning, secondsLeft, stay } = useIdleTimer(expire);
   if (!warning) return null;
-
-  const logOut = () => {
-    navigate('/logged-out', { replace: true });
-    signOut();
-  };
 
   return (
     <Dialog title="Session expiring" text={`Logging out in ${formatTime(secondsLeft)}`}>

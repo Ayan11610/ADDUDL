@@ -62,7 +62,7 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | `auth-EmailVerified` | AUTH-16a · Email verified | M1 | 7th | F2 |  |
 | `auth-Forgot` | AUTH-17 · Forgot password | M1 | 7th | F3 |  |
 | `auth-LinkExpired` | AUTH-16b · Verification link expired | M1 | 7th | F2 |  |
-| `auth-LoggedOut` | AUTH-22 · Logged out | M1 | 7th | F1 |  |
+| `auth-LoggedOut` | AUTH-22 · Logged out | M1 | 7th | F1 | Not built: removed 5 Dec 2026; logout goes through the loading screen to the login page |
 | `auth-OnboardDoctor` | AUTH-25 · First-login onboarding · doctor | M1 | Ask | F2 | Clinic hours and slot length are fixed (D4); new case alerts are notifications (not built): D16 |
 | `auth-OnboardPatient` | AUTH-24 · First-login onboarding · patient | M1 | Ask | F2 | Every field is outside the ERD (emergency contact, preferred doctor, reminders): D16 |
 | `auth-Reset` | AUTH-19 · Reset password | M1 | 7th | F3 |  |
@@ -78,7 +78,7 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | --- | --- | --- | --- | --- | --- |
 | `err-ScreeningService` | ERR-07 · Screening service unavailable | M3 | 7th | F8 | UC-05 exception: responses stored, evaluation deferred |
 | `pat-Dashboard` | PAT-01 · Patient dashboard | M1 | 7th | F7 | Phase 1: step bar (screening, MRI upload done/pending; later steps not started), Screening score and Next visit tiles, Upcoming list, recent activity from screenings, uploads and appointments. Latest result and Confidence tiles and AI rows are 8th |
-| `pat-DashboardNew` | PAT-02 · Dashboard · new user | M1 | 7th | F7 |  |
+| `pat-DashboardNew` | PAT-02 · Dashboard · new user | M1 | 7th | F7 | Shown while the patient has no screening, scan or appointment (decided 5 Dec 2026) |
 | `pat-Navigation` | PAT-03 · Navigation | M1 | 7th | F7 | Phase 1 items: Dashboard, Screening, MRI scans, Appointments, Settings. Hide Results, Reports, History, Feedback (8th) and the notifications panel (not built) |
 | `pat-Question` | PAT-05 · Screening · question | M3 | 7th | F8 | Question count, answers and scoring: D1 |
 | `pat-QuestionIncomplete` | PAT-06 · Screening · unanswered questions | M3 | 7th | F8 | Question count, answers and scoring: D1 |
@@ -165,7 +165,7 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | `doc-Availability` | DOC-08 · Manage availability | – | Not built | – | Fixed clinic hours (D4) |
 | `doc-Calendar` | DOC-05 · Appointments calendar | M2 | 7th | F12 | Week view of the doctor's appointments. "Availability" button not built (fixed clinic hours) |
 | `doc-CaseReview` | DOC-14 · Case review workspace | M9 | 8th | – | UC-09 |
-| `doc-Dashboard` | DOC-01 · Doctor dashboard | M1 | 7th | F7 | Phase 1: Today's appointments and Patients tiles, Today list. Pending reviews, Reports this week and the review queue are 8th. "Type" in the Today list not in the ERD, left out |
+| `doc-Dashboard` | DOC-01 · Doctor dashboard | M1 | 7th | F7 | Phase 1: Today's appointments and Patients tiles, Today list. Pending reviews, Reports this week and the review queue are 8th. "Type" in the Today list not in the ERD, left out. Today = PENDING ("Requested") and CONFIRMED appointments; with the review queue gone the Today card spans the width. Patients = D11 |
 | `doc-Explain` | DOC-24 · Explainability viewer · side by side | M8 | 8th | – |  |
 | `doc-Navigation` | DOC-03 · Navigation | M1 | 7th | F7 | Phase 1 items: Dashboard, Appointments, Patients, MRI scans, Settings. Hide Review queue and Reports (8th). Quick actions: Upload scan only (New report is 8th, Availability not built) |
 | `doc-NoAnalysis` | DOC-15 · Case · no analysis available | M9 | 8th | – | UC-09 |
@@ -213,10 +213,10 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | `adm-Questions` | ADM-19 · Questionnaire management | – | Not built | – | Questionnaire is fixed |
 | `adm-Settings` | ADM-20 · System settings | M1 | 8th | – | Admin extras (SFR-020) |
 | `adm-Stats` | ADM-17 · System statistics | M1 | 8th | – | Admin extras (SFR-020) |
-| `adm-StatusFailed` | ADM-13 · Status update failed | M1 | 7th | F6 |  |
+| `adm-StatusFailed` | ADM-13 · Status update failed | M1 | 7th | F6 | Also shown on the user's page |
 | `adm-UpdateStatus` | ADM-12 · Update account status | M1 | 7th | F6 | Statuses Active and Blocked only; "Deactivated" and "Reason" not in the ERD, left out |
-| `adm-Users` | ADM-08 · All users | M1 | 7th | F6 | "Last active" = Supabase last sign-in |
-| `adm-UsersNoResults` | ADM-09 · Users · no results | M1 | 7th | F6 |  |
+| `adm-Users` | ADM-08 · All users | M1 | 7th | F6 | "Last active" = Supabase last sign-in. Patients and Doctors tabs (Verifications tab style) instead of the Role chip and Role column; only patients and approved doctors; Status chip opens a small menu card (All, Active, Blocked); 20 per page with "Showing 1–20 of N" and Previous / Next under the table (decided 5 Dec 2026). Name opens the user's page, "⋯" opens ADM-12 |
+| `adm-UsersNoResults` | ADM-09 · Users · no results | M1 | 7th | F6 | "Clear filters" shows only when a search or filter is set |
 | `adm-Verifications` | ADM-03 · Pending doctor verifications | M1 | 7th | F5 | Tabs Pending / Approved / Rejected. "Submitted" = created_at |
 | `adm-VerificationsEmpty` | ADM-04 · Verifications · empty | M1 | 7th | F5 | Tabs stay above the empty state so Approved and Rejected stay reachable; empty Approved/Rejected tabs use the same pattern ("No approved doctors", "No rejected applications"); approved by Muhammad Yahya, 5 Dec 2026 |
 | `adm-VerifyHistory` | ADM-07 · Verification history | M1 | 7th | F5 | Doctor, decision, by (verified_by, set on approve and reject). "Date" not in the ERD, left out. The Approved and Rejected tabs each list their own decisions |

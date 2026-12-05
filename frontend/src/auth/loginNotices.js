@@ -8,4 +8,6 @@ export const LOGIN_NOTICES = {
   locked: { tone: 'wa', icon: 'lock', text: 'Too many attempts. Try in 15 min.' },
   unverified: { tone: 'er', icon: 'alert', text: 'Verify your email first. Check your inbox.' },
   expired: { tone: 'wa', icon: 'clock', text: 'Session expired. Log in again.' },
+  // No board: the app's usual connection message; "Log in" is the retry.
+  network: { tone: 'er', icon: 'alert', text: 'Could not reach ADDS. Check your connection and try again.' },
 };

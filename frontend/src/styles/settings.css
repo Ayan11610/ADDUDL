@@ -42,17 +42,18 @@
   font-size: var(--fs-small);
 }
 
-.kv span,
-.kv div {
+/* Child selectors: a chip or other span inside a value cell must not get the row padding. */
+.kv > span,
+.kv > div {
   padding: 12px 0;
   border-bottom: 1px solid var(--line-soft);
 }
 
-.kv span {
+.kv > span {
   color: var(--text-muted);
 }
 
-.kv div {
+.kv > div {
   color: var(--forest);
   font-weight: 500;
   white-space: pre-line;

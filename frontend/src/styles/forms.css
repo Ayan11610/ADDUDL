@@ -27,6 +27,30 @@
   border-color: var(--line-control-hover);
 }
 
+/* Locked field (the doctor's PMDC number): visible but not editable, so it uses the quiet canvas
+   fill and a lock icon instead of an input's white surface and hover border. */
+.locked {
+  position: relative;
+}
+
+.locked .in,
+.locked .in:hover {
+  padding-right: 42px;
+  background: var(--canvas);
+  border-color: var(--line);
+  color: var(--forest);
+  cursor: default;
+}
+
+.locked .ic {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  color: var(--text-subtle);
+  pointer-events: none;
+}
+
 /* Filled field: the boards show a darker border and forest text once a value is entered. */
 .in.v {
   color: var(--forest);

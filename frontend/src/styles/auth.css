@@ -111,8 +111,3 @@
   color: var(--sage-soft);
   font-size: var(--fs-caption);
 }
-
-/* auth-LoggedOut keeps an empty text line above its button; this keeps the same spacing. */
-.auth-spaced {
-  margin-top: 20px;
-}

@@ -1,10 +1,13 @@
-// ProfileEditForm (pat-ProfileEdit PAT-52, doc-ProfileEdit DOC-33; UC-03 updateProfile). Email and the PMDC number are shown read-only; errors follow the ERR-14 pattern;
+// ProfileEditForm (pat-ProfileEdit PAT-52, doc-ProfileEdit DOC-33; UC-03 updateProfile). Email is
+// shown read-only and the PMDC number as a locked field (the backend refuses changes to it too);
+// errors follow the ERR-14 pattern;
 // a save shows the "Changes saved" toast (decided 5 Dec 2026).
 import { useState } from 'react';
 import { updateMe } from '../../api/me.js';
 import useAuth from '../../auth/useAuth.js';
 import Alert from '../../components/ui/Alert.jsx';
 import Field from '../../components/ui/Field.jsx';
+import Icon from '../../components/ui/Icon.jsx';
 import PhoneInput from '../../components/ui/PhoneInput.jsx';
 import useForm from '../../hooks/useForm.js';
 import useToast from '../../hooks/useToast.js';
@@ -72,8 +75,11 @@ export default function ProfileEditForm({ user, onDone }) {
             <Field id="specialization" label="Specialty" error={errors.specialization}>
               <select {...bind('specialization')}>{options(SPECIALIZATIONS)}</select>
             </Field>
-            <Field id="license_no" label="PMDC">
-              <input id="license_no" className="in v" value={user.doctor.license_no} readOnly />
+            <Field id="license_no" label="PMDC" hint="Set at registration. It can't be changed.">
+              <div className="locked">
+                <input id="license_no" className="in" value={user.doctor.license_no} readOnly aria-readonly="true" />
+                <Icon name="lock" />
+              </div>
             </Field>
           </>
         )}

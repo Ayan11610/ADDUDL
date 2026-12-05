@@ -2,7 +2,7 @@
 // a decision, oldest first. "Submitted" is the registration date (created_at).
 import { Link } from 'react-router-dom';
 import { formatDate } from '../../lib/format.js';
-import DoctorCell from './DoctorCell.jsx';
+import NameCell from '../../components/ui/NameCell.jsx';
 import ListState from './ListState.jsx';
 import useApplications from './useApplications.js';
 
@@ -27,7 +27,7 @@ export default function PendingTab() {
         <tbody>
           {applications.map((doctor) => (
             <tr key={doctor.doctor_id}>
-              <td><DoctorCell name={doctor.full_name} /></td>
+              <td><NameCell name={doctor.full_name} /></td>
               <td>{doctor.specialization}</td>
               <td>{doctor.license_no}</td>
               <td>{formatDate(doctor.created_at)}</td>

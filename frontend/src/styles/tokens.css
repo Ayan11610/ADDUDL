@@ -30,6 +30,7 @@
   --line-soft: #ECF0EB;       /* row dividers, tracks */
   --line-control: #CFD8CE;    /* input and quiet-button borders */
   --line-control-hover: #8F958C;
+  --chart-bar: #B1C9B8;        /* past months in ADM-01 Scans per month; the current month is --primary */
   --text: #444B53;            /* body text */
   --text-muted: #637166;      /* captions, dates, helper text */
   --text-subtle: #8F958C;     /* placeholders, section labels */

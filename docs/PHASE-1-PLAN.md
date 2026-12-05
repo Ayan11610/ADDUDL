@@ -67,7 +67,7 @@ REST over HTTPS, JSON. The frontend uses the Supabase JS client **only** for sig
 | Doctors | `GET /doctors?search=&specialization=&sort=` (verified and active only), `GET /doctors/{id}`, `GET /doctors/{id}/slots?from=&to=` | Public and signed in |
 | Appointments | `POST /appointments`, `GET /appointments?status=`, `GET /appointments/{id}`, `POST /appointments/{id}/confirm` (doctor), `POST /appointments/{id}/cancel` (patient), `POST /appointments/{id}/reschedule` (patient, D5) | Owner patient or doctor |
 | Doctor patients | `GET /doctor/patients?search=`, `GET /doctor/patients/{patient_id}` | Verified doctor (D11) |
-| Admin | `GET /admin/dashboard`, `GET /admin/verifications?status=`, `GET /admin/doctors/{id}`, `POST /admin/doctors/{id}/verify`, `POST /admin/doctors/{id}/reject`, `GET /admin/users?role=&status=&search=`, `GET /admin/users/{id}`, `POST /admin/users/{id}/block`, `POST /admin/users/{id}/activate` | Admin |
+| Admin | `GET /admin/dashboard`, `GET /admin/verifications?status=`, `GET /admin/doctors/{id}`, `POST /admin/doctors/{id}/verify`, `POST /admin/doctors/{id}/reject`, `GET /admin/users?role=&status=&search=&page=`, `GET /admin/users/{id}`, `POST /admin/users/{id}/block`, `POST /admin/users/{id}/activate` | Admin |
 
 ## Build order
 
@@ -105,12 +105,12 @@ UC-01, SFR-002, sequence 5.4.1, state machine 5.5. Boards: `auth-Login`, `auth-L
 - [x] Supabase rate-limiting shows AUTH-06.
 - [ ] Patients land on PAT-01 (or PAT-02 when new), doctors on DOC-01, admins on ADM-01.
 - [x] Signed-out users who open a protected URL go to login, then back to that URL; a user opening another role's URL sees ERR-02 and the API returns 403.
-- [x] Logout asks first (CMP: Log out), ends the Supabase session and shows AUTH-22. After 28 idle minutes ERR-19 warns; after 30 the session ends with AUTH-23.
+- [x] Logout asks first (CMP: Log out), ends the Supabase session and opens the login page behind the loading screen (AUTH-22 removed, decided 5 Dec 2026). After 28 idle minutes ERR-19 warns; after 30 the session ends with AUTH-23.
 - [x] A blocked user's current session stops working on their next request (backend checks `account_status` every time).
 
 **Claude Code verifies:**
 - **API:** each account status, missing and expired tokens (401), another role's routes (403), a blocked user's token rejected.
-- **Playwright:** logs in as each role and lands on the right dashboard; wrong password; pending, rejected and blocked accounts; admin console login with a patient account; protected URL then return after login; another role's URL (ERR-02); idle warning and timeout; logout dialog; compares every screen and state with its PNG.
+- **Playwright:** logs in as each role and lands on the right dashboard; wrong password; pending, rejected and blocked accounts; admin console login with a patient account; protected URL goes to login, and login then opens the dashboard (the page is not remembered, decided 5 Dec 2026); another role's URL (ERR-02); idle warning and timeout; logout dialog; compares every screen and state with its PNG.
 
 ## F2 Registration and email verification (module 1)
 UC-02, SFR-001, sequence 5.4.2. Boards: `auth-RegisterRole`, `auth-RegisterPatient`, `auth-RegisterPatient2`, `auth-RegisterDoctor`, `auth-RegisterDoctor2`, `auth-RegisterErrors`, `auth-RegisterDuplicate`, `auth-RegisterSuccess`, `auth-DoctorSubmitted`, `auth-VerifyEmail`, `auth-EmailVerified`, `auth-LinkExpired`, `ntf-EmailBase`, `ntf-EmailsPatient`; onboarding boards only if D16 says so. Depends on: D3, D15, D16 (all decided 5 Dec 2026).
@@ -158,10 +158,10 @@ UC-04, SFR-017, sequence 5.4.4. Boards: `adm-Verifications`, `adm-VerificationsE
 
 ## F6 User account management (module 1)
 UC-04, SFR-018, sequence 5.4.4. Boards: `adm-Users`, `adm-UsersNoResults`, `adm-PatientUser`, `adm-DoctorUser`, `adm-UpdateStatus`, `adm-StatusFailed`, `cmp-Dialogs1` (Block user).
-- [ ] Users list with search, role and status filters and paging; "Last active" from Supabase.
-- [ ] Patient and doctor detail with the ERD profile fields and the account card (status, joined, last login). Clinical records are not shown to admins.
-- [ ] Block and activate (ADM-12 with Active and Blocked only). Blocking ends the user's sessions (Supabase admin API) and the backend refuses their next request. No reason, deactivation or email.
-- [ ] A failed update shows ADM-13 and keeps the previous status. Admins cannot block themselves.
+- [x] Users list with search, status filter and paging (20 per page); patients and doctors in separate tabs instead of a role filter (decided 5 Dec 2026); "Last active" from Supabase.
+- [x] Patient and doctor detail with the ERD profile fields and the account card (status, joined, last login). Clinical records are not shown to admins.
+- [x] Block and activate (ADM-12 with Active and Blocked only). Blocking ends the user's sessions (Supabase admin API) and the backend refuses their next request. No reason, deactivation or email.
+- [x] A failed update shows ADM-13 and keeps the previous status. Admins cannot block themselves (admins are not in the list; their id gives 404).
 
 **Claude Code verifies:**
 - **API:** block and activate, a blocked user's token refused, self-block refused, non-admin 403, filters and search.
@@ -169,11 +169,11 @@ UC-04, SFR-018, sequence 5.4.4. Boards: `adm-Users`, `adm-UsersNoResults`, `adm-
 
 ## F7 Dashboards and navigation (module 1)
 Section 2.4, SFR-020. Boards: `pat-Dashboard`, `pat-DashboardNew`, `pat-Navigation`, `doc-Dashboard`, `doc-Navigation`, `adm-Dashboard`, `adm-Navigation`, `cmp-MobileNav`.
-- [ ] Sidebars per role with only the Phase 1 items (`docs/SCREENS.md` notes on the navigation boards); 8th-semester and not-built items hidden.
-- [ ] Patient dashboard: step bar (screening and MRI upload done or pending; later steps not started), Screening score and Next visit tiles, Upcoming list, recent activity from screenings, uploads and appointments. AI tiles wait for the 8th.
-- [ ] Doctor dashboard: Today's appointments and Patients tiles, Today list. Review queue and report figures wait for the 8th.
-- [ ] Admin dashboard: Users, Doctors and Pending verifications tiles, scans uploaded per month, pending verifications list.
-- [ ] All numbers come from the API and match the database.
+- [x] Sidebars per role with only the Phase 1 items (`docs/SCREENS.md` notes on the navigation boards); 8th-semester and not-built items hidden.
+- [x] Patient dashboard: step bar (screening and MRI upload done or pending; later steps not started), Screening score and Next visit tiles, Upcoming list, recent activity from screenings, uploads and appointments. AI tiles wait for the 8th.
+- [x] Doctor dashboard: Today's appointments and Patients tiles, Today list. Review queue and report figures wait for the 8th.
+- [x] Admin dashboard: Users, Doctors and Pending verifications tiles, scans uploaded per month, pending verifications list.
+- [x] All numbers come from the API and match the database. (`cmp-MobileNav`, the phone layout, is not built yet: waiting for a decision.)
 
 **Claude Code verifies:**
 - **API:** counts for each role match the database; a role never receives another role's data.

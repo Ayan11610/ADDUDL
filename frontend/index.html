@@ -12,7 +12,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Same markup as LoadingScreen.jsx, so the branded loader shows while the app downloads on a
+         slow connection; React replaces it when it starts. -->
+    <div id="root"><div class="ld" role="status" aria-label="Loading ADDS"><div class="ld-brand"><img class="ld-mark" src="/favicon.svg" width="56" height="56" alt="" />adds</div><div class="ld-bar"><i></i></div></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
