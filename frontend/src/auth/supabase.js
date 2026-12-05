@@ -26,5 +26,7 @@ export function setRemember(remember) {
 export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_URL,
   import.meta.env.VITE_SUPABASE_ANON_KEY,
-  { auth: { storage, persistSession: true, autoRefreshToken: true } },
+  // detectSessionInUrl off: the email links land on our own pages, which ask the user to log in
+  // (AUTH-16a) instead of signing them in silently.
+  { auth: { storage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } },
 );

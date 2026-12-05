@@ -1,6 +1,10 @@
 """API error shape from docs/CONVENTIONS.md: {"detail": "...", "code": "..."} with the right status."""
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+
+# Messages for input that never reached a field rule (missing or of the wrong type).
+_FALLBACK = {"missing": "Required", "int_parsing": "Enter a number", "int_type": "Enter a number"}
 
 
 class ApiError(Exception):
@@ -18,4 +22,17 @@ def register_error_handlers(app: FastAPI) -> None:
             status_code=exc.status_code,
             content={"detail": exc.detail, "code": exc.code},
             headers=headers,
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+        # One message per field so the form can show it under that field (AUTH-11).
+        fields = {}
+        for error in exc.errors():
+            name = str(error["loc"][-1])
+            message = error.get("ctx", {}).get("error") or _FALLBACK.get(error["type"], error["msg"])
+            fields.setdefault(name, str(message))
+        return JSONResponse(
+            status_code=422,
+            content={"detail": "Check the highlighted fields.", "code": "VALIDATION_ERROR", "fields": fields},
         )

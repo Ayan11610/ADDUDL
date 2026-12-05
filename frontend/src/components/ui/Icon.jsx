@@ -46,6 +46,19 @@ const PATHS = {
     </>
   ),
   x: <path d="M18 6L6 18M6 6l12 12" />,
+  check: <path d="M20 6L9 17l-5-5" />,
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 7l9 6 9-6" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
   lock: (
     <>
       <rect x="4" y="11" width="16" height="10" rx="2" />

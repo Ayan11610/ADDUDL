@@ -14,10 +14,11 @@ const ENDED_NOTICES = {
 };
 
 export class ApiError extends Error {
-  constructor(status, code, detail) {
+  constructor(status, code, detail, fields = {}) {
     super(detail);
     this.status = status;
     this.code = code;
+    this.fields = fields;
   }
 }
 
@@ -38,7 +39,7 @@ export async function apiFetch(path, { quiet = false, ...options } = {}) {
     if (token && ENDED_NOTICES[body.code] && !quiet) {
       window.dispatchEvent(new CustomEvent(SESSION_ENDED_EVENT, { detail: ENDED_NOTICES[body.code] }));
     }
-    throw new ApiError(response.status, body.code, body.detail);
+    throw new ApiError(response.status, body.code, body.detail, body.fields);
   }
   return body;
 }

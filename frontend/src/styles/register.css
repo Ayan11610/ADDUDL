@@ -1,0 +1,163 @@
+/* Registration boards (auth-Register*, AUTH-08 to AUTH-16b): account type options (.opt), step bar
+   (.stw/.stp), field errors (.in.e/.em), two-column fields (.fg) and the result icon tones. */
+.opt {
+  width: 100%;
+  border: 1px solid var(--line-control);
+  border-radius: 12px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 var(--fs-card-title) var(--font);
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.opt:hover {
+  border-color: var(--line-control-hover);
+}
+
+.opt.on {
+  border-color: var(--primary);
+  background: var(--tint);
+  color: var(--forest);
+}
+
+.opt .ei {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.opt .mu {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+
+.rd {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-control-hover);
+  flex: none;
+}
+
+.opt.on .rd {
+  border: 5px solid var(--primary);
+}
+
+.stw {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.stp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.stp i {
+  display: block;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--line-soft);
+}
+
+.stp em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-subtle);
+}
+
+.stp.dn {
+  color: var(--text);
+}
+
+.stp.dn em {
+  color: var(--ok);
+}
+
+.stp.dn i {
+  background: var(--primary);
+}
+
+.stp.on {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.stp.on em {
+  color: var(--primary);
+}
+
+.stp.on i {
+  background: var(--sage);
+}
+
+.fg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+
+.in.e {
+  border-color: var(--err);
+}
+
+.in.ta {
+  height: 100px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+select.in {
+  appearance: none;
+  cursor: pointer;
+}
+
+.em {
+  color: var(--err);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+
+.fd-hint {
+  font-size: var(--fs-caption);
+}
+
+.al a {
+  color: inherit;
+  font-weight: 500;
+}
+
+.ei.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.ei.wa {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.ei.er {
+  background: var(--err-soft);
+  color: var(--err);
+}
+
+.auth-actions > :last-child {
+  flex: 1;
+}

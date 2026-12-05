@@ -60,7 +60,8 @@ REST over HTTPS, JSON. The frontend uses the Supabase JS client **only** for sig
 | Area | Endpoints | Who |
 | --- | --- | --- |
 | Health | `GET /health` | Public |
-| Me | `GET /me`, `PATCH /me` (ERD fields of the role only), `POST /me/profile` (creates the patient or doctor row after sign up) | Signed in |
+| Register | `POST /auth/register/patient`, `POST /auth/register/doctor` (Supabase Auth user, `app_user` and the patient or doctor row in one step; decided 5 Dec 2026) | Public |
+| Me | `GET /me`, `PATCH /me` (ERD fields of the role only) | Signed in |
 | Screening | `GET /screening/questionnaire`, `POST /screenings` (submit responses), `GET /screenings`, `GET /screenings/{id}` | Patient (own) |
 | MRI scans | `POST /patients/{patient_id}/scans` (multipart; gated), `GET /scans`, `GET /patients/{patient_id}/scans`, `GET /scans/{id}`, `GET /scans/{id}/image` | Patient (own) or doctor (their patients) |
 | Doctors | `GET /doctors?search=&specialization=&sort=` (verified and active only), `GET /doctors/{id}`, `GET /doctors/{id}/slots?from=&to=` | Public and signed in |
@@ -112,12 +113,12 @@ UC-01, SFR-002, sequence 5.4.1, state machine 5.5. Boards: `auth-Login`, `auth-L
 - **Playwright:** logs in as each role and lands on the right dashboard; wrong password; pending, rejected and blocked accounts; admin console login with a patient account; protected URL then return after login; another role's URL (ERR-02); idle warning and timeout; logout dialog; compares every screen and state with its PNG.
 
 ## F2 Registration and email verification (module 1)
-UC-02, SFR-001, sequence 5.4.2. Boards: `auth-RegisterRole`, `auth-RegisterPatient`, `auth-RegisterPatient2`, `auth-RegisterDoctor`, `auth-RegisterDoctor2`, `auth-RegisterErrors`, `auth-RegisterDuplicate`, `auth-RegisterSuccess`, `auth-DoctorSubmitted`, `auth-VerifyEmail`, `auth-EmailVerified`, `auth-LinkExpired`, `ntf-EmailBase`, `ntf-EmailsPatient`; onboarding boards only if D16 says so. Depends on: D3, D15 (decided 5 Dec 2026), D16.
-- [ ] Choose account type (AUTH-08), then two steps for patients and doctors with only the ERD's fields (D3).
-- [ ] Password rule "8+ characters" (and "1 number" as AUTH-19 shows); missing-field and format errors (AUTH-11); an existing email shows AUTH-12.
-- [ ] Supabase sends the verification email in the NTF-28 layout; AUTH-15, AUTH-16a, AUTH-16b.
-- [ ] Patients become `ACTIVE`; doctors are `PENDING` with `is_verified = false` and appear in ADM-03 (AUTH-13, AUTH-14).
-- [ ] First login goes where D16 decides.
+UC-02, SFR-001, sequence 5.4.2. Boards: `auth-RegisterRole`, `auth-RegisterPatient`, `auth-RegisterPatient2`, `auth-RegisterDoctor`, `auth-RegisterDoctor2`, `auth-RegisterErrors`, `auth-RegisterDuplicate`, `auth-RegisterSuccess`, `auth-DoctorSubmitted`, `auth-VerifyEmail`, `auth-EmailVerified`, `auth-LinkExpired`, `ntf-EmailBase`, `ntf-EmailsPatient`; onboarding boards only if D16 says so. Depends on: D3, D15, D16 (all decided 5 Dec 2026).
+- [x] Choose account type (AUTH-08), then two steps for patients and doctors with only the ERD's fields (D3).
+- [x] Password rule "8+ characters" (and "1 number" as AUTH-19 shows); missing-field and format errors (AUTH-11); an existing email shows AUTH-12.
+- [x] Supabase sends the verification email in the NTF-28 layout; AUTH-15, AUTH-16a, AUTH-16b.
+- [ ] Patients become `ACTIVE`; doctors are `PENDING` with `is_verified = false` and appear in ADM-03 (AUTH-13, AUTH-14). Statuses and screens done; the ADM-03 listing is checked when F5 is built.
+- [x] First login goes where D16 decides (D16: no onboarding, straight to the dashboard).
 
 **Claude Code verifies:**
 - **API:** profile creation for each role, missing fields, duplicate email, a second profile for the same user refused.

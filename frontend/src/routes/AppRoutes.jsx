@@ -3,8 +3,13 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import AppShell from '../components/layout/AppShell.jsx';
 import AdminLoginPage from '../features/auth/AdminLoginPage.jsx';
+import EmailVerifiedPage from '../features/auth/EmailVerifiedPage.jsx';
 import LoggedOutPage from '../features/auth/LoggedOutPage.jsx';
 import LoginPage from '../features/auth/LoginPage.jsx';
+import RegisterDonePage from '../features/auth/RegisterDonePage.jsx';
+import RegisterPage from '../features/auth/RegisterPage.jsx';
+import RegisterRolePage from '../features/auth/RegisterRolePage.jsx';
+import VerifyEmailPage from '../features/auth/VerifyEmailPage.jsx';
 import AdminDashboard from '../features/dashboard/AdminDashboard.jsx';
 import DoctorDashboard from '../features/dashboard/DoctorDashboard.jsx';
 import PatientDashboard from '../features/dashboard/PatientDashboard.jsx';
@@ -23,6 +28,11 @@ export default function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route path="/logged-out" element={<LoggedOutPage />} />
+      <Route path="/register" element={<RegisterRolePage />} />
+      <Route path="/register/done" element={<RegisterDonePage />} />
+      <Route path="/register/:role" element={<RegisterPage />} />
+      <Route path="/verify-email" element={<VerifyEmailPage />} />
+      <Route path="/email-verified" element={<EmailVerifiedPage />} />
       {AREAS.map(({ path, role, home }) => (
         <Route
           key={path}
