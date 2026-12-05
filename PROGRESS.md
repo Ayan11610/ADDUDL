@@ -40,6 +40,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - D1 (screening questions and scoring): the team writes the 20 questions and weights (score out of 30) before F8; F0 seeds placeholders until then.
 - D17 (legal page text) before F14.
 - Supabase password policy (decided 5 Dec 2026): **Ayan** runs `python -m app.scripts.apply_auth_emails` in `backend/` (needs `SUPABASE_ACCESS_TOKEN`, only in Ayan's `.env`) so the reset page enforces the stronger rules too.
+- F7 phone layout (`cmp-MobileNav`): build it now or later, and how doctors and admins get it (asked 5 Dec 2026).
 - Dataset open actions (`docs/DATASET.md`) are for the team and the supervisor; they do not block Phase 1.
 
 ## Log
@@ -59,12 +60,31 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-06 (PKT) · Muhammad Yahya · Login loader waits for the dashboard
+
+**Asked:** option A for the empty dashboard after login; commit and push.
+**Done:** `AuthProvider.signIn` opens the dashboard under the loader and ends it when the minimum time has passed and the dashboard reports it has loaded (`dashboardLoaded`, called by `useDashboard` on success or failure), capped at `REQUEST_TIMEOUT_MS`; pending doctors skip the wait. Recorded in docs/DECISIONS.md.
+**Verified by Claude Code:** Playwright (10/10): patient, doctor and admin dashboards already filled when the loader ends (1.9 to 2.4 s from Log in, before 3.8 to 4.3 s to content); pending doctor not held; a 5 s dashboard keeps the loader until filled; a failing dashboard request ends the loader and shows the error; returning to Dashboard in the app shows no loader; refresh and logout unchanged; no page errors. Test accounts deleted.
+**Git:** committed and pushed to main ("Keep login loader until the dashboard loads").
+**Next:** F7 phone layout question (`cmp-MobileNav`), then F8 Cognitive screening.
+
+### 2026-12-06 (PKT) · Muhammad Yahya · Session wrap-up (F6, F7, the five changes, login fixes)
+
+**Asked:** /wrap-up.
+**Verified by Claude Code (current code, after every change of the session):**
+- API (30/30): 401 signed out and 403 for every other role (pending doctor included) on the three dashboards, the users list and a user's page; 403 when a doctor blocks a user; 422 when a doctor changes the PMDC number; block → the patient's token gets 403; activate works.
+- Playwright: each role lands on its own dashboard; the pending doctor sees DOC-02; users list and user page; an admin on a doctor URL sees ERR-02; no page errors. The patient (PAT-02), doctor and admin dashboards, the users list and the user page match their boards, without the parts SCREENS.md leaves out.
+- Found: after the loader, the dashboard area is empty for about 2 to 3 s while its figures load (patient 3.9 s, doctor 3.8 s, admin 4.3 s from Log in to content). Not changed; asked the user (open questions).
+- Repository: no file over 250 lines, no test files or screenshots, no MRI images, no model or migration changes, nothing from modules 5 to 10. Test accounts deleted.
+**Git:** committed and pushed to main ("Keep login loader until the dashboard loads").
+**Next:** answer the two open questions (phone layout, dashboard loading gap), then F8 Cognitive screening.
+
 ### 2026-12-06 (PKT) · Muhammad Yahya · F1 and F2 done
 
 **Asked:** record that Ayan has ticked F1 and F2, then wrap up.
 **Done:** in docs/PHASE-1-PLAN.md, ticked F1 "role landing" (built in F7) and F2 "doctors appear in ADM-03" (built in F5); reworded the F1 protected-URL line to match the decision that login always opens the dashboard. F1 and F2 marked Done in the status table.
 **Verified by Claude Code:** both behaviours were checked earlier: each role lands on its dashboard (F7 and the 5 Dec login checks); pending doctors listed in ADM-03 (F5).
-**Git:** committed ("Mark F1 and F2 done"), not pushed yet.
+**Git:** committed and pushed to main ("Mark F1 and F2 done").
 **Next:** answer the F7 phone layout question (`cmp-MobileNav`), then F8 Cognitive screening.
 
 ### 2026-12-05 (PKT) · Muhammad Yahya · Login always opens the dashboard

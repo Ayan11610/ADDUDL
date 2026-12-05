@@ -21,6 +21,10 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### Loader after login, 6 Dec 2026 (decided by Muhammad Yahya)
+
+- **The login loader waits for the dashboard:** after login the dashboard loads under the loading screen, which ends when both `BRAND_LOADER_MIN_MS` has passed and the dashboard's figures have arrived (or failed, which shows the dashboard's own error), capped at 15 s. A pending doctor's DOC-02 loads nothing, so only the minimum applies. Page refresh is unchanged.
+
 ### Changes across F1 to F7, 5 Dec 2026 (decided by Muhammad Yahya)
 
 - **Login always opens the role's dashboard:** a protected page opened while signed out goes to login, and after login the user lands on their dashboard, not on that page (UC-01 step 5, sequence 5.4.1). The app does not remember the page; this also stops a previous account's page carrying over to the next login.
