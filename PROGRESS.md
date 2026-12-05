@@ -73,8 +73,8 @@ Copy this block for each new entry, newest first.
 - Temporary accounts, rows and check files deleted. No new file over 170 lines.
 **Decisions:** tabs kept above "All caught up", and the empty Approved/Rejected text (approved by Muhammad Yahya, 5 Dec 2026; docs/SCREENS.md).
 **Plan check:** all four F5 criteria ticked.
-**Git:** committed (Add doctor verification); not pushed.
-**Next:** push; Ayan pulls (F5 is done, start F6 or F9). Then F8 screening (Yahya) or F7.
+**Git:** committed `ed9323f` (Add doctor verification) and pushed to `main`.
+**Next:** Ayan pulls (F5 is done, start F6 or F9); Muhammad Yahya: F8 screening. Then F8 screening (Yahya) or F7.
 
 ### 2026-12-05 (PKT) · Muhammad Yahya · F5 (decisions only)
 
