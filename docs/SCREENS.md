@@ -207,9 +207,9 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | `adm-Feedback` | ADM-14 · Feedback list | M10 | 8th | – | UC-11 (D8) |
 | `adm-FeedbackDetail` | ADM-15 · Feedback detail | M10 | 8th | – | UC-11 (D8) |
 | `adm-FeedbackEmpty` | ADM-16 · Feedback · empty | M10 | 8th | – | UC-11 (D8) |
-| `adm-Navigation` | ADM-02 · Navigation | M1 | 7th | F7 | Phase 1 items: Dashboard, Verifications, Users. Hide Feedback, Statistics, Audit log, Settings (8th) and Questionnaire (not built) |
+| `adm-Navigation` | ADM-02 · Navigation | M1 | 7th | F7 | Phase 1 items: Dashboard, Verifications, Users, Settings (opens the admin's account, view only; decided 5 Dec 2026). Hide Feedback, Statistics, Audit log (8th) and Questionnaire (not built) |
 | `adm-PatientUser` | ADM-10 · User detail · patient | M1 | 7th | F6 | Profile fields as D3; Joined = created_at, Last login from Supabase. City not in the ERD, left out |
-| `adm-Profile` | ADM-21 · Admin profile and password | M1 | 7th | F4 |  |
+| `adm-Profile` | ADM-21 · Admin profile and password | M1 | 7th | F4 | Built as the patient Settings profile card, view only: no tabs, no Edit, no password card (decided 5 Dec 2026) |
 | `adm-Questions` | ADM-19 · Questionnaire management | – | Not built | – | Questionnaire is fixed |
 | `adm-Settings` | ADM-20 · System settings | M1 | 8th | – | Admin extras (SFR-020) |
 | `adm-Stats` | ADM-17 · System statistics | M1 | 8th | – | Admin extras (SFR-020) |
@@ -245,7 +245,7 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | `ntf-EmailsDoctorAdmin` | NTF-E2 · Emails · doctor and admin | M1 | 7th | F2 | None of these are sent in Phase 1 (notifications not built); layout reference only |
 | `ntf-EmailsPatient` | NTF-E1 · Emails · patient | M1 | 7th | F2 | Only "Verify your email" (and the reset email in the same layout); the others are notifications (not built) |
 | `ntf-PatientEvents` | NTF-01–20 · Event notifications · patient and shared | – | Not built | – | No notifications (strict ERD) |
-| `ntf-Toasts` | NTF-22–25 · Toast messages | All | 7th | F15 | "New notification" toast not built |
+| `ntf-Toasts` | NTF-22–25 · Toast messages | All | 7th | F15 | "New notification" toast not built. "Changes saved" built with F3/F4 (password change, profile save) |
 
 ## Loading states
 

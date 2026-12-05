@@ -29,6 +29,13 @@ def current_user(
     return user
 
 
+def access_token(credentials: HTTPAuthorizationCredentials | None = Depends(_bearer)) -> str:
+    """The caller's own Supabase token, for Auth calls made on their behalf (change password)."""
+    if credentials is None:
+        raise ApiError(401, "NOT_AUTHENTICATED", "Please log in to continue.")
+    return credentials.credentials
+
+
 def active_user(user: AppUser = Depends(current_user)) -> AppUser:
     check_account_status(user)
     return user

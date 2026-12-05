@@ -1,6 +1,7 @@
-"""Applies the ADDS Auth emails to Supabase: the NTF-28 layout for "Verify your email" (F2) and the
-password reset (F3), the Gmail SMTP sender "ADDS" (D15), the logo in the public `brand` bucket, and
-the site URL the email links return to.
+"""Applies the ADDS Auth settings to Supabase: the NTF-28 layout for "Verify your email" (F2) and the
+password reset (F3), the Gmail SMTP sender "ADDS" (D15), the logo in the public `brand` bucket, the
+site URL the email links return to, and the password policy (decided 5 Dec 2026), so the reset page,
+which talks to Supabase directly, cannot set a weaker password than the app allows.
 The `mri-scans` bucket is not touched and stays private. Safe to run again.
 
 Run from backend/: python -m app.scripts.apply_auth_emails
@@ -15,6 +16,12 @@ from app.core.config import get_settings
 from app.core.supabase import supabase_client
 
 TEMPLATES = Path(__file__).resolve().parent.parent / "email_templates"
+# Supabase's "lower, upper, numbers and symbols" option, exactly as its API lists it (the symbols
+# match SYMBOLS in app/schemas/fields.py). Supabase has no maximum length; the app keeps 72.
+PASSWORD_MIN_LENGTH = 8
+PASSWORD_REQUIRED_CHARACTERS = (
+    "abcdefghijklmnopqrstuvwxyz:ABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789:!@#$%^&*()_+-=[]{};'\\\\:\"|<>?,./`~"
+)
 BRAND_BUCKET = "brand"
 LOGO_NAME = "adds-mark-reverse.png"
 
@@ -72,6 +79,8 @@ def main() -> None:
         # Google shows app passwords in groups of four ("abcd efgh ..."); SMTP needs them without spaces.
         "smtp_pass": settings.smtp_pass.replace(" ", ""),
         "smtp_sender_name": settings.smtp_sender_name,
+        "password_min_length": PASSWORD_MIN_LENGTH,
+        "password_required_characters": PASSWORD_REQUIRED_CHARACTERS,
     }
     for kind, email in EMAILS.items():
         config[f"mailer_subjects_{kind}"] = email["title"]
@@ -85,7 +94,8 @@ def main() -> None:
     )
     if response.status_code >= 400:
         sys.exit(f"Supabase refused the Auth settings: {response.status_code} {response.text}")
-    print(f"Applied the ADDS Auth emails and the SMTP sender '{settings.smtp_sender_name}' <{settings.smtp_user}>.")
+    print(f"Applied the ADDS Auth emails, the password policy and the SMTP sender "
+          f"'{settings.smtp_sender_name}' <{settings.smtp_user}>.")
 
 
 if __name__ == "__main__":

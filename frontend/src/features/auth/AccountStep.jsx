@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom';
 import Alert from '../../components/ui/Alert.jsx';
 import Field from '../../components/ui/Field.jsx';
+import { PASSWORD_HINT } from '../../lib/validators.js';
 
 export default function AccountStep({ form, title }) {
   const { errors, bind } = form;
@@ -21,7 +22,7 @@ export default function AccountStep({ form, title }) {
       <Field id="email" label="Email" error={errors.email}>
         <input {...bind('email')} type="email" autoComplete="email" />
       </Field>
-      <Field id="password" label="Password" error={errors.password} hint={form.config.passwordHint && !form.emailTaken ? '8+ characters' : null}>
+      <Field id="password" label="Password" error={errors.password} hint={form.config.passwordHint && !form.emailTaken ? PASSWORD_HINT : null}>
         <input {...bind('password')} type="password" autoComplete="new-password" />
       </Field>
       <button type="submit" className="btn bp bk">Next</button>

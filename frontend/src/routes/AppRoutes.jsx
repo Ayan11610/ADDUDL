@@ -4,21 +4,42 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import AppShell from '../components/layout/AppShell.jsx';
 import AdminLoginPage from '../features/auth/AdminLoginPage.jsx';
 import EmailVerifiedPage from '../features/auth/EmailVerifiedPage.jsx';
+import ForgotPasswordPage from '../features/auth/ForgotPasswordPage.jsx';
 import LoggedOutPage from '../features/auth/LoggedOutPage.jsx';
 import LoginPage from '../features/auth/LoginPage.jsx';
+import PasswordUpdatedPage from '../features/auth/PasswordUpdatedPage.jsx';
 import RegisterDonePage from '../features/auth/RegisterDonePage.jsx';
 import RegisterPage from '../features/auth/RegisterPage.jsx';
 import RegisterRolePage from '../features/auth/RegisterRolePage.jsx';
+import ResetPasswordPage from '../features/auth/ResetPasswordPage.jsx';
+import ResetSentPage from '../features/auth/ResetSentPage.jsx';
 import VerifyEmailPage from '../features/auth/VerifyEmailPage.jsx';
 import AdminDashboard from '../features/dashboard/AdminDashboard.jsx';
 import DoctorDashboard from '../features/dashboard/DoctorDashboard.jsx';
 import PatientDashboard from '../features/dashboard/PatientDashboard.jsx';
+import PasswordTab from '../features/profile/PasswordTab.jsx';
+import ProfileTab from '../features/profile/ProfileTab.jsx';
+import SettingsPage from '../features/profile/SettingsPage.jsx';
 import RequireAuth from './RequireAuth.jsx';
 
+// Settings with Profile and Password tabs (patients and doctors, UC-03). Admins only view their
+// account there (decided 5 Dec 2026).
+const settings = (
+  <Route path="settings" element={<SettingsPage />}>
+    <Route index element={<ProfileTab />} />
+    <Route path="password" element={<PasswordTab />} />
+  </Route>
+);
+const adminSettings = (
+  <Route path="settings" element={<SettingsPage />}>
+    <Route index element={<ProfileTab />} />
+  </Route>
+);
+
 const AREAS = [
-  { path: '/patient', role: 'PATIENT', home: <PatientDashboard /> },
-  { path: '/doctor', role: 'DOCTOR', home: <DoctorDashboard /> },
-  { path: '/admin', role: 'ADMIN', home: <AdminDashboard /> },
+  { path: '/patient', role: 'PATIENT', home: <PatientDashboard />, pages: settings },
+  { path: '/doctor', role: 'DOCTOR', home: <DoctorDashboard />, pages: settings },
+  { path: '/admin', role: 'ADMIN', home: <AdminDashboard />, pages: adminSettings },
 ];
 
 export default function AppRoutes() {
@@ -33,7 +54,11 @@ export default function AppRoutes() {
       <Route path="/register/:role" element={<RegisterPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route path="/email-verified" element={<EmailVerifiedPage />} />
-      {AREAS.map(({ path, role, home }) => (
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/forgot-password/sent" element={<ResetSentPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/password-updated" element={<PasswordUpdatedPage />} />
+      {AREAS.map(({ path, role, home, pages }) => (
         <Route
           key={path}
           path={path}
@@ -44,6 +69,7 @@ export default function AppRoutes() {
           )}
         >
           <Route index element={home} />
+          {pages}
           <Route path="*" element={null} />
         </Route>
       ))}

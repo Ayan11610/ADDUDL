@@ -4,7 +4,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 # Messages for input that never reached a field rule (missing or of the wrong type).
-_FALLBACK = {"missing": "Required", "int_parsing": "Enter a number", "int_type": "Enter a number"}
+_FALLBACK = {
+    "missing": "Required",
+    "int_parsing": "Enter a number",
+    "int_type": "Enter a number",
+    "extra_forbidden": "This field cannot be changed",
+}
 
 
 class ApiError(Exception):

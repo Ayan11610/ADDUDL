@@ -45,6 +45,8 @@ export default function AuthProvider({ children }) {
       user,
       loading,
       signOut,
+      // After a profile update (F4) the backend returns the new account; the sidebar follows it.
+      updateUser: setUser,
       signIn: async (details) => {
         const result = await signIn(details);
         if (result.user) setUser(result.user);

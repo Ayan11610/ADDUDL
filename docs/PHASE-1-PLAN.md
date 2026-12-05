@@ -61,7 +61,7 @@ REST over HTTPS, JSON. The frontend uses the Supabase JS client **only** for sig
 | --- | --- | --- |
 | Health | `GET /health` | Public |
 | Register | `POST /auth/register/patient`, `POST /auth/register/doctor` (Supabase Auth user, `app_user` and the patient or doctor row in one step; decided 5 Dec 2026) | Public |
-| Me | `GET /me`, `PATCH /me` (ERD fields of the role only) | Signed in |
+| Me | `GET /me` (account and the role's profile), `PATCH /me` (patient and doctor; ERD fields of the role only), `POST /me/password` (patient and doctor; checks the current password; decided 5 Dec 2026) | Signed in |
 | Screening | `GET /screening/questionnaire`, `POST /screenings` (submit responses), `GET /screenings`, `GET /screenings/{id}` | Patient (own) |
 | MRI scans | `POST /patients/{patient_id}/scans` (multipart; gated), `GET /scans`, `GET /patients/{patient_id}/scans`, `GET /scans/{id}`, `GET /scans/{id}/image` | Patient (own) or doctor (their patients) |
 | Doctors | `GET /doctors?search=&specialization=&sort=` (verified and active only), `GET /doctors/{id}`, `GET /doctors/{id}/slots?from=&to=` | Public and signed in |
@@ -115,7 +115,7 @@ UC-01, SFR-002, sequence 5.4.1, state machine 5.5. Boards: `auth-Login`, `auth-L
 ## F2 Registration and email verification (module 1)
 UC-02, SFR-001, sequence 5.4.2. Boards: `auth-RegisterRole`, `auth-RegisterPatient`, `auth-RegisterPatient2`, `auth-RegisterDoctor`, `auth-RegisterDoctor2`, `auth-RegisterErrors`, `auth-RegisterDuplicate`, `auth-RegisterSuccess`, `auth-DoctorSubmitted`, `auth-VerifyEmail`, `auth-EmailVerified`, `auth-LinkExpired`, `ntf-EmailBase`, `ntf-EmailsPatient`; onboarding boards only if D16 says so. Depends on: D3, D15, D16 (all decided 5 Dec 2026).
 - [x] Choose account type (AUTH-08), then two steps for patients and doctors with only the ERD's fields (D3).
-- [x] Password rule "8+ characters" (and "1 number" as AUTH-19 shows); missing-field and format errors (AUTH-11); an existing email shows AUTH-12.
+- [x] Password rules (8 to 72 characters, upper and lower case, a number, a symbol, not the email; decided 5 Dec 2026); missing-field and format errors (AUTH-11); an existing email shows AUTH-12.
 - [x] Supabase sends the verification email in the NTF-28 layout; AUTH-15, AUTH-16a, AUTH-16b.
 - [ ] Patients become `ACTIVE`; doctors are `PENDING` with `is_verified = false` and appear in ADM-03 (AUTH-13, AUTH-14). Statuses and screens done; the ADM-03 listing is checked when F5 is built.
 - [x] First login goes where D16 decides (D16: no onboarding, straight to the dashboard).
@@ -125,10 +125,10 @@ UC-02, SFR-001, sequence 5.4.2. Boards: `auth-RegisterRole`, `auth-RegisterPatie
 - **Playwright:** registers a patient and a doctor; checks the errors and the duplicate email; follows the verification link (from a temporary inbox stand-in outside the repository); logs in; compares each screen with its PNG, leaving out the fields D3 drops.
 
 ## F3 Password reset and change password (module 1)
-UC-01 (reset), UC-03, SFR-003, sequences 5.4.1 and 5.4.3. Boards: `auth-Forgot`, `auth-ResetSent`, `auth-Reset`, `auth-ResetDone`, `auth-ResetInvalid`, `pat-Password`, `doc-Password`, `adm-Profile` (password card).
-- [ ] Forgot password always shows the neutral AUTH-18 message.
-- [ ] The Supabase reset link opens AUTH-19; expired or used links show AUTH-21; success shows AUTH-20.
-- [ ] Change password checks the current password and the rules (8+ characters, 1 number).
+UC-01 (reset), UC-03, SFR-003, sequences 5.4.1 and 5.4.3. Boards: `auth-Forgot`, `auth-ResetSent`, `auth-Reset`, `auth-ResetDone`, `auth-ResetInvalid`, `pat-Password`, `doc-Password`, `ntf-Toasts` ("Changes saved"). Changing the password keeps the user logged in (decided 5 Dec 2026).
+- [x] Forgot password always shows the neutral AUTH-18 message.
+- [x] The Supabase reset link opens AUTH-19; expired or used links show AUTH-21; success shows AUTH-20.
+- [x] Change password checks the current password and the password rules.
 
 **Claude Code verifies:**
 - **API/Auth:** unknown email (same response), expired and reused links, wrong current password.
@@ -136,10 +136,10 @@ UC-01 (reset), UC-03, SFR-003, sequences 5.4.1 and 5.4.3. Boards: `auth-Forgot`,
 
 ## F4 Profiles (module 1)
 UC-03, SFR-003, sequence 5.4.3. Boards: `pat-Profile`, `pat-ProfileEdit`, `doc-Profile`, `doc-ProfileEdit`, `adm-Profile`.
-- [ ] Show and edit only ERD fields: full name (all); age, gender, contact number (patient, D3); specialization (doctor). Email cannot be changed.
-- [ ] Doctors cannot change their PMDC (licence) number themselves; it is shown read-only.
-- [ ] Settings tabs: Profile and Password only (Notifications and Privacy are not built).
-- [ ] Validation errors in the ERR-14 pattern.
+- [x] Show and edit only ERD fields: full name (all); age, gender, contact number and medical history (patient, D3; medical history decided 5 Dec 2026); specialization (doctor). Email cannot be changed.
+- [x] Doctors cannot change their PMDC (licence) number themselves; it is shown read-only.
+- [x] Settings tabs: Profile and Password only (Notifications and Privacy are not built).
+- [x] Validation errors in the ERR-14 pattern.
 
 **Claude Code verifies:**
 - **API:** each role can edit only its own allowed fields; email, role, status and licence number cannot be changed through `PATCH /me`; 401 when signed out.

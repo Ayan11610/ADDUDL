@@ -3,19 +3,11 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ROLE_HOME, ROLE_LABEL } from '../../auth/roles.js';
 import useAuth from '../../auth/useAuth.js';
+import { initials } from '../../lib/format.js';
 import Icon from '../ui/Icon.jsx';
 import Logo from '../ui/Logo.jsx';
 import LogoutDialog from './LogoutDialog.jsx';
 import { NAV_ITEMS } from './navItems.js';
-
-function initials(name) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join('');
-}
 
 export default function Sidebar() {
   const { user } = useAuth();

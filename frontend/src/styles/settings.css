@@ -1,0 +1,98 @@
+/* Settings pages (pat-Profile, pat-ProfileEdit, pat-Password, doc-*; admins use the same):
+   tab track (.tabs), section card (.sec), label/value rows (.kv) and the large avatar (.av.l). */
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--tint);
+  border-radius: 12px;
+  align-self: flex-start;
+}
+
+.tabs a {
+  padding: 7px 16px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 9px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tabs a:hover {
+  color: var(--forest);
+}
+
+.tabs a.on {
+  color: var(--forest);
+  background: var(--surface);
+}
+
+.sec {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 6px 20px 10px;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  font-size: var(--fs-small);
+}
+
+.kv span,
+.kv div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.kv span {
+  color: var(--text-muted);
+}
+
+.kv div {
+  color: var(--forest);
+  font-weight: 500;
+  white-space: pre-line;
+}
+
+.av.l {
+  width: 60px;
+  height: 60px;
+  font-size: 19px;
+}
+
+.profile-head {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.profile-head > .row {
+  gap: 14px;
+}
+
+.profile-head b {
+  font-size: 16px;
+  color: var(--forest);
+}
+
+.profile-form .fg {
+  max-width: 720px;
+}
+
+.profile-actions {
+  margin-top: 20px;
+}
+
+.password-form {
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sec > .al {
+  margin: 14px 0;
+}

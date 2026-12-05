@@ -15,8 +15,8 @@ The team works one person at a time. This file is committed together with the co
 | F0 | 11 | Project setup, database and storage | Done | 2026-12-05 Ayan |
 | F1 | 1 | Login, logout, sessions, role routing | In progress (landing on PAT-01/PAT-02 waits for F7) | 2026-12-05 Ayan |
 | F2 | 1 | Registration and email verification | In progress (ADM-03 listing waits for F5) | 2026-12-05 Ayan |
-| F3 | 1 | Password reset and change password | Not started | |
-| F4 | 1 | Profiles | Not started | |
+| F3 | 1 | Password reset and change password | Done | 2026-12-05 Muhammad Yahya |
+| F4 | 1 | Profiles | Done | 2026-12-05 Muhammad Yahya |
 | F5 | 1 | Doctor verification | Not started | |
 | F6 | 1 | User account management | Not started | |
 | F7 | 1 | Dashboards and navigation | Not started | |
@@ -57,6 +57,71 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-05 (PKT) · Muhammad Yahya · Phone accepts 03XXXXXXXXX
+
+**Asked:** phone at most 11 digits, accept numbers starting with 0 and convert them to +92; then stop a 12th digit from being typed.
+**Done:** new `components/ui/PhoneInput.jsx` (registration and profile edit) refuses keystrokes or pastes past 11 digits (12 in the +92 form) or with letters; the backend answers "11 digits max" for longer input sent directly. Playwright: typing 12 digits keeps 11, dashes and spaces fine, +92 form stops at the full number, letters refused. Also: phone accepts `03XXXXXXXXX` (exactly 11 digits) or `+92 3XX XXXXXXX`, ignoring spaces and dashes; the backend saves `+92 3XX XXXXXXX` (`fields.check_phone`, `validators.js`). Message "Enter a number like 0300 0000000". Placeholder kept as the boards show.
+**Verified by Claude Code:** JS and Python agree on 13 inputs (11 and 12 digits, 10 digits, 04..., missing 0, +92 0300, empty). `PATCH /me` with `03111234567` saved `+92 311 1234567`; 12 digits refused (422). Temporary account deleted.
+**Decisions:** 0 form for phone (Muhammad Yahya, 5 Dec 2026; in docs/DECISIONS.md).
+**Git:** not committed.
+
+### 2026-12-05 (PKT) · Muhammad Yahya · Stronger password rules, resetPassword name
+
+**Asked:** rename the reset call to match the class diagram, and add password constraints for security.
+**Done:** `requestReset` renamed to `resetPassword` (class diagram 5.3). Password rules: 8 to 72 characters, upper and lower case, a number, a symbol (Supabase's set), no space at either end, not the email. Same rules in `frontend/src/lib/validators.js` (registration, reset, change password; hint `PASSWORD_HINT`) and `backend/app/schemas/fields.py` (registration, `POST /me/password`). `apply_auth_emails.py` now also sets Supabase's password policy (min 8, lower/upper/numbers/symbols; value checked against the Supabase Management API spec).
+**Verified by Claude Code:** JS and Python rules agree on 47 passwords (every symbol, edges at 8 and 72, spaces, email). API: weak passwords refused at registration and change password with the right message; strong change 204. Playwright: hint and each rule message on change password and registration (screenshots checked). Temporary account and files deleted.
+**Not done:** Supabase's policy is not applied yet: this machine has no `SUPABASE_ACCESS_TOKEN`. **Ayan:** after pulling, run `python -m app.scripts.apply_auth_emails` from `backend/`. Until then the reset page is checked only in the browser (Supabase still accepts 6+ characters there).
+**Decisions:** stronger password rules and the Supabase policy (Muhammad Yahya, 5 Dec 2026; in docs/DECISIONS.md).
+**Git:** not committed.
+**Next:** commit F3 and F4; Ayan applies the Supabase policy.
+
+### 2026-12-05 (PKT) · Muhammad Yahya · Admin Settings view only
+
+**Asked:** the admin should not change the password in Settings or edit their details, only view them.
+**Done:** admin Settings shows the profile card (name, email, role) with no tabs, no Edit and no password form (`SettingsPage`, `ProfileView`, `profileFields.js`, admin route without the password tab). Backend: `PATCH /me` and `POST /me/password` are for patients and doctors only (`require_role`), so admins get 403.
+**Verified by Claude Code:** API with temporary accounts: admin `GET /me` 200, `PATCH /me` 403, `POST /me/password` 403 and the password unchanged; patient edit 200 and password change 204 still work. Playwright: admin Settings shows title, rows, no Edit, no tabs, no password fields (also at `/admin/settings/password`); patient still has tabs and Edit. Screenshot checked. Temporary accounts and check files deleted.
+**Decisions:** admin Settings view only, following use case 3.4 and sequence 5.4.3 (Muhammad Yahya, 5 Dec 2026; replaces the earlier same-day admin edit choice; in docs/DECISIONS.md).
+**Plan check:** F3 and F4 still fully ticked.
+**Git:** not committed.
+**Next:** commit F3 and F4 when Muhammad Yahya is satisfied; then F7 dashboards (Yahya per D14) or F5 (Ayan).
+
+### 2026-12-05 (PKT) · Muhammad Yahya · F3 and F4 changes
+
+**Asked:** do not log the user out after a password change; give the admin the same profile page as patients.
+**Done:**
+- Change password keeps the session: `POST /me/password` checks the current password, then sets the new one with the caller's own token (`PUT /auth/v1/user`, new `access_token` dependency in `api/deps.py`). The admin API used before ended every session, this one too, so the user would have been logged out within the hour. Supabase still ends the user's other sessions.
+- Toast (ntf-Toasts "Changes saved"): `components/ui/ToastProvider.jsx`, `toastContext.js`, `hooks/useToast.js`, styles in `feedback.css`; shown after a password change (form clears) and a profile save.
+- Admin: Settings with Profile and Password tabs (same components as patients); edits the full name only (`PATCH /me` now open to admins with name only). `AdminProfilePage` removed; AUTH-20 now only follows the email reset.
+**Verified by Claude Code:** API 20 of 20 with temporary accounts: admin name edit, admin email/role/access level/status/age refused, empty name 422, 401; after a password change the same token and a session refresh still work, another device's session ends, the new password works; refused cases again (no or bad token 401, weak password 422, blocked 403). Playwright 19 of 19: wrong current password, toast shows and closes by itself and with X, form clears, still logged in after reload, profile save toast, admin Settings tabs, view, edit with read-only email, empty-name error, saved name in the sidebar, confirm mismatch, admin password change stays logged in, doctor profile unchanged. Screenshots checked: toast matches ntf-Toasts; admin page matches the patient Settings layout. Temporary accounts and check files deleted.
+**Decisions:** stay logged in after a password change with the "Changes saved" toast; the same toast after a profile save; admin profile as the patient Settings page, name only, beyond use case 3.4 and sequence 5.4.3 (Muhammad Yahya, 5 Dec 2026; in docs/DECISIONS.md).
+**Plan check:** F3 and F4 still fully ticked.
+**Git:** not committed.
+**Next:** commit F3 and F4 when Muhammad Yahya is satisfied; then F7 dashboards (Yahya per D14) or F5 (Ayan).
+
+### 2026-12-05 (PKT) · Muhammad Yahya · F3 and F4
+
+**Asked:** build F3 (password reset and change password) and F4 (profiles) together, with the decisions below.
+**Done:**
+- Backend: `GET /me` now returns the role's profile (`patient` or `doctor`); `PATCH /me` for patients and doctors only (admin 403), partial, refuses any other field with 422 (`services/profile_service.py`); `POST /me/password` checks the current password through Supabase (`verifyCredentials`, extra session closed at once), then sets the new one (`services/password_service.py`). Field rules moved to `schemas/fields.py`, shared by registration and profile.
+- Frontend: forgot password `/forgot-password` (AUTH-17) → `/forgot-password/sent` (AUTH-18); reset link `/reset-password` (AUTH-19, or AUTH-21 when expired, used or missing; tokens kept in memory only and removed from the address bar) → `/password-updated` (AUTH-20). Settings for patients and doctors with Profile and Password tabs (`features/profile/`: view PAT-51/DOC-32, edit PAT-52/DOC-33, password PAT-53/DOC-34); admin Settings item → ADM-21 (Account and Password cards). As the boards link it, a successful change closes the session and shows AUTH-20. New: `hooks/useForm.js`, `lib/format.js` (initials, moved from Sidebar), `styles/settings.css`.
+**Verified by Claude Code:** API, 40 of 40 checks with temporary accounts: profile per role, valid edits saved, another patient untouched, field errors, email/role/status/PMDC/IDs refused (422), admin PATCH 403, signed out 401, blocked 403; password: wrong current (422 "Incorrect password"), rules, 401, 403 blocked, session still valid after the check, change for each role (old password refused, new works); unknown email reset 200; recovery link lands on `/reset-password`, a used link returns an error. Registration errors and duplicate email unchanged after the refactor. Playwright, every flow passed: forgot (error, AUTH-18), reset (mismatch and rule errors, success, no session left, log in with the new password), used and missing link AUTH-21, patient and doctor view, edit, errors, cancel, save (sidebar name follows, kept after reload), wrong current password, change → AUTH-20 → log in; admin console flow → `/admin/login`; signed-out settings → login and back; patient on admin settings → ERR-02. Screenshots compared with auth-Forgot, auth-ResetSent, auth-Reset, auth-ResetDone, auth-ResetInvalid, pat-Profile, pat-ProfileEdit, pat-Password, doc-Profile, doc-ProfileEdit, doc-Password, adm-Profile: match, apart from the agreed omissions (City, Hospital, doctor phone, Notifications and Privacy tabs, search and bell) and the medical history field. Not checked: a reset email to a real inbox (the link was made with the admin API, so no email was sent to a test address). Temporary accounts and check files deleted.
+**Decisions:** medical history on the profile in the City position (Muhammad Yahya, 5 Dec 2026; in docs/DECISIONS.md).
+**Plan check:** F3 all 3 ticked; F4 all 4 ticked.
+**Git:** not committed.
+**Next:** commit F3 and F4 when Muhammad Yahya is satisfied; then F7 dashboards (Yahya per D14) or F5 (Ayan).
+
+### 2026-12-05 (PKT) · Muhammad Yahya · F3 and F4 (decisions only)
+
+**Asked:** set up and check the local environment; explain F3; answered the F3 questions.
+**Done:**
+- Local setup on Muhammad Yahya's machine (not in git): `backend/.env` and `frontend/.env` split from one root file; `backend/.venv` created and packages installed.
+- Decisions recorded in `docs/DECISIONS.md`; `docs/SCREENS.md` `adm-Navigation` note updated (admin Settings shown, opens ADM-21).
+**Verified by Claude Code:** database connects, Alembic at `0010` (head), all ten tables present with the seeded admin, questionnaire (20 questions) and engine; JWKS 200; service key accepted by the Auth admin API; `mri-scans` bucket private; API started, `/health` 200, `/me` without token 401. No feature code yet.
+**Decisions:** `POST /me/password` for change password; F3 and F4 built together; ADM-21 with both cards; admin Settings nav item opens ADM-21 (Muhammad Yahya, 5 Dec 2026).
+**Plan check:** no criteria ticked yet.
+**Git:** not committed.
+**Next:** answer the F4 question on medical history, then build F3 and F4 after the go-ahead.
 
 ### 2026-12-05 (PKT) · Ayan · F2
 

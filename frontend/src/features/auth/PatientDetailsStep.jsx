@@ -2,6 +2,7 @@
 // date-of-birth position, contact_no from phone, medical_history in place of city.
 import Alert from '../../components/ui/Alert.jsx';
 import Field from '../../components/ui/Field.jsx';
+import PhoneInput from '../../components/ui/PhoneInput.jsx';
 import { GENDERS } from '../../lib/validators.js';
 
 export default function PatientDetailsStep({ form }) {
@@ -23,7 +24,7 @@ export default function PatientDetailsStep({ form }) {
         </Field>
       </div>
       <Field id="contact_no" label="Phone" error={errors.contact_no}>
-        <input {...bind('contact_no')} type="tel" autoComplete="tel" placeholder="+92 300 0000000" />
+        <PhoneInput {...bind('contact_no')} />
       </Field>
       <Field id="medical_history" label="Medical history (optional)" error={errors.medical_history}>
         <textarea {...bind('medical_history', 'ta')} />
