@@ -1,0 +1,2221 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T06:31:05Z"
+ },
+ "title": "ADDS \u00b7 All screens \u00b7 Natural Sage",
+ "launch": {
+  "view": "canvas",
+  "page": "public"
+ },
+ "pages": [
+  {
+   "id": "brand",
+   "name": "Logo"
+  },
+  {
+   "id": "public",
+   "name": "Public website"
+  },
+  {
+   "id": "auth",
+   "name": "Login & registration"
+  },
+  {
+   "id": "auth2",
+   "name": "Password, session & onboarding"
+  },
+  {
+   "id": "pat-home",
+   "name": "Patient \u00b7 dashboard & screening"
+  },
+  {
+   "id": "pat-mri",
+   "name": "Patient \u00b7 MRI & results"
+  },
+  {
+   "id": "pat-appt",
+   "name": "Patient \u00b7 appointments"
+  },
+  {
+   "id": "pat-rep",
+   "name": "Patient \u00b7 reports & history"
+  },
+  {
+   "id": "pat-acc",
+   "name": "Patient \u00b7 feedback & settings"
+  },
+  {
+   "id": "doc-home",
+   "name": "Doctor \u00b7 dashboard & appointments"
+  },
+  {
+   "id": "doc-case",
+   "name": "Doctor \u00b7 patients & case review"
+  },
+  {
+   "id": "doc-mri",
+   "name": "Doctor \u00b7 MRI & reports"
+  },
+  {
+   "id": "doc-acc",
+   "name": "Doctor \u00b7 settings"
+  },
+  {
+   "id": "adm",
+   "name": "Admin \u00b7 dashboard & verification"
+  },
+  {
+   "id": "adm2",
+   "name": "Admin \u00b7 users, feedback & system"
+  },
+  {
+   "id": "cmp",
+   "name": "Dialogs & components"
+  },
+  {
+   "id": "ntf",
+   "name": "Notifications & emails"
+  },
+  {
+   "id": "load",
+   "name": "Loading states"
+  },
+  {
+   "id": "empty",
+   "name": "Empty states"
+  },
+  {
+   "id": "err",
+   "name": "Error pages"
+  }
+ ],
+ "boards": {
+  "Brand.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "Logo",
+   "page": "brand",
+   "is_interactive": true
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-01 \u00b7 Landing page",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-About.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-02 \u00b7 About ADDS",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-HowItWorks.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-03 \u00b7 How it works",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-Stages.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-04 \u00b7 About Alzheimer's stages",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-ForDoctors.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-05 \u00b7 For doctors",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-FindDoctor.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-06 \u00b7 Find a doctor (public)",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-Faq.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-07 \u00b7 FAQ",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-Contact.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-08 \u00b7 Contact us",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-ContactSent.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-09 \u00b7 Contact form \u00b7 success",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-Disclaimer.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-10 \u00b7 Medical disclaimer",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-Privacy.dc.html": {
+   "x": 0,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-11 \u00b7 Privacy policy",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-Terms.dc.html": {
+   "x": 1520,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-12 \u00b7 Terms of use",
+   "page": "public",
+   "is_interactive": true
+  },
+  "pub-Cookies.dc.html": {
+   "x": 3040,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PUB-13 \u00b7 Cookie consent",
+   "page": "public",
+   "is_interactive": true
+  },
+  "auth-Login.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-01 \u00b7 Login",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-LoginInvalid.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-02 \u00b7 Login \u00b7 invalid credentials",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-LoginPending.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-03 \u00b7 Login \u00b7 doctor pending",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-LoginRejected.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-04 \u00b7 Login \u00b7 doctor rejected",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-LoginBlocked.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-05 \u00b7 Login \u00b7 account blocked",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-LoginLocked.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-06 \u00b7 Login \u00b7 too many attempts",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-AdminLogin.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-07 \u00b7 Admin login",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-RegisterRole.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-08 \u00b7 Register \u00b7 account type",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-RegisterPatient.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-09a \u00b7 Patient registration \u00b7 account",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-RegisterPatient2.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-09b \u00b7 Patient registration \u00b7 details",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-RegisterDoctor.dc.html": {
+   "x": 0,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-10a \u00b7 Doctor registration \u00b7 account",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-RegisterDoctor2.dc.html": {
+   "x": 1520,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-10b \u00b7 Doctor registration \u00b7 professional",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-RegisterErrors.dc.html": {
+   "x": 3040,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-11 \u00b7 Registration \u00b7 validation errors",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-RegisterDuplicate.dc.html": {
+   "x": 4560,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-12 \u00b7 Registration \u00b7 email exists",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-RegisterSuccess.dc.html": {
+   "x": 6080,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-13 \u00b7 Patient registration success",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-DoctorSubmitted.dc.html": {
+   "x": 0,
+   "y": 3360,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-14 \u00b7 Doctor registration submitted",
+   "page": "auth",
+   "is_interactive": true
+  },
+  "auth-VerifyEmail.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-15 \u00b7 Verification email sent",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-EmailVerified.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-16a \u00b7 Email verified",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-LinkExpired.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-16b \u00b7 Verification link expired",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-Forgot.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-17 \u00b7 Forgot password",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-ResetSent.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-18 \u00b7 Reset link sent",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-Reset.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-19 \u00b7 Reset password",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-ResetDone.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-20 \u00b7 Password updated",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-ResetInvalid.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-21 \u00b7 Reset link invalid",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-LoggedOut.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-22 \u00b7 Logged out",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-SessionExpired.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-23 \u00b7 Session expired",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-OnboardPatient.dc.html": {
+   "x": 0,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-24 \u00b7 Onboarding \u00b7 patient",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "auth-OnboardDoctor.dc.html": {
+   "x": 1520,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "AUTH-25 \u00b7 Onboarding \u00b7 doctor",
+   "page": "auth2",
+   "is_interactive": true
+  },
+  "pat-Dashboard.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-01 \u00b7 Patient dashboard",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-DashboardNew.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-02 \u00b7 Dashboard \u00b7 new user",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-Navigation.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-03 \u00b7 Navigation",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-ScreeningIntro.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-04 \u00b7 Screening \u00b7 intro",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-Question.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-05 \u00b7 Screening \u00b7 question",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-QuestionIncomplete.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-06 \u00b7 Screening \u00b7 unanswered",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-ScreeningReview.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-07 \u00b7 Screening \u00b7 review answers",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-ScreeningEvaluating.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-08 \u00b7 Screening \u00b7 evaluating",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-ScreeningResult.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-09 \u00b7 Screening \u00b7 result",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-ScreeningDeferred.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-10 \u00b7 Screening \u00b7 deferred",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-ScreeningHistory.dc.html": {
+   "x": 0,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-11 \u00b7 Screening history",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-ScreeningDetail.dc.html": {
+   "x": 1520,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-12 \u00b7 Screening detail",
+   "page": "pat-home",
+   "is_interactive": true
+  },
+  "pat-Scans.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-13 \u00b7 MRI scans list",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-Upload.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-15 \u00b7 Upload MRI",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-Uploading.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-16 \u00b7 Upload \u00b7 in progress",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-Validating.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-17 \u00b7 Upload \u00b7 validating",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-UploadInvalid.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-18 \u00b7 Upload \u00b7 invalid file",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-UploadTooLarge.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-19 \u00b7 Upload \u00b7 file too large",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-UploadSuccess.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-20 \u00b7 Upload \u00b7 success",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-ScanViewer.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-21 \u00b7 MRI scan viewer",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-AnalysisConfirm.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-22 \u00b7 Analysis \u00b7 confirm",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-AnalysisRunning.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-23 \u00b7 Analysis \u00b7 in progress",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-Result.dc.html": {
+   "x": 0,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-24 \u00b7 AI analysis result",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-Explainability.dc.html": {
+   "x": 1520,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-25 \u00b7 Explainability map viewer",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-ExplainLoading.dc.html": {
+   "x": 3040,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-26 \u00b7 Explainability \u00b7 generating",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-AnalysisFailed.dc.html": {
+   "x": 4560,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-27 \u00b7 Analysis \u00b7 failed",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-Results.dc.html": {
+   "x": 6080,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-28 \u00b7 AI results list",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-ResultReviewed.dc.html": {
+   "x": 0,
+   "y": 3360,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-29 \u00b7 AI result \u00b7 with remarks",
+   "page": "pat-mri",
+   "is_interactive": true
+  },
+  "pat-Appointments.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-30 \u00b7 Appointments",
+   "page": "pat-appt",
+   "is_interactive": true
+  },
+  "pat-FindDoctor.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-32 \u00b7 Find a doctor",
+   "page": "pat-appt",
+   "is_interactive": true
+  },
+  "pat-DoctorProfile.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-33 \u00b7 Doctor profile",
+   "page": "pat-appt",
+   "is_interactive": true
+  },
+  "pat-Book.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-34 \u00b7 Book appointment",
+   "page": "pat-appt",
+   "is_interactive": true
+  },
+  "pat-BookSlotTaken.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-35 \u00b7 Book \u00b7 slot unavailable",
+   "page": "pat-appt",
+   "is_interactive": true
+  },
+  "pat-BookConfirmed.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-36 \u00b7 Booking confirmation",
+   "page": "pat-appt",
+   "is_interactive": true
+  },
+  "pat-Appointment.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-37 \u00b7 Appointment detail",
+   "page": "pat-appt",
+   "is_interactive": true
+  },
+  "pat-Reschedule.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-38 \u00b7 Reschedule appointment",
+   "page": "pat-appt",
+   "is_interactive": true
+  },
+  "pat-Reports.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-39 \u00b7 Reports list",
+   "page": "pat-rep",
+   "is_interactive": true
+  },
+  "pat-Report.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-41 \u00b7 Report viewer",
+   "page": "pat-rep",
+   "is_interactive": true
+  },
+  "pat-ReportDownloading.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-42 \u00b7 Report \u00b7 downloading",
+   "page": "pat-rep",
+   "is_interactive": true
+  },
+  "pat-History.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-43 \u00b7 Assessment history",
+   "page": "pat-rep",
+   "is_interactive": true
+  },
+  "pat-HistoryRecord.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-45 \u00b7 History record detail",
+   "page": "pat-rep",
+   "is_interactive": true
+  },
+  "pat-Compare.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-46 \u00b7 Compare results",
+   "page": "pat-rep",
+   "is_interactive": true
+  },
+  "pat-Feedback.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-47 \u00b7 Submit feedback",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "pat-FeedbackError.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-48 \u00b7 Feedback \u00b7 rating missing",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "pat-FeedbackSent.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-49 \u00b7 Feedback submitted",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "pat-MyFeedback.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-50 \u00b7 My feedback",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "pat-Profile.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-51 \u00b7 Profile",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "pat-ProfileEdit.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-52 \u00b7 Edit profile",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "pat-Password.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-53 \u00b7 Change password",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "pat-NotifSettings.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-54 \u00b7 Notification settings",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "pat-Privacy.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-55 \u00b7 Privacy and data",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "pat-Notifications.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-56 \u00b7 Notifications centre",
+   "page": "pat-acc",
+   "is_interactive": true
+  },
+  "doc-Dashboard.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-01 \u00b7 Doctor dashboard",
+   "page": "doc-home",
+   "is_interactive": true
+  },
+  "doc-Pending.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-02 \u00b7 Pending verification",
+   "page": "doc-home",
+   "is_interactive": true
+  },
+  "doc-Navigation.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-03 \u00b7 Navigation",
+   "page": "doc-home",
+   "is_interactive": true
+  },
+  "doc-Requests.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-04 \u00b7 Appointment requests",
+   "page": "doc-home",
+   "is_interactive": true
+  },
+  "doc-Calendar.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-05 \u00b7 Appointments calendar",
+   "page": "doc-home",
+   "is_interactive": true
+  },
+  "doc-Appointments.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-06 \u00b7 Appointments list",
+   "page": "doc-home",
+   "is_interactive": true
+  },
+  "doc-Appointment.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-07 \u00b7 Appointment detail",
+   "page": "doc-home",
+   "is_interactive": true
+  },
+  "doc-Availability.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-08 \u00b7 Manage availability",
+   "page": "doc-home",
+   "is_interactive": true
+  },
+  "doc-Patients.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-10 \u00b7 My patients",
+   "page": "doc-case",
+   "is_interactive": true
+  },
+  "doc-Patient.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-12 \u00b7 Patient profile",
+   "page": "doc-case",
+   "is_interactive": true
+  },
+  "doc-Queue.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-13 \u00b7 Cases awaiting review",
+   "page": "doc-case",
+   "is_interactive": true
+  },
+  "doc-CaseReview.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-14 \u00b7 Case review workspace",
+   "page": "doc-case",
+   "is_interactive": true
+  },
+  "doc-Remarks.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-16 \u00b7 Add clinical remarks",
+   "page": "doc-case",
+   "is_interactive": true
+  },
+  "doc-Reviewed.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-17 \u00b7 Case reviewed",
+   "page": "doc-case",
+   "is_interactive": true
+  },
+  "doc-PatientHistory.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-18 \u00b7 Patient assessment history",
+   "page": "doc-case",
+   "is_interactive": true
+  },
+  "doc-Scans.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-19 \u00b7 Patient MRI scans",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-UploadScan.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-20 \u00b7 Upload MRI for patient",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-ScanViewer.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-21 \u00b7 MRI scan viewer",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-AnalysisRunning.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-22 \u00b7 Run analysis \u00b7 in progress",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-Result.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-23 \u00b7 Analysis result",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-Explain.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-24 \u00b7 Explainability side by side",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-AnalysisFailed.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-25 \u00b7 Analysis failed",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-Reports.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-26 \u00b7 Reports list",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-ReportSelect.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-27 \u00b7 Generate report \u00b7 select",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-ReportEditor.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-28 \u00b7 Report preview and editor",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-ReportBlocked.dc.html": {
+   "x": 0,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-29 \u00b7 Report \u00b7 missing data",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-ReportSaved.dc.html": {
+   "x": 1520,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-30 \u00b7 Report saved",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-Report.dc.html": {
+   "x": 3040,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-31 \u00b7 Report viewer",
+   "page": "doc-mri",
+   "is_interactive": true
+  },
+  "doc-Profile.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-32 \u00b7 Doctor profile",
+   "page": "doc-acc",
+   "is_interactive": true
+  },
+  "doc-ProfileEdit.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-33 \u00b7 Edit profile",
+   "page": "doc-acc",
+   "is_interactive": true
+  },
+  "doc-Password.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-34 \u00b7 Change password",
+   "page": "doc-acc",
+   "is_interactive": true
+  },
+  "doc-NotifSettings.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-35 \u00b7 Notification settings",
+   "page": "doc-acc",
+   "is_interactive": true
+  },
+  "doc-Notifications.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-36 \u00b7 Notifications centre",
+   "page": "doc-acc",
+   "is_interactive": true
+  },
+  "adm-Dashboard.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-01 \u00b7 Admin dashboard",
+   "page": "adm",
+   "is_interactive": true
+  },
+  "adm-Navigation.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-02 \u00b7 Navigation",
+   "page": "adm",
+   "is_interactive": true
+  },
+  "adm-Verifications.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-03 \u00b7 Pending doctor verifications",
+   "page": "adm",
+   "is_interactive": true
+  },
+  "adm-Application.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-05 \u00b7 Doctor application detail",
+   "page": "adm",
+   "is_interactive": true
+  },
+  "adm-Document.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-06 \u00b7 Licence document preview",
+   "page": "adm",
+   "is_interactive": true
+  },
+  "adm-VerifyHistory.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-07 \u00b7 Verification history",
+   "page": "adm",
+   "is_interactive": true
+  },
+  "adm-Users.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-08 \u00b7 All users",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-PatientUser.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-10 \u00b7 User detail \u00b7 patient",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-DoctorUser.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-11 \u00b7 User detail \u00b7 doctor",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-UpdateStatus.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-12 \u00b7 Update account status",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-StatusFailed.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-13 \u00b7 Status update failed",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-Feedback.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-14 \u00b7 Feedback list",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-FeedbackDetail.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-15 \u00b7 Feedback detail",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-Stats.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-17 \u00b7 System statistics",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-Audit.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-18 \u00b7 Activity and audit log",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-Questions.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-19 \u00b7 Questionnaire management",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-Settings.dc.html": {
+   "x": 0,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-20 \u00b7 System settings",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "adm-Profile.dc.html": {
+   "x": 1520,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-21 \u00b7 Admin profile and password",
+   "page": "adm2",
+   "is_interactive": true
+  },
+  "cmp-Dialogs1.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "CMP-01\u201306 \u00b7 Dialogs \u00b7 confirmations",
+   "page": "cmp",
+   "is_interactive": true
+  },
+  "cmp-Dialogs2.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "CMP-07\u201312 \u00b7 Dialogs \u00b7 actions",
+   "page": "cmp",
+   "is_interactive": true
+  },
+  "cmp-Dialogs3.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "CMP-13\u201314 \u00b7 Dialogs \u00b7 disclaimer and consent",
+   "page": "cmp",
+   "is_interactive": true
+  },
+  "cmp-Lightbox.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "CMP-15 \u00b7 Image lightbox",
+   "page": "cmp",
+   "is_interactive": true
+  },
+  "cmp-Menus.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "CMP-16\u201317 \u00b7 Menus and dropdowns",
+   "page": "cmp",
+   "is_interactive": true
+  },
+  "cmp-ListControls.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "CMP-18\u201320 \u00b7 List controls",
+   "page": "cmp",
+   "is_interactive": true
+  },
+  "cmp-Badges.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "CMP-21 \u00b7 Badges, stages and buttons",
+   "page": "cmp",
+   "is_interactive": true
+  },
+  "cmp-MobileNav.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "CMP-22 \u00b7 Mobile navigation",
+   "page": "cmp",
+   "is_interactive": true
+  },
+  "ntf-PatientEvents.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "NTF-01\u201320 \u00b7 Events \u00b7 patient",
+   "page": "ntf",
+   "is_interactive": true
+  },
+  "ntf-DoctorAdminEvents.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "NTF-02\u201321 \u00b7 Events \u00b7 doctor and admin",
+   "page": "ntf",
+   "is_interactive": true
+  },
+  "ntf-Toasts.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "NTF-22\u201325 \u00b7 Toast messages",
+   "page": "ntf",
+   "is_interactive": true
+  },
+  "ntf-Centre.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "NTF-26 \u00b7 Notifications panel",
+   "page": "ntf",
+   "is_interactive": true
+  },
+  "ntf-EmailBase.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "NTF-28 \u00b7 Email template base",
+   "page": "ntf",
+   "is_interactive": true
+  },
+  "ntf-EmailsPatient.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "NTF-E1 \u00b7 Emails \u00b7 patient",
+   "page": "ntf",
+   "is_interactive": true
+  },
+  "ntf-EmailsDoctorAdmin.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "NTF-E2 \u00b7 Emails \u00b7 doctor and admin",
+   "page": "ntf",
+   "is_interactive": true
+  },
+  "load-App.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-15 \u00b7 Global page loader",
+   "page": "load",
+   "is_interactive": true
+  },
+  "load-TopBar.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-15b \u00b7 Page transition loader",
+   "page": "load",
+   "is_interactive": true
+  },
+  "load-Processing.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-15c \u00b7 Processing loader",
+   "page": "load",
+   "is_interactive": true
+  },
+  "load-Dashboard.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-16a \u00b7 Skeleton \u00b7 dashboard",
+   "page": "load",
+   "is_interactive": true
+  },
+  "load-Table.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-16b \u00b7 Skeleton \u00b7 table",
+   "page": "load",
+   "is_interactive": true
+  },
+  "load-Detail.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-16c \u00b7 Skeleton \u00b7 detail",
+   "page": "load",
+   "is_interactive": true
+  },
+  "load-Inline.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-16d\u2013f \u00b7 Inline loaders",
+   "page": "load",
+   "is_interactive": true
+  },
+  "pat-ScansEmpty.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-14 \u00b7 MRI scans \u00b7 empty",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "pat-AppointmentsEmpty.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-31 \u00b7 Appointments \u00b7 empty",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "pat-ReportsEmpty.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-40 \u00b7 Reports \u00b7 empty",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "pat-HistoryEmpty.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "PAT-44 \u00b7 History \u00b7 no records",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "doc-RequestsEmpty.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-09 \u00b7 Requests \u00b7 empty",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "doc-PatientsEmpty.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-11 \u00b7 Patients \u00b7 empty",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "doc-NoAnalysis.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "DOC-15 \u00b7 Case \u00b7 no analysis",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "adm-VerificationsEmpty.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-04 \u00b7 Verifications \u00b7 empty",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "adm-UsersNoResults.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-09 \u00b7 Users \u00b7 no results",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "adm-FeedbackEmpty.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ADM-16 \u00b7 Feedback \u00b7 empty",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "ntf-CentreEmpty.dc.html": {
+   "x": 0,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "NTF-27 \u00b7 Notifications \u00b7 empty",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "empty-Pattern.dc.html": {
+   "x": 1520,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-17 \u00b7 Empty-state pattern",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "empty-SearchNoResults.dc.html": {
+   "x": 3040,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-18 \u00b7 Search \u00b7 no results",
+   "page": "empty",
+   "is_interactive": true
+  },
+  "err-404.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-01 \u00b7 404",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-403.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-02 \u00b7 403",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-401.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-03 \u00b7 401",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-500.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-04 \u00b7 500",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-503.dc.html": {
+   "x": 6080,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-05 \u00b7 503",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-AIService.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-06 \u00b7 AI service unavailable",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-ScreeningService.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-07 \u00b7 Screening service unavailable",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-Offline.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-08 \u00b7 Offline banner",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-Timeout.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-09 \u00b7 Request timeout",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-ReportFailed.dc.html": {
+   "x": 6080,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-10 \u00b7 Report generation failed",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-DownloadFailed.dc.html": {
+   "x": 0,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-11 \u00b7 Download failed",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-NotFound.dc.html": {
+   "x": 1520,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-12 \u00b7 Record not found",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-Browser.dc.html": {
+   "x": 3040,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-13 \u00b7 Unsupported browser",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-FormValidation.dc.html": {
+   "x": 4560,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-14 \u00b7 Form validation pattern",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-SessionWarning.dc.html": {
+   "x": 6080,
+   "y": 2340,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-19 \u00b7 Session timeout warning",
+   "page": "err",
+   "is_interactive": true
+  },
+  "err-Print.dc.html": {
+   "x": 0,
+   "y": 3360,
+   "w": 1440,
+   "h": 900,
+   "title": "ERR-20 \u00b7 Print view of report",
+   "page": "err",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Brand.dc.html",
+  "Main.dc.html",
+  "pub-About.dc.html",
+  "pub-HowItWorks.dc.html",
+  "pub-Stages.dc.html",
+  "pub-ForDoctors.dc.html",
+  "pub-FindDoctor.dc.html",
+  "pub-Faq.dc.html",
+  "pub-Contact.dc.html",
+  "pub-ContactSent.dc.html",
+  "pub-Disclaimer.dc.html",
+  "pub-Privacy.dc.html",
+  "pub-Terms.dc.html",
+  "pub-Cookies.dc.html",
+  "auth-Login.dc.html",
+  "auth-LoginInvalid.dc.html",
+  "auth-LoginPending.dc.html",
+  "auth-LoginRejected.dc.html",
+  "auth-LoginBlocked.dc.html",
+  "auth-LoginLocked.dc.html",
+  "auth-AdminLogin.dc.html",
+  "auth-RegisterRole.dc.html",
+  "auth-RegisterPatient.dc.html",
+  "auth-RegisterPatient2.dc.html",
+  "auth-RegisterDoctor.dc.html",
+  "auth-RegisterDoctor2.dc.html",
+  "auth-RegisterErrors.dc.html",
+  "auth-RegisterDuplicate.dc.html",
+  "auth-RegisterSuccess.dc.html",
+  "auth-DoctorSubmitted.dc.html",
+  "auth-VerifyEmail.dc.html",
+  "auth-EmailVerified.dc.html",
+  "auth-LinkExpired.dc.html",
+  "auth-Forgot.dc.html",
+  "auth-ResetSent.dc.html",
+  "auth-Reset.dc.html",
+  "auth-ResetDone.dc.html",
+  "auth-ResetInvalid.dc.html",
+  "auth-LoggedOut.dc.html",
+  "auth-SessionExpired.dc.html",
+  "auth-OnboardPatient.dc.html",
+  "auth-OnboardDoctor.dc.html",
+  "pat-Dashboard.dc.html",
+  "pat-DashboardNew.dc.html",
+  "pat-Navigation.dc.html",
+  "pat-ScreeningIntro.dc.html",
+  "pat-Question.dc.html",
+  "pat-QuestionIncomplete.dc.html",
+  "pat-ScreeningReview.dc.html",
+  "pat-ScreeningEvaluating.dc.html",
+  "pat-ScreeningResult.dc.html",
+  "pat-ScreeningDeferred.dc.html",
+  "pat-ScreeningHistory.dc.html",
+  "pat-ScreeningDetail.dc.html",
+  "pat-Scans.dc.html",
+  "pat-Upload.dc.html",
+  "pat-Uploading.dc.html",
+  "pat-Validating.dc.html",
+  "pat-UploadInvalid.dc.html",
+  "pat-UploadTooLarge.dc.html",
+  "pat-UploadSuccess.dc.html",
+  "pat-ScanViewer.dc.html",
+  "pat-AnalysisConfirm.dc.html",
+  "pat-AnalysisRunning.dc.html",
+  "pat-Result.dc.html",
+  "pat-Explainability.dc.html",
+  "pat-ExplainLoading.dc.html",
+  "pat-AnalysisFailed.dc.html",
+  "pat-Results.dc.html",
+  "pat-ResultReviewed.dc.html",
+  "pat-Appointments.dc.html",
+  "pat-FindDoctor.dc.html",
+  "pat-DoctorProfile.dc.html",
+  "pat-Book.dc.html",
+  "pat-BookSlotTaken.dc.html",
+  "pat-BookConfirmed.dc.html",
+  "pat-Appointment.dc.html",
+  "pat-Reschedule.dc.html",
+  "pat-Reports.dc.html",
+  "pat-Report.dc.html",
+  "pat-ReportDownloading.dc.html",
+  "pat-History.dc.html",
+  "pat-HistoryRecord.dc.html",
+  "pat-Compare.dc.html",
+  "pat-Feedback.dc.html",
+  "pat-FeedbackError.dc.html",
+  "pat-FeedbackSent.dc.html",
+  "pat-MyFeedback.dc.html",
+  "pat-Profile.dc.html",
+  "pat-ProfileEdit.dc.html",
+  "pat-Password.dc.html",
+  "pat-NotifSettings.dc.html",
+  "pat-Privacy.dc.html",
+  "pat-Notifications.dc.html",
+  "doc-Dashboard.dc.html",
+  "doc-Pending.dc.html",
+  "doc-Navigation.dc.html",
+  "doc-Requests.dc.html",
+  "doc-Calendar.dc.html",
+  "doc-Appointments.dc.html",
+  "doc-Appointment.dc.html",
+  "doc-Availability.dc.html",
+  "doc-Patients.dc.html",
+  "doc-Patient.dc.html",
+  "doc-Queue.dc.html",
+  "doc-CaseReview.dc.html",
+  "doc-Remarks.dc.html",
+  "doc-Reviewed.dc.html",
+  "doc-PatientHistory.dc.html",
+  "doc-Scans.dc.html",
+  "doc-UploadScan.dc.html",
+  "doc-ScanViewer.dc.html",
+  "doc-AnalysisRunning.dc.html",
+  "doc-Result.dc.html",
+  "doc-Explain.dc.html",
+  "doc-AnalysisFailed.dc.html",
+  "doc-Reports.dc.html",
+  "doc-ReportSelect.dc.html",
+  "doc-ReportEditor.dc.html",
+  "doc-ReportBlocked.dc.html",
+  "doc-ReportSaved.dc.html",
+  "doc-Report.dc.html",
+  "doc-Profile.dc.html",
+  "doc-ProfileEdit.dc.html",
+  "doc-Password.dc.html",
+  "doc-NotifSettings.dc.html",
+  "doc-Notifications.dc.html",
+  "adm-Dashboard.dc.html",
+  "adm-Navigation.dc.html",
+  "adm-Verifications.dc.html",
+  "adm-Application.dc.html",
+  "adm-Document.dc.html",
+  "adm-VerifyHistory.dc.html",
+  "adm-Users.dc.html",
+  "adm-PatientUser.dc.html",
+  "adm-DoctorUser.dc.html",
+  "adm-UpdateStatus.dc.html",
+  "adm-StatusFailed.dc.html",
+  "adm-Feedback.dc.html",
+  "adm-FeedbackDetail.dc.html",
+  "adm-Stats.dc.html",
+  "adm-Audit.dc.html",
+  "adm-Questions.dc.html",
+  "adm-Settings.dc.html",
+  "adm-Profile.dc.html",
+  "cmp-Dialogs1.dc.html",
+  "cmp-Dialogs2.dc.html",
+  "cmp-Dialogs3.dc.html",
+  "cmp-Lightbox.dc.html",
+  "cmp-Menus.dc.html",
+  "cmp-ListControls.dc.html",
+  "cmp-Badges.dc.html",
+  "cmp-MobileNav.dc.html",
+  "ntf-PatientEvents.dc.html",
+  "ntf-DoctorAdminEvents.dc.html",
+  "ntf-Toasts.dc.html",
+  "ntf-Centre.dc.html",
+  "ntf-EmailBase.dc.html",
+  "ntf-EmailsPatient.dc.html",
+  "ntf-EmailsDoctorAdmin.dc.html",
+  "load-App.dc.html",
+  "load-TopBar.dc.html",
+  "load-Processing.dc.html",
+  "load-Dashboard.dc.html",
+  "load-Table.dc.html",
+  "load-Detail.dc.html",
+  "load-Inline.dc.html",
+  "pat-ScansEmpty.dc.html",
+  "pat-AppointmentsEmpty.dc.html",
+  "pat-ReportsEmpty.dc.html",
+  "pat-HistoryEmpty.dc.html",
+  "doc-RequestsEmpty.dc.html",
+  "doc-PatientsEmpty.dc.html",
+  "doc-NoAnalysis.dc.html",
+  "adm-VerificationsEmpty.dc.html",
+  "adm-UsersNoResults.dc.html",
+  "adm-FeedbackEmpty.dc.html",
+  "ntf-CentreEmpty.dc.html",
+  "empty-Pattern.dc.html",
+  "empty-SearchNoResults.dc.html",
+  "err-404.dc.html",
+  "err-403.dc.html",
+  "err-401.dc.html",
+  "err-500.dc.html",
+  "err-503.dc.html",
+  "err-AIService.dc.html",
+  "err-ScreeningService.dc.html",
+  "err-Offline.dc.html",
+  "err-Timeout.dc.html",
+  "err-ReportFailed.dc.html",
+  "err-DownloadFailed.dc.html",
+  "err-NotFound.dc.html",
+  "err-Browser.dc.html",
+  "err-FormValidation.dc.html",
+  "err-SessionWarning.dc.html",
+  "err-Print.dc.html"
+ ],
+ "notes": {
+  "t-brand": {
+   "x": 0,
+   "y": 0,
+   "text": "Logo",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "brand"
+  },
+  "t-public": {
+   "x": 0,
+   "y": 0,
+   "text": "Public website",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "public"
+  },
+  "t-auth": {
+   "x": 0,
+   "y": 0,
+   "text": "Login & registration",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "auth"
+  },
+  "t-auth2": {
+   "x": 0,
+   "y": 0,
+   "text": "Password, session & onboarding",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "auth2"
+  },
+  "t-pat-home": {
+   "x": 0,
+   "y": 0,
+   "text": "Patient \u00b7 dashboard & screening",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "pat-home"
+  },
+  "t-pat-mri": {
+   "x": 0,
+   "y": 0,
+   "text": "Patient \u00b7 MRI & results",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "pat-mri"
+  },
+  "t-pat-appt": {
+   "x": 0,
+   "y": 0,
+   "text": "Patient \u00b7 appointments",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "pat-appt"
+  },
+  "t-pat-rep": {
+   "x": 0,
+   "y": 0,
+   "text": "Patient \u00b7 reports & history",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "pat-rep"
+  },
+  "t-pat-acc": {
+   "x": 0,
+   "y": 0,
+   "text": "Patient \u00b7 feedback & settings",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "pat-acc"
+  },
+  "t-doc-home": {
+   "x": 0,
+   "y": 0,
+   "text": "Doctor \u00b7 dashboard & appointments",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "doc-home"
+  },
+  "t-doc-case": {
+   "x": 0,
+   "y": 0,
+   "text": "Doctor \u00b7 patients & case review",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "doc-case"
+  },
+  "t-doc-mri": {
+   "x": 0,
+   "y": 0,
+   "text": "Doctor \u00b7 MRI & reports",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "doc-mri"
+  },
+  "t-doc-acc": {
+   "x": 0,
+   "y": 0,
+   "text": "Doctor \u00b7 settings",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "doc-acc"
+  },
+  "t-adm": {
+   "x": 0,
+   "y": 0,
+   "text": "Admin \u00b7 dashboard & verification",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "adm"
+  },
+  "t-adm2": {
+   "x": 0,
+   "y": 0,
+   "text": "Admin \u00b7 users, feedback & system",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "adm2"
+  },
+  "t-cmp": {
+   "x": 0,
+   "y": 0,
+   "text": "Dialogs & components",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "cmp"
+  },
+  "t-ntf": {
+   "x": 0,
+   "y": 0,
+   "text": "Notifications & emails",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "ntf"
+  },
+  "t-load": {
+   "x": 0,
+   "y": 0,
+   "text": "Loading states",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "load"
+  },
+  "t-empty": {
+   "x": 0,
+   "y": 0,
+   "text": "Empty states",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "empty"
+  },
+  "t-err": {
+   "x": 0,
+   "y": 0,
+   "text": "Error pages",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "err"
+  }
+ },
+ "designSystems": []
+}

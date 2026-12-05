@@ -1,0 +1,108 @@
+# ADDUDL decisions
+
+This file records what the team has decided and what is still open. Where a decision differs from the SRDS or the boards, the decision wins (see `CLAUDE.md` section 2).
+
+**Rule for Claude Code:** never choose an open decision yourself. When a task depends on one, ask the user, show the options and the recommendation below, then record the answer here (date and who decided) and move it to "Decided".
+
+## Open decisions (ask when building the feature that needs them)
+
+"SRDS impact" says whether an option needs the SRDS to change. The team keeps SRDS changes to the minimum, so options with no impact are preferred.
+
+| ID | Question | Options | Recommendation | SRDS impact | Needed by |
+| --- | --- | --- | --- | --- | --- |
+| D1 | Screening questions and scoring rules | The boards show 20 questions, 4 answers each (Never, Sometimes, Often, Very often), a score out of 30, risk levels Low and Moderate (High implied) and "MRI recommended" (sample history: 11/30 Low, no MRI; 15/30 and 18/30 Moderate, MRI). The team writes the questions (memory, orientation, daily activities, adapted from known tests such as MMSE/MoCA) and sets the weights so the maximum is 30. | Score out of 30 as designed. Low 0–12, Moderate 13–21, High 22–30; `mri_recommended` when the score is at least `threshold_score` (13). The team supplies question text and weights; Claude Code seeds them. | None | F0 (seed), F8 |
+| D2 | MRI file formats, limits and the "brain MRI check" | The boards list DICOM, NIfTI, JPG or PNG up to 50 MB, show a "Brain MRI check" validation step and a slice control for 3D files. Options: A, PNG and JPG only (2D, matches the model and dataset); B, also DICOM and NIfTI (needs extra libraries and 3D-to-2D handling). For the brain MRI check with no AI in Phase 1: a simple image check (greyscale, minimum 128 × 128 px, not blank), or leave the step out until the 8th. | A: PNG and JPG, up to 50 MB, decodes fully, minimum 128 × 128 px; format text on the board changed to "JPG or PNG · max 50 MB"; slice control left out. Brain MRI check = the simple image check in Phase 1, replaced by a model check in the 8th if the team wants. | None (SFR-006 does not fix formats) | F9 |
+| D3 | Registration and profile fields, strictly from the ERD | Patient step 2 board: date of birth, gender, phone, city. ERD: age, gender, contact_no, medical_history. Doctor step 2 board: PMDC number, specialty, hospital, licence document. ERD: license_no, specialization. Options for patient: age entered as a number in the date-of-birth position; phone → contact_no; city left out; medical_history either an optional text area in the board's field style, or left empty in Phase 1. Doctor: PMDC → license_no, specialty → specialization (fixed list), hospital and document left out. | Age as a number in the date-of-birth position; contact_no from phone; city left out; medical_history as an optional text area under Gender (field style `.in.ta`); doctor as listed. | None | F2, F4 |
+| D4 | Fixed clinic hours (values) | Days, start and end time, slot length, booking window. The booking board shows 09:00–11:30 and 14:00–15:00; the doctor onboarding board shows Mon–Fri 09:00–17:00, 30 minutes. | Monday to Friday, 09:00 to 17:00, 30-minute slots, booking up to 4 weeks ahead, same for every verified doctor; values in the backend `.env`. | None | F11 |
+| D5 | Reschedule (PAT-38) and the state machine, which has no "rescheduled" state | A: cancel the old appointment and create a new `PENDING` one for the new slot. B: change the date and slot of the same appointment and set it back to `PENDING`. | A: it uses only the states drawn in figure 5.5. The UI shows it as one action. | None | F12 |
+| D9 | Contact form (PUB-08) with no table to store messages | A: "Send message" opens the user's email app addressed to the support email, with the form text filled in. B: show contact details only and leave out the form. | A | None | F14 |
+| D10 | Upload page states with no design: the gate message, and the data consent dialog (CMP-14) | Gate: use the empty-state pattern (ERR-17) with the reason ("Take the screening first" or "Your latest screening did not recommend an MRI") and one action (Start screening / Book a doctor). Consent: show CMP-14 before the first upload with nothing stored (no ERD field), or leave it out. | Gate as described; leave the consent dialog out (it would store nothing and its "research" option is not in the SRDS). Claude Code shows a screenshot of the gate state for approval before finishing F9. | None | F9 |
+| D11 | Who counts as a doctor's patient (DOC-10, doctor uploads, viewing scans) | Patients with any appointment with that doctor (`PENDING` or `CONFIRMED`), or only `CONFIRMED` | `CONFIRMED` only, so a doctor sees records after accepting the patient | None | F9, F10, F13 |
+| D12 | How AD appears in results and reports under dataset Option B (`docs/DATASET.md`) | Its own label, or reported as the most advanced stage | Decide in the 8th semester | Deviation noted in the final report | 8th |
+| D13 | Display IDs | The boards show `P-1042` (patient) and `A-2041` (scan). The ERD's IDs are strings. Options: designed formats with a counter per type: `P-` patient, `D-` doctor, `ADM-` admin, `A-` scan (as the boards show), `SC-` screening, `AP-` appointment; or UUIDs shown shortened. | Designed formats as listed (admins get `ADM-` so `A-` stays the scan prefix the boards use) | None | F0 |
+| D14 | Who builds what | Suggested split in `PHASE-1-PLAN.md` by module (Yahya: module 1 accounts, dashboards and module 3 screening; Ayan: module 1 admin verification and users, module 4 MRI and module 2 appointments; both: module 11 setup, public site, global states, hardening), or another | Confirm or change at the first session | None | Planning |
+| D15 | Email sender for Supabase Auth (verification and reset emails) | Supabase's built-in sender (low hourly limit, fine for development), or custom SMTP such as Gmail with an app password | Built-in for development, Gmail SMTP before the demo | None | F2, F3 |
+| D16 | First-login onboarding (AUTH-24, AUTH-25) | The sage onboarding boards only hold data the ERD does not store (patient: emergency contact, preferred doctor, email reminders; doctor: clinic hours, slot length, new case alerts). A: no onboarding; first login goes straight to the dashboard (PAT-02 already guides a new patient). B: show the doctor board with the fixed clinic hours read-only and skip the patient one. | A | None | F2 |
+| D17 | Text of the Disclaimer, Privacy and Terms pages | The boards hold placeholder clauses ("Short clause text."). The team writes the text, or Claude Code drafts it from the SRDS (4.2.1.3 decision support, 4.3 security and privacy) for the team to approve. | Claude Code drafts from the SRDS; the team approves before F14 is marked done | None | F14 |
+
+## Decided
+
+### Team decisions, 4 and 5 Dec 2026
+Decided by the team on 4 Dec 2026 while rebuilding this kit. They replace the earlier decisions where they differ.
+
+**Name**
+- **Project and documents: ADDUDL** (Alzheimer's Disease Detection Using Deep Learning). The repository, kit, docs and reference files use ADDUDL.
+- **Web app: ADDS.** Everything users see says ADDS: the logo wordmark "adds", page titles, emails, legal pages, the "© 2026 ADDS" footer. This replaces the 30 Nov decision "ADDS everywhere".
+- The SRDS keeps its text (it says ADDS); it is filed as `docs/reference/ADDUDL-SRDS_V1.pdf`.
+
+**Design**
+- **Natural Sage** replaces Iris and jade: the design canvas "ADDS · All screens · Natural Sage" is the final design (palette, layout and every screen). Font: Plus Jakarta Sans.
+- **Logo:** the brain mark, recoloured to sage (forest tile, white brain, sage signal dot), wordmark "adds". It replaces the half-disc mark the sage canvas still shows.
+
+**Phases by module** (full list: `docs/MODULES.md`)
+- **Phase 1 (7th semester): modules 1, 2, 3, 4 and 11** (User Authentication and Profile; Appointment Management; AI-Based Cognitive Screening / Expert System; MRI Upload and Validation; Database and Cloud Storage).
+- **Phase 2 (8th semester): modules 5 to 10** (MRI Preprocessing; Alzheimer's Disease Classification; Prediction and Confidence; Explainable AI; Doctor Consultation; Medical Report and Feedback) and the rest of module 11 (assessment history).
+- The user asked Claude to choose what else goes with modules 1 to 4: Claude kept the **public website, global states, doctor "my patients" and the admin dashboard** in Phase 1 (modules 1 to 4 need them), and moved **feedback** (module 10) and **admin statistics, activity log and settings** to the 8th semester.
+- **Screening stays rule-based in Phase 1**; the LLM explanation comes in the 8th (30 Nov decision; the user did not change it on 4 Dec).
+
+### Team decisions, 30 Nov 2026 (still in force unless replaced above)
+Decided by the team.
+
+**Project and scope**
+- **Phase 1 has no AI.** Login and sign up are the foundation.
+- **8th semester:** MRI preprocessing, classification (2D), confidence, Grad-CAM, the LLM screening explanation, doctor case review, LLM-drafted reports with PDF download, assessment history.
+- **The SRDS stays unchanged.** The class labels stay CN, EMCI, LMCI, MCI. Nothing in this file needs an SRDS change.
+
+**Stack**
+- Frontend: React with JavaScript (not TypeScript), Vite, React Router, plain CSS on the design tokens. No Tailwind, CSS frameworks, CSS-in-JS, Sass or UI component libraries.
+- Backend: Python, FastAPI, SQLAlchemy, Alembic, Pydantic.
+- Database, auth and file storage: Supabase (hosted PostgreSQL, Supabase Auth, private Storage bucket).
+- **Auth:** Supabase Auth handles sign up, sign in, email verification and password reset. All data goes through FastAPI, which verifies the Supabase token and checks role, status and ownership (SRDS 3.3.4.2.1: no direct browser access to the database). The ERD's `passwordHash` is kept by Supabase Auth, not in our tables.
+- Deployment is decided later (likely Vercel for the frontend and Render for the backend).
+- No Docker or containers.
+
+**Data model: strictly the ERD**
+- Only the ERD's entities and attributes, plus foreign keys for its relationships. No extra tables or implementation columns.
+- Where a board needs data the ERD does not have, that part of the board is left out (`docs/SCREENS.md` notes each case). Examples in the sage boards: city, hospital, doctor phone, experience, languages, fee, appointment "type", scan "type", screening "duration", verification date, rejection and block reasons, "Deactivated" status, licence documents.
+- **Doctor availability (DOC-08) is not built.** Booking uses **fixed clinic hours** for every verified doctor (values: D4).
+- **No in-app notifications or notification settings.** Toasts are built. Only the Supabase Auth emails (verification, reset) are sent.
+
+**Features**
+- **Screening questionnaire is fixed**, seeded into the database. The admin "Questionnaire management" screen (ADM-19) is not built.
+- **Screening evaluation is rule-based** in Phase 1. The rules compute the score and risk level; the LLM (8th) never decides them.
+- **Appointments:** patients book with a specific doctor; doctors confirm ("Accept"); patients cancel and reschedule (D5). **No decline** (the SRDS has no reject), no "completed" state and no doctor cancel, following state machine 5.5.
+- **Email verification on sign up is in Phase 1.**
+- **Not built at all:** ADM-19 questionnaire management, ADM-06 licence document, DOC-08 availability, notification screens, PAT-55 privacy and data, scan deletion.
+
+**MRI and dataset** (full note: `docs/DATASET.md`)
+- 2D MRI slices; Grad-CAM for explainability (8th semester).
+- **Option B is the current default:** the Kaggle Multi-Stage Alzheimer's MRI dataset (AD, MCI, EMCI, LMCI; no CN), with the screening questionnaire deciding CN. Option A (a single-source dataset with CN, such as ADNI) replaces it if access comes through.
+- **Upload gate, built in Phase 1:** both patients and doctors can upload an MRI, but only for a patient whose latest screening has `mri_recommended = true`. Enforced in the backend, behind `MRI_UPLOAD_REQUIRES_FLAGGED_SCREENING=true` so Option A can turn it off. State machine 5.5 draws the same step: cognitive screening → "MRI recommended" → MRI acquisition.
+
+**Team workflow**
+- **Developers and presenters (5 Dec 2026):** Ayan and Muhammad Yahya develop the project; Syeda Ishwah Zahra and Zainab Shehzadi are the presenting team named on the SRDS. Git commits, `PROGRESS.md` entries and the work split (D14) use the developers' names so there is no confusion while developing.
+- The two developers (Ayan and Muhammad Yahya) work one at a time. Each pulls before starting and commits when satisfied, with `PROGRESS.md` updated in the same commit.
+- Commit messages are one short, clean line. No co-author, "generated with" or AI lines.
+- Claude Code never pushes, opens a pull request or merges without asking in the terminal first.
+- **Testing:** Claude Code verifies everything itself (Playwright screenshots against the PNGs, plus API checks including access-denied cases). The user is never given test steps. No test files, folders, fixtures, scripts or test dependencies in the repository.
+
+### Moved out of Phase 1 on 4 Dec 2026
+D6 (activity log from existing records), D7 (read-only settings) and D8 (feedback "New / Reviewed" from `viewed_by`) were for features now in the 8th semester. Their earlier answers stay as the starting point then: D6 and D7 as decided on 30 Nov; D8 is still open (recommendation: `viewed_by`, set by "Mark reviewed").
+
+### How Claude Code plans to apply these decisions
+These follow from the decisions above, but the user has not confirmed them separately. Mention them when the feature is built.
+- One table per ERD entity: `app_user`, plus `patient`, `doctor` and `admin`, each with a `user_id` foreign key to `app_user` for the "is a" hierarchy.
+- `doctor.verified_by` represents "Admin VERIFIES Doctor"; `cognitive_screening.engine_id` represents "ScreeningEngine EVALUATES CognitiveScreening"; `mri_scan.uploaded_by` stores the uploading user (the ERD's `uploadedBy` attribute).
+- `account_status` values: `ACTIVE`, `PENDING`, `REJECTED`, `BLOCKED`. Doctors start `PENDING`; approve makes them `ACTIVE`, reject makes them `REJECTED`. Blocking also ends the user's Supabase sessions.
+- Session: sign out after 30 idle minutes with a warning 2 minutes before (ERR-19 shows the countdown), as designed.
+- Navigation items for 8th-semester and not-built features are hidden, not shown disabled.
+- The admin dashboard's "Scans per month" chart counts uploaded scans in Phase 1.
+
+## SRDS changes
+
+None. The team keeps the SRDS unchanged; every decision above fits it. If a feature would lose functionality without an SRDS change, Claude Code stops and asks, and explains the smallest change that would cover it.
+
+Points to mention in the final report (not SRDS changes):
+- The project is called ADDUDL; the app and the SRDS say ADDS.
+- The design moved to Natural Sage and the logo to the brain mark; SRDS figures 3.14 to 3.24 show the earlier iris and jade mock-ups and half-disc mark (3.14 still says "iris and jade").
+- Under dataset Option B, CN comes from the screening questionnaire, not the MRI model, and AD may appear (D12). See `docs/DATASET.md`.

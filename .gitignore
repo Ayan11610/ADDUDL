@@ -1,0 +1,42 @@
+# Secrets: only the .env.example files are committed
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+env/
+
+# Build output and caches
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vite/
+
+# Uploads and local databases (MRI files live in the private Supabase bucket)
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Testing stays outside the repository (CLAUDE.md section 6); safety net only
+test-results/
+playwright-report/
+
+# Claude Code personal settings (team settings in .claude/settings.json are committed)
+.claude/settings.local.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

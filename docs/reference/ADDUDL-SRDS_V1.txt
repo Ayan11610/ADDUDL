@@ -1,0 +1,1529 @@
+             FINAL YEAR PROJECT
+
+
+
+
+Alzheimer's Disease Detection System
+                  Using Deep Learning
+
+
+
+    Software Requirements and Design Specification Document
+                            (SRDS)
+
+
+
+
+                      SUBMITTED BY
+
+
+Syeda Ishwah Zahra                          Zainab Shehzadi
+   FA23-BSE-009                                FA23-BSE-117
+
+
+
+
+                      SUPERVISED BY
+
+
+                     Dr. Muhammad Bilal
+
+
+
+
+             COMSATS University Islamabad
+                        (Wah Campus)
+Software Requirements Specification for ADDS
+
+
+                                                                           Contents
+
+TITLE PAGE .................................................................................................................................................................
+CONTENTS ....................................................................................................................................................................
+1 Introduction ........................................................................................................................ 1
+    1.1 System Introduction ................................................................................................................... 1
+    1.2 Background of the System.......................................................................................................... 1
+    1.3 Objectives of the System ............................................................................................................ 1
+    1.4 Significance of the System .......................................................................................................... 2
+2 Overall Description ............................................................................................................. 3
+    2.1 Product Perspective ................................................................................................................... 3
+    2.2 Product Scope ............................................................................................................................ 3
+    2.3 Product Functionality ................................................................................................................. 4
+        2.3.1 Authentication and User Administration ................................................................................................... 4
+        2.3.2 Cognitive Screening and Appointment Management ................................................................................ 4
+        2.3.3 MRI Analysis and Alzheimer's Classification ............................................................................................... 4
+        2.3.4 Prediction Confidence, Explainability and Consultation ............................................................................ 4
+        2.3.5 Medical Reports, Feedback and Storage .................................................................................................... 5
+    2.4 Users and Characteristics ........................................................................................................... 5
+    2.5 Operating Environment .............................................................................................................. 6
+3 Specific Requirements ......................................................................................................... 7
+    3.1 Functional Requirements ........................................................................................................... 7
+        3.1.1 User Account Management ....................................................................................................................... 7
+        3.1.2 Cognitive Screening .................................................................................................................................... 7
+        3.1.3 MRI Scan Management .............................................................................................................................. 8
+        3.1.4 Alzheimer's Disease Classification .............................................................................................................. 8
+        3.1.5 Appointment and Consultation .................................................................................................................. 9
+        3.1.6 Medical Report Management .................................................................................................................... 9
+        3.1.7 Administrative Management ..................................................................................................................... 9
+        3.1.8 Assessment History and Storage .............................................................................................................. 10
+    3.2 Behaviour Requirements .......................................................................................................... 11
+        3.2.1 Use Case Diagram for the ADDS ............................................................................................................... 11
+        3.2.2 UC-01: Login Account ............................................................................................................................... 12
+        3.2.3 UC-02: Register Account .......................................................................................................................... 13
+        3.2.4 UC-03: Manage Profile ............................................................................................................................. 14
+        3.2.5 UC-04: Manage Users ............................................................................................................................... 15
+        3.2.6 UC-05: Take Screening Test ...................................................................................................................... 16
+        3.2.7 UC-06: Manage Appointments ................................................................................................................. 17
+        3.2.8 UC-07: Manage MRI Scans ....................................................................................................................... 18
+        3.2.9 UC-08: Perform MRI Analysis ................................................................................................................... 19
+        3.2.10 UC-09: Review Patient Case ................................................................................................................... 20
+        3.2.11 UC-10: Manage Reports ......................................................................................................................... 21
+        3.2.12 UC-11: Manage Feedback ...................................................................................................................... 23
+Software Requirements Specification for ADDS
+
+
+      3.2.13 UC-12: View Assessment History ........................................................................................................... 24
+   3.3 External Interface Requirements .............................................................................................. 25
+      3.3.1 User Interfaces ......................................................................................................................................... 25
+      3.3.2 Hardware Interfaces ................................................................................................................................. 31
+      3.3.3 Software Interfaces .................................................................................................................................. 31
+      3.3.4 Communications Interfaces ..................................................................................................................... 32
+4 Other Non-functional Requirements ................................................................................. 35
+   4.1 Performance Requirements ..................................................................................................... 35
+      4.1.1 Response Time ......................................................................................................................................... 35
+      4.1.2 MRI Scan Analysis ..................................................................................................................................... 35
+      4.1.3 Cognitive Screening Processing ................................................................................................................ 35
+      4.1.4 Report Generation ................................................................................................................................... 35
+      4.1.5 Concurrent Users ..................................................................................................................................... 35
+      4.1.6 Data Retrieval ........................................................................................................................................... 35
+   4.2 Safety and Security Requirements ............................................................................................ 35
+      4.2.1 Safety Requirements ................................................................................................................................ 35
+   4.3 Security Requirements ............................................................................................................. 36
+5 Design Description ............................................................................................................ 37
+   5.1 Composite Viewpoint ............................................................................................................... 37
+      5.1.1 Package Diagram (Logical) ........................................................................................................................ 37
+      5.1.2 Deployment Diagram (Physical) ............................................................................................................... 38
+   5.2 Logical Viewpoint ..................................................................................................................... 39
+   5.3 Information Viewpoint ............................................................................................................. 40
+   5.4 Interaction Viewpoint .............................................................................................................. 41
+      5.4.1 Sequence Diagram for Login Account ...................................................................................................... 41
+      5.4.2 Sequence Diagram for Register Account .................................................................................................. 42
+      5.4.3 Sequence Diagram for Manage Profile .................................................................................................... 43
+      5.4.4 Sequence Diagram for Manage Users ...................................................................................................... 44
+      5.4.5 Sequence Diagram for Take Screening Test ............................................................................................. 45
+      5.4.6 Sequence Diagram for Manage Appointments ........................................................................................ 46
+      5.4.7 Sequence Diagram for Manage MRI Scans............................................................................................... 47
+      5.4.8 Sequence Diagram for Perform MRI Analysis .......................................................................................... 48
+      5.4.9 Sequence Diagram for Review Patient Case ............................................................................................ 49
+      5.4.10 Sequence Diagram for Manage Reports ................................................................................................ 50
+      5.4.11 Sequence Diagram for Manage Feedback .............................................................................................. 51
+      5.4.12 Sequence Diagram for View Assessment History ................................................................................... 52
+   5.5 State Dynamics Viewpoint ....................................................................................................... 53
+   5.6 Algorithm Viewpoint ................................................................................................................ 54
+      5.6.1 Activity Diagram ....................................................................................................................................... 54
+      5.6.2 Pseudocode of the System ....................................................................................................................... 55
+Software Requirements Specification & Design Description for ADDS                            Page 1
+
+
+
+1 Introduction
+1.1 System Introduction
+The Alzheimer's Disease Detection System (ADDS) is a web-based platform designed to assist in
+the early screening and classification of Alzheimer's disease using brain MRI images. It allows
+patients to register, complete an AI-based cognitive screening questionnaire, and upload brain MRI
+scans when further evaluation is recommended. The system validates and preprocesses each
+uploaded scan before a trained deep learning model classifies it into Cognitively Normal (CN),
+Early Mild Cognitive Impairment (EMCI), Late Mild Cognitive Impairment (LMCI), or Mild
+Cognitive Impairment (MCI). It displays the predicted class with its confidence score and provides
+an explainability map highlighting the MRI regions that contributed to the prediction. Doctors can
+review patient cases, add clinical remarks, manage appointments, and generate medical reports
+through a unified dashboard. The system also includes an administrative panel where the Admin
+can verify doctor registrations and manage user accounts. ADDS aims to support early screening
+while keeping final diagnostic decisions under the doctor's control.
+
+1.2 Background of the System
+Alzheimer's disease is a progressive neurological disorder that affects memory, cognitive abilities,
+and daily activities. Early identification is difficult because the structural changes in the brain,
+especially during the early and mild cognitive impairment stages, can be very subtle in MRI scans.
+Manual examination of MRI images can also be time-consuming and may be difficult when the
+changes are not clearly visible. Many patients are also unsure whether their symptoms justify a
+detailed MRI-based evaluation. ADDS was proposed to address these limitations by combining a
+preliminary cognitive screening module with deep learning-based MRI classification. The system
+also incorporates explainable AI visualizations so that the AI-generated findings are easier for
+doctors to review and understand.
+
+1.3 Objectives of the System
+I. Provide a web-based platform where patients, doctors, and the Admin can securely register, log
+in, and manage their profiles according to their assigned roles.
+
+II. Assess cognitive symptoms through an AI-based screening questionnaire and recommend
+whether further MRI-based evaluation may be required.
+
+III. Allow patients and doctors to upload brain MRI scans, and validate and preprocess each scan
+before analysis.
+Software Requirements Specification & Design Description for ADDS                          Page 2
+
+
+IV. Classify brain MRI scans using a trained deep learning model into four categories: CN, EMCI,
+LMCI, and MCI.
+
+V. Display the predicted class together with its confidence score for every analyzed MRI scan.
+
+VI. Generate explainability maps highlighting the MRI regions that influence the model's
+prediction.
+
+VII. Provide appointment management and a doctor consultation workflow in which doctors
+review patient cases and add clinical remarks.
+
+VIII. Generate medical reports containing screening results, predictions, confidence scores,
+explainability maps, and clinical remarks, and collect user feedback.
+
+IX. Maintain secure storage of patient records, MRI scans, predictions, appointments, and reports,
+and implement role-based access through an administrative panel.
+
+1.4 Significance of the System
+ADDS provides a way to support the early screening of Alzheimer's disease by bringing cognitive
+screening, MRI analysis, and patient records into a single platform. The screening module helps
+patients understand whether their symptoms require further MRI-based evaluation, while the deep
+learning model classifies MRI scans into clinically relevant stages. Confidence scores and
+explainability maps help doctors review the findings and understand the regions supporting them.
+The platform also maintains assessment history, consultations, and generated reports, making
+earlier records easier to access during follow-up. Its administrative panel verifies doctor
+registrations and controls user access. By integrating screening, MRI classification, explainable
+AI, appointments, and reporting, ADDS aims to assist doctors in identifying early signs of
+cognitive decline and making informed clinical decisions.
+Software Requirements Specification & Design Description for ADDS                        Page 3
+
+
+
+2 Overall Description
+2.1 Product Perspective
+The Alzheimer's Disease Detection System (ADDS) is a web-based platform designed to assist in
+the preliminary screening and MRI-based classification of Alzheimer's disease. It brings user
+management, AI-based cognitive screening, MRI upload and validation, deep learning
+classification, explainable AI, appointment management, doctor consultation, and medical
+reporting into a single system. Patients can complete the screening questionnaire, upload brain
+MRI scans, and review predicted classes with confidence scores and explainability maps. Doctors
+can review patient cases, add clinical remarks, and generate reports. The system also maintains
+previous screenings, scans, predictions, and reports for future reference. A dedicated
+administrative panel allows the Admin to verify doctor registrations and manage user accounts.
+ADDS supports clinical assessment while leaving final diagnostic decisions to the responsible
+medical professional.
+
+
+
+
+                                Figure 2.1 System Design
+
+2.2 Product Scope
+ADDS focuses on supporting the early screening of Alzheimer's disease by combining a cognitive
+screening questionnaire with brain MRI analysis. Registered patients can complete the screening
+test, upload MRI scans, book appointments, and review their assessment history. The system
+validates and preprocesses uploaded scans, classifies them into CN, EMCI, LMCI, or MCI, and
+displays the predicted class with its confidence score. It also generates explainability maps to
+Software Requirements Specification & Design Description for ADDS                            Page 4
+
+
+indicate the MRI regions contributing to each prediction. Doctors review patient cases, add clinical
+remarks, and generate medical reports linked to patient records. The Admin verifies doctor
+accounts, manages user access, and reviews feedback through a separate administrative panel. The
+system is intended as a decision-support and early-screening tool and does not replace professional
+medical diagnosis.
+
+
+2.3 Product Functionality
+2.3.1 Authentication and User Administration
+I. User Authentication: Allows patients and doctors to register, securely log in and log out, and
+access system features according to their assigned roles.
+
+II. Doctor Verification: Enables the Admin to review and verify doctor registrations before
+doctors can access clinical functionality.
+
+III. User Access Management: Allows the Admin to view user accounts and activate, block, or
+update their account status.
+
+2.3.2 Cognitive Screening and Appointment Management
+I. AI-Based Cognitive Screening: Presents a screening questionnaire to the patient and evaluates
+the responses using an expert screening module.
+
+II. MRI Recommendation: Determines a cognitive risk level and recommends whether further
+MRI-based evaluation may be required.
+
+III. Appointment Management: Allows patients to book or cancel appointments with doctors,
+and allows doctors to confirm them.
+
+2.3.3 MRI Analysis and Alzheimer's Classification
+I. MRI Upload and Validation: Supports the upload of brain MRI scans and checks the file
+format and image validity before processing.
+
+II. MRI Preprocessing: Resizes and normalizes valid MRI scans so they can be used as input for
+the deep learning model.
+
+III. Four-Class Classification: Classifies each preprocessed MRI scan into CN, EMCI, LMCI, or
+MCI using a trained deep learning model.
+
+2.3.4 Prediction Confidence, Explainability and Consultation
+I. Prediction and Confidence: Displays the predicted class together with its confidence score and
+class probabilities.
+Software Requirements Specification & Design Description for ADDS                            Page 5
+
+
+II. Explainable AI: Generates an explainability map that highlights the MRI regions contributing
+to the prediction.
+
+III. Doctor Consultation: Allows doctors to review the screening result and MRI prediction of a
+patient and add clinical remarks.
+
+2.3.5 Medical Reports, Feedback and Storage
+I. Medical Report Management: Generates structured medical reports and allows them to be
+viewed and downloaded.
+
+II. Feedback Management: Allows patients to submit feedback and allows the Admin to review
+it.
+
+III. Secure Record Storage: Stores patient records, MRI scans, predictions, appointments, reports,
+and feedback securely for future review.
+
+2.4 Users and Characteristics
+Patient
+   ➢ Description: Patients are the primary users of ADDS. They register, complete the
+     cognitive screening questionnaire, upload brain MRI scans, and review AI-assisted
+     findings. Their responsibilities include providing accurate screening responses and valid
+     MRI scans so the system can produce meaningful results.
+   ➢ Activities: Registering and managing their profile, taking the screening test, uploading
+     MRI scans, requesting MRI analysis, viewing predictions and explainability maps, booking
+     appointments, viewing and downloading reports, reviewing assessment history, and
+     submitting feedback.
+Doctor
+   ➢ Description: Doctors are clinical users who review the AI-assisted results of their patients.
+     They use the available screening results, predictions, confidence scores, and explainability
+     maps to support clinical decisions while retaining full responsibility for the final diagnosis.
+   ➢ Activities: Confirming appointments, reviewing patient cases, viewing MRI scans and
+     predictions, adding clinical remarks, generating and reviewing medical reports, and
+     reviewing patient assessment history.
+Admin
+   ➢ Description: The Admin is the administrative user responsible for managing user accounts
+     and controlling access to the system. This role provides oversight of doctor registrations
+     and account status without taking part in clinical decisions.
+Software Requirements Specification & Design Description for ADDS                             Page 6
+
+
+   ➢ Activities: Verifying doctor registrations, viewing user details, activating or blocking user
+     accounts, updating account status, and reviewing user feedback.
+
+2.5 Operating Environment
+ADDS is a web-based application that consists of a web-based frontend, a backend application
+server, a database server, and AI processing services. The AI processing services host the image
+preprocessing components, the trained deep learning classification model, and the explainability
+component, while the screening expert system evaluates questionnaire responses. A relational
+database stores structured user, patient, and application data. The application is accessible through
+modern web browsers and requires an internet connection to communicate with backend and AI
+services.
+
+I. Hardware Platform: Desktop and laptop computers used by patients, doctors, and the Admin.
+AI model training and inference require suitable computational resources, with GPU acceleration
+where available.
+
+II. Operating System: Any desktop operating system that supports a modern web browser.
+
+III. Web Browser: A modern, up-to-date web browser with JavaScript enabled.
+
+IV. Internet Connection: Required for accessing the web application, uploading MRI scans,
+retrieving patient records, and communicating with AI processing services.
+
+V. Database: A relational database stores user accounts, patient information, screening results,
+MRI scan records, predictions, appointments, consultations, reports, and feedback.
+
+VI. AI Processing: AI processing services support MRI validation, preprocessing, deep learning-
+based classification, and explainability map generation. The backend provides interfaces for
+communication between the application and these services.
+
+VII. Screening Support: The screening expert system evaluates questionnaire responses,
+determines the cognitive risk level, and recommends whether MRI-based evaluation is required.
+Software Requirements Specification & Design Description for ADDS                          Page 7
+
+
+
+3 Specific Requirements
+3.1 Functional Requirements
+3.1.1 User Account Management
+ Requirement Requirement         Description                                     Dependencies
+ ID
+ SFR-001        User             Patients and doctors should be able to          —
+                Registration     register by providing their personal details.
+                                 Doctor accounts will require Admin
+                                 verification.
+ SFR-002        User           The system should allow registered users          SFR-001
+                Authentication to securely log in and log out according to
+                               their assigned roles (Patient, Doctor,
+                               Admin).
+ SFR-003        Profile          Users should be able to view and update         SFR-002
+                Management       their profile information, change their
+                                 password, and reset forgotten credentials.
+
+
+3.1.2 Cognitive Screening
+ Requirement Requirement            Description                                  Dependencies
+ ID
+ SFR-004        Screening           Patients should be able to take a            SFR-002
+                Questionnaire       cognitive screening test consisting of
+                                    questions related to memory,
+                                    orientation, and daily activities.
+ SFR-005        Screening      The system should evaluate the                    SFR-004
+                Evaluation and submitted responses, calculate a
+                Recommendation screening score and risk level, and
+                               recommend whether MRI-based
+                               evaluation is required.
+Software Requirements Specification & Design Description for ADDS                       Page 8
+
+
+3.1.3 MRI Scan Management
+ Requirement Requirement         Description                                 Dependencies
+ ID
+ SFR-006        MRI Upload     Patients and doctors should be able to      SFR-002
+                and Validation upload brain MRI scans associated with
+                               patient records. The system should validate
+                               uploaded files before processing.
+ SFR-007        MRI              The system should resize and normalize      SFR-006
+                Preprocessing    valid MRI scans to prepare them as input
+                                 for the classification model.
+ SFR-008        Scan             Patients and doctors should be able to view SFR-006
+                Management       previously uploaded MRI scans associated
+                                 with patient records.
+
+
+3.1.4 Alzheimer's Disease Classification
+ Requirement Requirement         Description                                 Dependencies
+ ID
+ SFR-009        Disease          The system should classify preprocessed     SFR-007
+                Classification   MRI scans into Cognitively Normal (CN),
+                                 Early Mild Cognitive Impairment (EMCI),
+                                 Late Mild Cognitive Impairment (LMCI),
+                                 and Mild Cognitive Impairment (MCI).
+ SFR-010        Prediction and   The system should display the predicted      SFR-009
+                Confidence       class together with its confidence score and
+                                 class probabilities.
+ SFR-011        Explainable      The system should generate an               SFR-010
+                AI               explainability map highlighting the MRI
+                                 regions that contributed to the predicted
+                                 class.
+Software Requirements Specification & Design Description for ADDS                         Page 9
+
+
+3.1.5 Appointment and Consultation
+ Requirement Requirement         Description                                    Dependencies
+ ID
+ SFR-012        Appointment      Patients should be able to book and cancel     SFR-002
+                Management       appointments with doctors, and doctors
+                                 should be able to confirm them.
+ SFR-013        Patient Case     Doctors should be able to review the           SFR-010, SFR-
+                Review           screening result, MRI scan, prediction, and    011
+                                 explainability map of a patient and add
+                                 clinical remarks.
+
+
+3.1.6 Medical Report Management
+ Requirement Requirement         Description                                    Dependencies
+ ID
+ SFR-014        Report           The system should generate structured          SFR-010, SFR-
+                Generation       medical reports containing patient             011, SFR-013
+                                 information, screening results, predictions,
+                                 confidence scores, explainability maps,
+                                 clinical remarks, and a decision-support
+                                 disclaimer.
+ SFR-015        Report           Patients and doctors should be able to view SFR-014
+                Viewing          saved medical reports associated with
+                                 patient records.
+ SFR-016        Report           Patients and doctors should be able to         SFR-015
+                Download         download saved medical reports in PDF
+                                 format.
+
+
+3.1.7 Administrative Management
+ Requirement Requirement         Description                                    Dependencies
+ ID
+ SFR-017        Doctor           The Admin should be able to review             SFR-001
+                Verification     doctor registrations and verify or reject
+                                 them.
+Software Requirements Specification & Design Description for ADDS                       Page 10
+
+
+ Requirement Requirement         Description                                  Dependencies
+ ID
+ SFR-018        User Account     The Admin should be able to view user        SFR-002, SFR-
+                Management       details and update account status, such as   017
+                                 activating or blocking an account.
+ SFR-019        Feedback         Patients should be able to submit feedback   SFR-002
+                Management       with a rating and comments, and the
+                                 Admin should be able to review submitted
+                                 feedback.
+ SFR-020        Administrative The system should provide an                   SFR-017, SFR-
+                Dashboard      administrative panel displaying registered     019
+                               users, pending doctor verifications, and
+                               submitted feedback.
+
+
+3.1.8 Assessment History and Storage
+ Requirement Requirement         Description                                  Dependencies
+ ID
+ SFR-021        Assessment       The system should store previous             SFR-005, SFR-
+                History          screening results, MRI scans, predictions,   010, SFR-014
+                                 and reports, and allow authorized users to
+                                 review them.
+ SFR-022        Secure Record    The system should securely store patient     SFR-006, SFR-
+                Storage          records, MRI metadata, appointments,         012, SFR-014
+                                 consultations, reports, and feedback.
+Software Requirements Specification & Design Description for ADDS   Page 11
+
+
+3.2 Behaviour Requirements
+3.2.1 Use Case Diagram for the ADDS
+
+
+
+
+                      Figure 3.1 Use Case Diagram of the System
+Software Requirements Specification & Design Description for ADDS                        Page 12
+
+
+3.2.2 UC-01: Login Account
+
+
+
+
+                   Figure 3.2 Use Case Diagram for Login Account
+                          Table 3.1 Use Case Description for Login Account
+
+     Field                                             Details
+ Primary         Patient, Doctor, Admin
+ Actors
+ Secondary       None
+ Actors
+ Description     The Patient, Doctor, and Admin log into ADDS using their registered
+                 credentials to access their respective system functionalities.
+ Pre-            The user should have a registered account. Doctor accounts should be verified
+ Condition       by the Admin.
+ Steps           1. The user opens the ADDS login page.
+                 2. The user enters their registered email and password.
+                 3. The system verifies the provided credentials and account status.
+                 4. The system identifies the user's assigned role.
+                 5. The system grants access and redirects the user to the appropriate
+                 dashboard (Patient Dashboard, Doctor Dashboard, or Admin Panel).
+                 6. If the user has forgotten the password, the user selects Reset Password and
+                 receives a reset link.
+ Post-           The user is successfully authenticated and can access the system's
+ Condition       functionalities according to their assigned role.
+ Exceptions      If the credentials are incorrect, or the account is pending verification or
+                 blocked, the system displays an appropriate error message and denies access.
+ Relationships   Extended by: Reset Password.
+Software Requirements Specification & Design Description for ADDS                         Page 13
+
+
+3.2.3 UC-02: Register Account
+
+
+
+
+                 Figure 3.3 Use Case Diagram for Register Account
+                         Table 3.2 Use Case Description for Register Account
+
+     Field                                              Details
+ Primary         Patient, Doctor
+ Actors
+ Secondary       None
+ Actors
+ Description     A patient or doctor creates an account by providing the required personal
+                 information. Doctor registrations remain pending until verified by the Admin.
+ Pre-            The user should not already have a registered account.
+ Condition
+ Steps           1. The user opens the registration page.
+                 2. The user selects a role and enters their name, email, password, and role-
+                 specific details.
+                 3. The system checks the information for missing fields and duplicate
+                 accounts.
+                 4. Once validated, the account is created; doctor accounts are stored with a
+                 pending status.
+                 5. A confirmation message informs the user that registration is complete or
+                 that Admin verification is required.
+ Post-           A new patient account is active, or a new doctor account is available for
+ Condition       verification by the Admin.
+ Exceptions      If any required information is missing or the email is already registered, the
+                 system displays an error and prevents submission.
+ Relationships   Doctor registrations are subsequently handled through Manage Users.
+Software Requirements Specification & Design Description for ADDS                         Page 14
+
+
+3.2.4 UC-03: Manage Profile
+
+
+
+
+                  Figure 3.4 Use Case Diagram for Manage Profile
+                          Table 3.3 Use Case Description for Manage Profile
+
+     Field                                              Details
+ Primary         Patient, Doctor
+ Actors
+ Secondary       None
+ Actors
+ Description     Patients and doctors view and maintain their own profile information and
+                 account credentials.
+ Pre-            The user should be logged into the system.
+ Condition
+ Steps           1. The user opens the profile section from the dashboard.
+                 2. The system displays the current profile details.
+                 3. To update the profile, the user edits the required fields and submits them.
+                 4. To change the password, the user enters the current password and a new
+                 password.
+                 5. The system validates the changes and saves them to the user account.
+ Post-           The profile information or password is updated according to the selected
+ Condition       operation.
+ Exceptions      Invalid or incomplete details, or an incorrect current password, prevent the
+                 changes from being saved.
+ Relationships   Extended by: Update Profile, Change Password.
+Software Requirements Specification & Design Description for ADDS                         Page 15
+
+
+3.2.5 UC-04: Manage Users
+
+
+
+
+                   Figure 3.5 Use Case Diagram for Manage Users
+                          Table 3.4 Use Case Description for Manage Users
+
+     Field                                            Details
+ Primary         Admin
+ Actors
+ Secondary       None
+ Actors
+ Description     The Admin supervises user accounts, verifies doctor registrations, and
+                 manages the access status of existing users through the administrative panel.
+ Pre-            The Admin should be logged in with administrative privileges.
+ Condition
+ Steps           1. The Admin accesses Manage Users from the admin panel.
+                 2. The system displays registered users alongside pending doctor
+                 verifications.
+                 3. The Admin selects a user to view their details.
+                 4. For a pending doctor, the Admin chooses to verify or reject the registration.
+                 5. For an existing account, the Admin may update its status, such as
+                 activating or blocking it.
+                 6. The system saves the decision and reflects the updated account
+                 information.
+ Post-           Doctor registrations are resolved or existing account statuses are updated.
+ Condition       Only verified and active users are permitted to access the system.
+ Exceptions      If an account update cannot be saved, the system retains its previous status
+                 and informs the Admin.
+ Relationships   Extended by: View User Details, Verify Doctor, Update Account Status.
+Software Requirements Specification & Design Description for ADDS                         Page 16
+
+
+3.2.6 UC-05: Take Screening Test
+
+
+
+
+                 Figure 3.6 Use Case Diagram for Take Screening Test
+                        Table 3.5 Use Case Description for Take Screening Test
+
+     Field                                              Details
+ Primary          Patient
+ Actors
+ Secondary        Screening Expert System
+ Actors
+ Description      The patient answers an AI-based cognitive screening questionnaire. The
+                  Screening Expert System evaluates the responses, determines a risk level, and
+                  recommends whether MRI-based evaluation is required.
+ Pre-             The patient should be logged into the system.
+ Condition
+ Steps            1. The patient opens the screening section and starts the test.
+                  2. The system displays the screening questionnaire.
+                  3. The patient answers the questions and submits the responses.
+                  4. The system checks that all questions have been answered.
+                  5. The responses are passed to the Screening Expert System for evaluation.
+                  6. The system displays the screening score, risk level, and MRI
+                  recommendation, and stores the result.
+ Post-            The screening result is stored and the patient is informed whether further
+ Condition        MRI-based evaluation is recommended.
+ Exceptions       Incomplete responses must be completed before submission. If the evaluation
+                  cannot be completed, the responses remain stored and evaluation is deferred.
+ Relationships    Includes: Evaluate Responses.
+Software Requirements Specification & Design Description for ADDS                          Page 17
+
+
+3.2.7 UC-06: Manage Appointments
+
+
+
+
+               Figure 3.7 Use Case Diagram for Manage Appointments
+                        Table 3.6 Use Case Description for Manage Appointments
+
+     Field                                              Details
+ Primary         Patient, Doctor
+ Actors
+ Secondary       None
+ Actors
+ Description     Patients book and cancel appointments with doctors, while doctors confirm
+                 the appointments requested by their patients.
+ Pre-            The user should be logged in, and the selected doctor should have a verified
+ Condition       account.
+ Steps           1. The user opens the appointment section.
+                 2. The system presents existing appointments and the available options.
+                 3. To book an appointment, the patient selects a doctor, date, and time slot.
+                 4. The system checks the availability of the selected slot and saves the
+                 request.
+                 5. To confirm an appointment, the doctor selects a pending request and
+                 confirms it.
+                 6. To cancel an appointment, the patient selects an existing appointment and
+                 cancels it.
+ Post-           The appointment is created, confirmed, or cancelled according to the selected
+ Condition       operation.
+ Exceptions      If the selected time slot is unavailable, the system asks the patient to choose
+                 another slot.
+ Relationships   Extended by: Book Appointment, Confirm Appointment, Cancel
+                 Appointment.
+Software Requirements Specification & Design Description for ADDS                         Page 18
+
+
+3.2.8 UC-07: Manage MRI Scans
+
+
+
+
+                 Figure 3.8 Use Case Diagram for Manage MRI Scans
+                         Table 3.7 Use Case Description for Manage MRI Scans
+
+     Field                                             Details
+ Primary          Patient, Doctor
+ Actors
+ Secondary        None
+ Actors
+ Description      This functionality allows patients and doctors to upload and view brain MRI
+                  scans associated with patient records. Every uploaded scan is validated before
+                  it is stored.
+ Pre-             The user should be logged in, and the relevant patient record should exist.
+ Condition
+ Steps            1. The user opens the MRI section of the patient record.
+                  2. The user chooses between uploading a new scan and viewing an existing
+                  scan.
+                  3. When uploading, the system checks the file format and image validity.
+                  4. The accepted scan is stored and linked to the patient record.
+                  5. If the user selects View MRI Scan, the system retrieves and displays the
+                  previously stored scan.
+ Post-            The uploaded MRI scan is associated with the patient record, or an existing
+ Condition        scan is displayed for examination.
+ Exceptions       Unsupported or damaged image files are rejected and the user is asked to
+                  upload a valid scan.
+ Relationships    Extended by: Upload MRI Scan, View MRI Scan. Upload MRI Scan
+                  includes: Validate MRI Scan.
+Software Requirements Specification & Design Description for ADDS                       Page 19
+
+
+3.2.9 UC-08: Perform MRI Analysis
+
+
+
+
+               Figure 3.9 Use Case Diagram for Perform MRI Analysis
+                       Table 3.8 Use Case Description for Perform MRI Analysis
+
+     Field                                             Details
+ Primary         Patient, Doctor
+ Actors
+ Secondary       MRI Classification Model, Explainability Model
+ Actors
+ Description     The user requests AI analysis of a stored MRI scan. The scan is preprocessed
+                 and classified into CN, EMCI, LMCI, or MCI, and the predicted class is
+                 shown with its confidence score and an optional explainability map.
+ Pre-            The user should be authenticated, and a valid MRI scan should be stored for
+ Condition       the selected patient.
+ Steps           1. The user selects a stored MRI scan and opens Perform MRI Analysis.
+                 2. The system performs Preprocess MRI Scan by resizing and normalizing the
+                 image.
+                 3. The MRI Classification Model performs Classify MRI Scan and returns
+                 class probabilities.
+                 4. The predicted class and its confidence score are saved and displayed.
+                 5. The user may select View Explainability Map to inspect the regions
+                 contributing to the prediction.
+                 6. When requested, the Explainability Model produces the map, which is
+                 displayed over the original MRI scan.
+ Post-           The prediction and available explanation are presented for review and stored
+ Condition       against the patient record.
+ Exceptions      If the model cannot complete processing, the scan status is marked as pending
+                 and the system informs the user rather than presenting incomplete results.
+ Relationships   Includes: Preprocess MRI Scan, Classify MRI Scan. Extended by: View
+                 Explainability Map.
+Software Requirements Specification & Design Description for ADDS                          Page 20
+
+
+3.2.10 UC-09: Review Patient Case
+
+
+
+
+               Figure 3.10 Use Case Diagram for Review Patient Case
+                        Table 3.9 Use Case Description for Review Patient Case
+
+     Field                                              Details
+ Primary         Doctor
+ Actors
+ Secondary       None
+ Actors
+ Description     The doctor reviews the screening result, MRI scan, predicted class,
+                 confidence score, and explainability map of a patient, and records clinical
+                 remarks for the case.
+ Pre-            The doctor should be logged in and verified, and an analysis result should be
+ Condition       available for the selected patient.
+ Steps           1. The doctor opens the list of assigned patients and selects a patient case.
+                 2. The system retrieves the patient's screening result and MRI prediction.
+                 3. The system displays the case details together with the explainability map.
+                 4. The doctor may select Add Clinical Remarks to record observations.
+                 5. The system saves the remarks and marks the case as reviewed.
+ Post-           The patient case is reviewed and the clinical remarks are available for the
+ Condition       medical report.
+ Exceptions      If no analysis result is available, the system informs the doctor that the case
+                 cannot be reviewed yet.
+ Relationships   Extended by: Add Clinical Remarks.
+Software Requirements Specification & Design Description for ADDS                         Page 21
+
+
+3.2.11 UC-10: Manage Reports
+
+
+
+
+                 Figure 3.11 Use Case Diagram for Manage Reports
+                         Table 3.10 Use Case Description for Manage Reports
+
+     Field                                             Details
+ Primary         Doctor, Patient
+ Actors
+ Secondary       None
+ Actors
+ Description     Doctors generate medical reports containing patient information, screening
+                 results, MRI predictions, explainability maps, and clinical remarks. Patients
+                 and doctors can view and download saved reports.
+ Pre-            The user should be logged in. An analysis result should be available when
+ Condition       generating a report.
+ Steps           1. The user navigates to Manage Reports and selects the relevant patient
+                 assessment.
+                 2. The system provides options to generate, view, or download a report.
+                 3. When generating a report, the system prepares a structured report
+                 containing the prediction, confidence score, explainability map, and clinical
+                 remarks.
+                 4. The doctor reviews the report and saves it.
+                 5. For an existing report, the user can open it for viewing or download it as a
+                 PDF file.
+ Post-           A report is generated, displayed, or downloaded while remaining associated
+ Condition       with the relevant patient record.
+ Exceptions      The system prevents report generation when the required analysis information
+                 is missing.
+Software Requirements Specification & Design Description for ADDS              Page 22
+
+
+     Field                                          Details
+ Relationships   Extended by: Generate Report, View Report, Download Report.
+Software Requirements Specification & Design Description for ADDS                         Page 23
+
+
+3.2.12 UC-11: Manage Feedback
+
+
+
+
+                 Figure 3.12 Use Case Diagram for Manage Feedback
+                         Table 3.11 Use Case Description for Manage Feedback
+
+     Field                                             Details
+ Primary          Patient, Admin
+ Actors
+ Secondary        None
+ Actors
+ Description      Patients submit feedback about the system with a rating and comments, and
+                  the Admin reviews the submitted feedback.
+ Pre-             The user should be logged into the system.
+ Condition
+ Steps            1. The patient opens the feedback section from the dashboard.
+                  2. The patient enters a rating and comments and submits the feedback.
+                  3. The system validates and stores the feedback.
+                  4. The Admin opens the feedback section from the admin panel.
+                  5. The system retrieves and displays the submitted feedback.
+ Post-            Feedback is stored and available for review by the Admin.
+ Condition
+ Exceptions       If the rating is missing, the system prevents submission and highlights the
+                  required field.
+ Relationships    Extended by: Submit Feedback, View Feedback.
+Software Requirements Specification & Design Description for ADDS                         Page 24
+
+
+3.2.13 UC-12: View Assessment History
+
+
+
+
+             Figure 3.13 Use Case Diagram for View Assessment History
+                     Table 3.12 Use Case Description for View Assessment History
+
+     Field                                              Details
+ Primary         Patient, Doctor
+ Actors
+ Secondary       None
+ Actors
+ Description     Patients and doctors access previously stored screening results, MRI scans,
+                 predictions, and medical reports to track the patient's condition over time.
+ Pre-            The user should be authenticated, and previous assessment records should be
+ Condition       available.
+ Steps           1. The user navigates to Assessment History from the dashboard.
+                 2. The system retrieves stored screenings, scans, predictions, and reports.
+                 3. The user filters the records by date or record type.
+                 4. A record is selected to inspect its details.
+                 5. The system displays the requested information in read-only mode.
+ Post-           The selected assessment details are available for review without modifying
+ Condition       the original records.
+ Exceptions      If no records are found, the system displays an appropriate message.
+ Relationships   None
+Software Requirements Specification & Design Description for ADDS                          Page 25
+
+
+3.3 External Interface Requirements
+3.3.1 User Interfaces
+The ADDS web interface provides separate dashboards for each role. The Patient Dashboard offers
+the screening questionnaire, MRI upload, analysis results with explainability maps, appointments,
+reports, assessment history, and feedback. The Doctor Dashboard offers appointment handling,
+patient case review, clinical remarks, and report management, while the Admin Panel offers doctor
+verification, user account management, and feedback review.
+
+   •   Features: Defines the visual identity of ADDS using the iris (purple) and jade (teal) colour
+       palette with a dark neutral tone, applied consistently across all patient, doctor and admin
+       screens.
+   •   Standard Buttons: Primary actions use iris-filled buttons, while secondary actions use
+       white outlined buttons.
+
+
+
+
+                   Figure 3.14 ADDS Color Scheme and Branding
+   •   Features: Introduces the Alzheimer's disease detection system with a navigation bar, a
+       summary of the workflow (Screen, Upload MRI, AI result, Doctor review) and preview
+Software Requirements Specification & Design Description for ADDS                           Page 26
+
+
+       cards showing a cognitive screening score, AI analysis with predicted stage and
+       confidence, and a confirmed appointment.
+   •   Standard Buttons: "Start free screening," "I’m a doctor," "Log in," "Get started."
+
+
+
+
+                                Figure 3.15 Landing Page
+Software Requirements Specification & Design Description for ADDS                        Page 27
+
+
+   •   Features: Presents the doctor workflow, including a case review preview with the patient's
+       screening score, AI prediction and clinical remarks, along with the doctor verification
+       steps: Register, Upload licence, Admin verifies and Start reviewing.
+   •   Standard Buttons: "Register as doctor," "Log in," "Save draft," "Mark reviewed."
+
+
+
+
+                              Figure 3.16 For Doctors Page
+Software Requirements Specification & Design Description for ADDS                        Page 28
+
+
+   •   Features: Lists admin-verified specialists with their speciality, experience, hospital and
+       weekly availability, with search by name or hospital, filters by speciality and city, and
+       sorting by earliest availability.
+   •   Standard Buttons: "View and book."
+
+
+
+
+                            Figure 3.17 Find a Doctor Page
+   •   Features: Informs users that essential cookies keep them signed in and that optional
+       analytics cookies help improve the system, allowing them to choose their preference.
+   •   Standard Buttons: "Manage," "Reject optional," "Accept all."
+
+
+
+
+                          Figure 3.18 Cookie Consent Banner
+Software Requirements Specification & Design Description for ADDS                       Page 29
+
+
+   •   Features: Allows patients and doctors to sign in through a role selector, email and
+       password fields, a show-password option and a keep-me-logged-in option, with a separate
+       console login link for administrators.
+   •   Standard Buttons: "Log in," "Forgot?," "Console login."
+
+
+
+
+                                 Figure 3.19 Login Page
+   •   Features: Displays uploaded MRI scans in a table showing the scan ID, patient, upload
+       date, processing status (Analysed, Uploaded, Failed) and predicted stage with confidence,
+       with search, status and stage filters, and pagination.
+   •   Standard Buttons: "Upload scan," "View," "Analyse," "Retry."
+
+
+
+
+                              Figure 3.20 MRI Scans Page
+Software Requirements Specification & Design Description for ADDS                   Page 30
+
+
+   •   Features: Shown when no MRI scans have been uploaded yet, guiding the user to upload
+       their first scan.
+   •   Standard Buttons: "Upload MRI."
+
+
+
+
+                      Figure 3.21 Empty State for No MRI Scans
+   •   Features: Shown when the patient has no scheduled appointments, guiding them to find
+       and book a specialist.
+   •   Standard Buttons: "Find a doctor."
+
+
+
+
+                    Figure 3.22 Empty State for No Appointments
+   •   Features: Displays a 404 error when the requested link is broken or the page has been
+       moved.
+   •   Standard Buttons: "Go home," "Help centre."
+
+
+
+
+                           Figure 3.23 Page Not Found Error
+Software Requirements Specification & Design Description for ADDS                        Page 31
+
+
+   •   Features: Displays a 403 error when a user without administrator rights attempts to open
+       an administrator-only page.
+   •   Standard Buttons: "Back to dashboard."
+
+
+
+
+                            Figure 3.24 Access Denied Error
+3.3.2 Hardware Interfaces
+   •   No specialized hardware interfaces are required for the normal operation of ADDS.
+   •   Patients, doctors, and the Admin can access the system using standard desktop or laptop
+       computers with a supported web browser.
+   •   The system requires suitable server resources to handle user records, MRI scan uploads,
+       AI-based analysis, and report generation.
+   •   GPU acceleration may be used for training and running the deep learning model to improve
+       processing performance.
+
+3.3.3 Software Interfaces
+ADDS integrates various software components to support user management, cognitive screening,
+MRI analysis, explainable AI, appointments, and report generation. This section describes how the
+frontend, backend, database, and AI processing components interact to provide the system's
+functionality.
+
+3.3.3.1 Operating Systems and Web Browsers
+   •   Supported Platforms: Any desktop operating system through a supported web browser.
+   •   Purpose: Provides an accessible environment for patients, doctors, and the Admin to use
+       ADDS.
+   •   Interactions:
+           o Browser Compatibility: The system supports modern, up-to-date web browsers.
+           o User Interface: The web frontend provides the interface for screening, MRI
+             uploads, analysis results, appointments, reports, and administrative controls.
+           o Network Access: Web browsers communicate with backend services to retrieve
+             patient information, submit screening responses, upload MRI scans, and access
+             analysis results.
+Software Requirements Specification & Design Description for ADDS                         Page 32
+
+
+3.3.3.2 Backend and Database Services
+   •   Backend Application Server: Provides backend interfaces for handling application
+       requests and communicating with AI processing components.
+   •   Relational Database: Stores user information, patient profiles, screening results, MRI
+       scan records, predictions, appointments, consultations, reports, and feedback.
+   •   Data Access Management: Controls access to patient records and system functions
+       according to the authenticated user's role.
+
+3.3.3.3 AI Processing Services
+   •   MRI Validation and Preprocessing: Checks uploaded MRI files and performs resizing
+       and normalization required before analysis.
+   •   Deep Learning Classification: Executes the trained deep learning model that classifies
+       MRI scans into CN, EMCI, LMCI, and MCI.
+   •   Prediction and Confidence: Calculates class probabilities and the confidence score of the
+       predicted class.
+   •   Explainable AI: Generates explainability maps highlighting the MRI regions that
+       contribute to the model's predictions.
+
+3.3.3.4 Cognitive Screening Services
+   •   Screening Questionnaire: Maintains the screening questions and their answer options.
+   •   Screening Expert System: Evaluates the submitted responses using defined scoring rules
+       and determines the cognitive risk level.
+   •   MRI Recommendation: Uses the risk level to recommend whether further MRI-based
+       evaluation is required.
+
+3.3.3.5 Frontend Components
+   •   Web Interface: Provides interactive, reusable interface components for the patient
+       dashboard, doctor dashboard, and admin panel.
+   •   Client-Side Logic: Supports frontend application logic, form validation, user interactions,
+       and communication with backend services.
+   •   Result Visualization: Displays predictions, confidence scores, explainability maps,
+       assessment history, and reports.
+
+3.3.4 Communications Interfaces
+ADDS uses communication interfaces to exchange information between the web application,
+backend services, database, and AI processing components. These interfaces support user
+management, cognitive screening, MRI uploads, MRI analysis, and access to generated reports.
+Software Requirements Specification & Design Description for ADDS                          Page 33
+
+
+3.3.4.1 Communication Standards
+3.3.4.1.1 HTTPS
+   •   Purpose: Provides secure communication between users' web browsers and the ADDS
+       application.
+   •   Implementation: Browser requests and API communication use HTTPS to protect patient
+       information, authentication data, uploaded MRI scans, and analysis results during
+       transmission.
+3.3.4.1.2 REST API
+   •   Purpose: Facilitates communication between the frontend and backend for application
+       operations.
+   •   Implementation: The frontend exchanges HTTP requests and responses with the backend
+       services. Structured information, such as screening responses, patient details, and analysis
+       results, is exchanged using JSON.
+3.3.4.1.3 AI Service Communication
+   •   Purpose: Enables communication between the application backend and AI processing
+       components.
+   •   Implementation: The backend sends the stored MRI scan to the AI processing services.
+       These services perform preprocessing, classification, and explainability map generation
+       before returning the predicted class, confidence score, and associated results to the
+       application.
+3.3.4.1.4 Screening Evaluation
+   •   Purpose: Supports the evaluation of cognitive screening responses.
+   •   Implementation: The screening service processes the submitted responses, calculates the
+       screening score and risk level, and returns the MRI recommendation for display and
+       storage.
+
+3.3.4.2 Security and Encryption
+3.3.4.2.1 Data Encryption
+   •   Communication between users and backend services is protected through HTTPS/TLS.
+   •   Sensitive patient information and MRI scans are protected during transmission between
+       application components.
+   •   Database access is handled through authorized backend services rather than unrestricted
+       browser connections.
+3.3.4.2.2 Authentication and Authorization
+   •   The system authenticates patients, doctors, and the Admin before providing access to
+       protected functionality.
+Software Requirements Specification & Design Description for ADDS                          Page 34
+
+
+   •   Role-based authorization restricts access to system features according to the assigned role.
+   •   New doctor registrations require verification by the Admin before clinical access is
+       granted.
+   •   The Admin can manage user accounts and account status through the administrative panel.
+3.3.4.2.3 Data Transfer and Storage
+   •   Screening Data Transfer: Screening responses and patient details are transmitted between
+       the frontend and backend for evaluation and storage.
+   •   MRI Scan Transfer: Uploaded MRI scans are transferred to the backend for validation,
+       preprocessing, and AI-based analysis.
+   •   Data Persistence: The relational database maintains user profiles, screening results, MRI
+       scan records, predictions, appointments, consultations, reports, and feedback.
+   •   Data Transfer Format: JSON is used to exchange structured information between
+       application services.
+Software Requirements Specification & Design Description for ADDS                        Page 35
+
+
+
+4 Other Non-functional Requirements
+4.1 Performance Requirements
+4.1.1 Response Time
+Normal system interactions, such as navigating dashboards, accessing patient records, and
+retrieving screening results, should complete within 5–10 seconds under normal network
+conditions.
+
+4.1.2 MRI Scan Analysis
+The system should preprocess uploaded MRI scans and return the predicted class, confidence
+score, and explainability map within a reasonable time, depending on image size and
+computational resources.
+
+4.1.3 Cognitive Screening Processing
+The system should evaluate submitted screening responses and display the risk level and MRI
+recommendation without significant processing delays.
+
+4.1.4 Report Generation
+The system should generate structured medical reports containing screening results, predictions,
+confidence scores, explainability maps, and clinical remarks within a reasonable processing time.
+
+4.1.5 Concurrent Users
+The system should support multiple patients and doctors accessing records, uploading MRI scans,
+and reviewing analysis results without significant performance degradation.
+
+4.1.6 Data Retrieval
+Patient profiles, previous screenings, MRI scans, predictions, and associated reports should be
+retrieved efficiently under normal operating conditions.
+
+4.2 Safety and Security Requirements
+4.2.1 Safety Requirements
+4.2.1.1 Data Protection
+The system should prevent accidental loss or corruption of patient records, screening results,
+uploaded MRI scans, predictions, and generated reports.
+Software Requirements Specification & Design Description for ADDS                         Page 36
+
+
+4.2.1.2 Error Handling
+The system should handle unexpected errors during MRI validation, preprocessing, classification,
+and report generation without corrupting stored patient information.
+
+4.2.1.3 Clinical Decision Support
+The system should present AI-generated predictions as supporting information rather than
+definitive diagnoses. Final diagnostic decisions should remain under the responsibility of the
+doctor.
+
+4.2.1.4 Analysis Reliability
+The system should ensure that predictions, explainability maps, and generated reports are
+associated with the correct patient record and corresponding MRI scan.
+
+4.2.1.5 Access Control
+Only authorized users should be able to access patient records, upload MRI scans, and review
+analysis results.
+
+4.3 Security Requirements
+4.3.1.1 User Authentication
+Patients, doctors, and the Admin should access the system through registered email addresses and
+passwords.
+
+4.3.1.2 Doctor Verification
+New doctor accounts should require verification by the Admin before access to clinical
+functionality is granted.
+
+4.3.1.3 Role-Based Access Control
+The system should restrict patients, doctors, and the Admin to their respective authorized
+functionalities through role-based access control.
+
+4.3.1.4 Data Encryption
+Data transmitted between users and the server should be protected using HTTPS/TLS to prevent
+unauthorized access during communication.
+
+4.3.1.5 Data Privacy
+Patient profiles, screening results, MRI scans, predictions, and reports should only be accessible
+to authorized users.
+
+4.3.1.6 Secure Data Storage
+Sensitive patient information and authentication credentials should be stored securely, with
+appropriate access restrictions.
+Software Requirements Specification & Design Description for ADDS                         Page 37
+
+
+
+5 Design Description
+5.1 Composite Viewpoint
+5.1.1 Package Diagram (Logical)
+Represents the modular structure of the Alzheimer's Disease Detection System (ADDS). It
+illustrates how the Interface Management package, containing the Admin, Patient, and Doctor
+portals, interacts with the Application and Access Management package to support application
+operations, including authentication, cognitive screening, appointments, consultations, and record
+management. The application layer coordinates with the Screening Expert System for response
+evaluation and with the Data Management package for data storage and retrieval, while the AI
+Processing package handles MRI validation, preprocessing, Alzheimer's classification, and
+explainability. This modular organization ensures separation of concerns and facilitates
+communication between the system's major components.
+
+
+
+
+                      Figure 5.1: Package Diagram of the System
+Software Requirements Specification & Design Description for ADDS                           Page 38
+
+
+5.1.2 Deployment Diagram (Physical)
+Illustrates the physical deployment setup of ADDS, including user devices (web browsers), the
+web client layer, the backend application server, the backend services, and the database server.
+Patients, doctors, and the Admin access the system through web browsers, while the frontend
+communicates with the backend over HTTPS for application operations. The backend utilizes the
+application services, the screening expert system service, and the AI diagnostic services to perform
+user management, screening evaluation, MRI preprocessing, classification, and explainability map
+generation. These services read from and write to the database server, which stores patient records,
+screening results, MRI scans, predictions, appointments, and reports. Network connections
+illustrate communication between the deployed components, highlighting the flow of screening
+data, medical images, analysis results, and generated reports.
+
+
+
+
+                    Figure 5.2: Deployment Diagram of the System
+Software Requirements Specification & Design Description for ADDS                           Page 39
+
+
+5.2 Logical Viewpoint
+The logical viewpoint offers a structural look of the system. The Class diagram is used here to
+showcase the classes and their interaction with each other representing the structure of the system.
+
+
+
+
+                        Figure 5.3: Class Diagram of the System
+Software Requirements Specification & Design Description for ADDS                       Page 40
+
+
+5.3 Information Viewpoint
+Informational viewpoint of the system is represented using Entity Relation Diagram. Here the ERD
+showcases different entities of ADDS, their main attributes and relations with each other.
+
+
+
+
+               Figure 5.4: Entity Relationship Diagram of the System
+Software Requirements Specification & Design Description for ADDS       Page 41
+
+
+5.4 Interaction Viewpoint
+5.4.1 Sequence Diagram for Login Account
+
+
+
+
+                     Figure 5.4.1: Sequence Diagram for Login Account
+Software Requirements Specification & Design Description for ADDS        Page 42
+
+
+5.4.2 Sequence Diagram for Register Account
+
+
+
+
+                   Figure 5.4.2: Sequence Diagram for Register Account
+Software Requirements Specification & Design Description for ADDS       Page 43
+
+
+5.4.3 Sequence Diagram for Manage Profile
+
+
+
+
+                    Figure 5.4.3: Sequence Diagram for Manage Profile
+Software Requirements Specification & Design Description for ADDS      Page 44
+
+
+5.4.4 Sequence Diagram for Manage Users
+
+
+
+
+                     Figure 5.4.4: Sequence Diagram for Manage Users
+Software Requirements Specification & Design Description for ADDS          Page 45
+
+
+5.4.5 Sequence Diagram for Take Screening Test
+
+
+
+
+                  Figure 5.4.5: Sequence Diagram for Take Screening Test
+Software Requirements Specification & Design Description for ADDS        Page 46
+
+
+5.4.6 Sequence Diagram for Manage Appointments
+
+
+
+
+                Figure 5.4.6: Sequence Diagram for Manage Appointments
+Software Requirements Specification & Design Description for ADDS       Page 47
+
+
+5.4.7 Sequence Diagram for Manage MRI Scans
+
+
+
+
+                  Figure 5.4.7: Sequence Diagram for Manage MRI Scans
+Software Requirements Specification & Design Description for ADDS         Page 48
+
+
+5.4.8 Sequence Diagram for Perform MRI Analysis
+
+
+
+
+                Figure 5.4.8: Sequence Diagram for Perform MRI Analysis
+Software Requirements Specification & Design Description for ADDS          Page 49
+
+
+5.4.9 Sequence Diagram for Review Patient Case
+
+
+
+
+                  Figure 5.4.9: Sequence Diagram for Review Patient Case
+Software Requirements Specification & Design Description for ADDS       Page 50
+
+
+5.4.10 Sequence Diagram for Manage Reports
+
+
+
+
+                   Figure 5.4.10: Sequence Diagram for Manage Reports
+Software Requirements Specification & Design Description for ADDS       Page 51
+
+
+5.4.11 Sequence Diagram for Manage Feedback
+
+
+
+
+                  Figure 5.4.11: Sequence Diagram for Manage Feedback
+Software Requirements Specification & Design Description for ADDS            Page 52
+
+
+5.4.12 Sequence Diagram for View Assessment History
+
+
+
+
+               Figure 5.4.12: Sequence Diagram for View Assessment History
+Software Requirements Specification & Design Description for ADDS   Page 53
+
+
+5.5 State Dynamics Viewpoint
+
+
+
+
+                  Figure 5.5: State Machine Diagram of the System
+Software Requirements Specification & Design Description for ADDS   Page 54
+
+
+5.6 Algorithm Viewpoint
+5.6.1 Activity Diagram
+
+
+
+
+                      Figure 5.6: Activity Diagram of the System
+Software Requirements Specification & Design Description for ADDS   Page 55
+
+
+5.6.2 Pseudocode of the System
+BEGIN
+
+   DISPLAY "ADDS Login / Registration"
+
+   IF User Registers THEN
+      RECEIVE User Details and Role
+      VALIDATE Registration Information
+      IF Role = "Doctor" THEN
+          STORE Account with Pending Verification Status
+          DISPLAY "Awaiting Admin Verification"
+      ELSE
+          STORE Active Patient Account
+      END IF
+   END IF
+
+   IF User Logs In THEN
+      VALIDATE Credentials
+      VERIFY Account Status
+
+       IF Account is Active THEN
+          IDENTIFY User Role
+          GRANT Role-Based Access
+
+           IF Role = "Admin" THEN
+               DISPLAY "Admin Panel"
+               REVIEW Pending Doctor Registrations
+               VERIFY or REJECT Doctor Accounts
+               MANAGE User Accounts and Status
+               REVIEW User Feedback
+
+           ELSE IF Role = "Patient" OR Role = "Doctor" THEN
+              DISPLAY "User Dashboard"
+
+              WHILE User is Active DO
+                DISPLAY Screening, MRI Analysis, Appointments,
+                   Consultation, Reports and History Options
+                RECEIVE User Selection
+
+                  IF Screening Selected THEN
+Software Requirements Specification & Design Description for ADDS      Page 56
+
+
+                    DISPLAY Screening Questionnaire
+                    RECEIVE Patient Responses
+                    VALIDATE Responses
+                    EVALUATE Responses using Screening Expert System
+                    CALCULATE Screening Score and Risk Level
+                    RECOMMEND MRI Evaluation IF Required
+                    STORE Screening Result
+                  END IF
+
+                  IF MRI Upload Selected THEN
+                     RECEIVE MRI Scan
+                     VALIDATE File Format and Image
+                     IF Scan is Valid THEN
+                         STORE MRI Scan WITH Patient Record
+                     ELSE
+                         DISPLAY "Invalid MRI Scan"
+                     END IF
+                  END IF
+
+                  IF MRI Analysis Selected THEN
+                     RETRIEVE Stored MRI Scan
+                     RESIZE and NORMALIZE MRI Scan
+                     CLASSIFY MRI Scan INTO CN, EMCI, LMCI or MCI
+                     CALCULATE Confidence Score
+                     STORE Prediction
+                     IF Explainability Requested THEN
+                         GENERATE Explainability Map
+                         OVERLAY Map ON MRI Scan
+                     END IF
+                     DISPLAY Predicted Class, Confidence Score
+                         and Explainability Map
+                  END IF
+
+                  IF Appointment Selected THEN
+                     BOOK, CONFIRM or CANCEL Appointment
+                     UPDATE Appointment Status
+                  END IF
+
+                  IF Consultation Selected AND Role = "Doctor" THEN
+                      RETRIEVE Screening Result and Prediction
+                      DISPLAY Patient Case
+Software Requirements Specification & Design Description for ADDS   Page 57
+
+
+                    ADD Clinical Remarks
+                    MARK Case as Reviewed
+                  END IF
+
+                  IF Reporting Selected THEN
+                      GENERATE Structured Medical Report
+                      LINK Report WITH Patient Record
+                      STORE Report
+                      ALLOW Report Viewing and Downloading
+                  END IF
+
+                  IF History Selected THEN
+                     RETRIEVE Previous Screenings, Scans,
+                         Predictions and Reports
+                     DISPLAY Assessment History
+                  END IF
+
+                  IF Feedback Selected THEN
+                      RECEIVE Rating and Comments
+                      STORE Feedback
+                  END IF
+
+              END WHILE
+
+           END IF
+
+       ELSE
+          DISPLAY "Invalid Credentials or Account Not Active"
+       END IF
+
+   END IF
+
+   SAVE Relevant Records
+   TERMINATE User Session
+
+END
+
