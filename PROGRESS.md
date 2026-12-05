@@ -39,6 +39,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - Database exposure without RLS (decided 5 Dec 2026): before deployment, choose how to stop the anon key reaching the tables through Supabase's REST API (for example revoke the anon and authenticated grants on the public tables, or turn off the Data API in the Supabase dashboard).
 - D1 (screening questions and scoring): the team writes the 20 questions and weights (score out of 30) before F8; F0 seeds placeholders until then.
 - D17 (legal page text) before F14.
+- Supabase password policy (decided 5 Dec 2026): **Ayan** runs `python -m app.scripts.apply_auth_emails` in `backend/` (needs `SUPABASE_ACCESS_TOKEN`, only in Ayan's `.env`) so the reset page enforces the stronger rules too.
 - Dataset open actions (`docs/DATASET.md`) are for the team and the supervisor; they do not block Phase 1.
 
 ## Log
@@ -57,6 +58,21 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-05 (PKT) · Muhammad Yahya · F3 and F4 wrap-up
+
+**Asked:** /wrap-up for the session's work (F3 and F4 with the later changes).
+**Done:** full re-check of F3 and F4 on the committed code; no code changes were needed.
+**Verified by Claude Code:**
+- API (28/28): 401 signed out on `GET/PATCH /me` and `POST /me/password`; patient and doctor edit only their ERD fields (email, role, account_status, license_no, is_verified and other roles' fields refused with 422); invalid age 422; admin `GET /me` 200 but `PATCH /me` and `POST /me/password` 403; blocked patient and pending doctor 403; wrong current password and weak new password 422; change password 204 keeps the session, old password refused and new accepted; Supabase recover gives the same answer for known and unknown emails.
+- Playwright (18/18): forgot (neutral AUTH-18), reset link → new password → AUTH-20 → login with it; reused link → AUTH-21; patient edit with validation error, phone stops at 11 digits and saves as +92, "Changes saved" toast; patient password change stays logged in; doctor profile and edit with PMDC read-only, wrong current password message; admin Settings view only.
+- Screens compared side by side with `auth-Forgot`, `auth-ResetSent`, `auth-Reset`, `auth-ResetDone`, `auth-ResetInvalid`, `pat-Profile`, `pat-ProfileEdit`, `pat-Password`, `doc-Profile`, `doc-ProfileEdit`, `doc-Password`, `adm-Profile`, `ntf-Toasts`: match, apart from the noted leave-outs (search bar and bell, 8th-semester nav items, Notifications and Privacy tabs, City/DOB/Hospital/doctor phone, admin password card) and the decided password hint text. Doctor subtitle shows the specialty ("Neurology") where the board writes "Neurologist".
+- Hygiene: no new file over 200 lines, no test files or test setup, no schema or model changes, no out-of-scope features, no MRI images. Temporary users, rows and check files deleted.
+- Not checked: a real reset email arriving in an inbox (links made with the admin API); Supabase password policy (not applied, see open questions).
+**Decisions:** none new.
+**Plan check:** F3 and F4 acceptance criteria all ticked; none open.
+**Git:** wrap-up entry not committed yet; F3 and F4 committed in `595a770`, not pushed.
+**Next:** push; Ayan pulls and applies the Supabase password policy; then F7 dashboards (Yahya per D14) or F5 (Ayan).
 
 ### 2026-12-05 (PKT) · Muhammad Yahya · Phone accepts 03XXXXXXXXX
 
