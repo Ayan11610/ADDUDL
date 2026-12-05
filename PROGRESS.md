@@ -67,8 +67,8 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** API on real Supabase: field errors (name, email, password length and number, age, gender, Pakistani phone, PMDC format, specialty, missing fields), patient and doctor created with the right rows (P-1001, D-1001), duplicate email (same case, upper case, Auth-only user) → 409, rollback when the profile fails. Verification link redirect lands on `/email-verified` with the email kept; a reused link reports `otp_expired`. Playwright: every F2 screen compared with its PNG (role, patient 1 and 2, doctor 1 and 2, errors, duplicate, success, submitted, check email, verified, expired); fixed the option line height and the doctor password hint. Verified patient logs in to `/patient`; doctor gets "Account pending verification". Not checked: clicking a real signup email (the link was made with the admin API instead); the ADM-03 list (F5). Temporary accounts deleted.
 **Decisions:** registration through the backend, D3 fields, field rules (Pakistani phone, PMDC like 12345-N), screen flow, D16 no onboarding (Ayan, 5 Dec 2026; in docs/DECISIONS.md).
 **Plan check:** F2 ticked 4 of 5; open: doctors appear in ADM-03 (F5).
-**Git:** not committed.
-**Next:** Ayan checks F2; commit; then F3 (password reset).
+**Git:** committed 6e8d099: Add registration and email verification; pushed to main.
+**Next:** F3 (password reset and change password).
 
 ### 2026-12-05 (PKT) · Ayan · F1 and Auth emails
 
