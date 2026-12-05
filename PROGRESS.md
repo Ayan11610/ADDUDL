@@ -12,7 +12,7 @@ The team works one person at a time. This file is committed together with the co
 
 | # | Module | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Status | Last touched |
 | --- | --- | --- | --- | --- |
-| F0 | 11 | Project setup, database and storage | Not started | |
+| F0 | 11 | Project setup, database and storage | Done | 2026-12-05 Ayan |
 | F1 | 1 | Login, logout, sessions, role routing | Not started | |
 | F2 | 1 | Registration and email verification | Not started | |
 | F3 | 1 | Password reset and change password | Not started | |
@@ -36,7 +36,7 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
-- F0 needs the user's clear go-ahead, the Supabase project details (URL, anon key, service role key, JWT secret, database connection string) and D13 (display IDs). D14 (who builds what) is confirmed at the first session.
+- Database exposure without RLS (decided 5 Dec 2026): before deployment, choose how to stop the anon key reaching the tables through Supabase's REST API (for example revoke the anon and authenticated grants on the public tables, or turn off the Data API in the Supabase dashboard).
 - D1 (screening questions and scoring): the team writes the 20 questions and weights (score out of 30) before F8; F0 seeds placeholders until then.
 - D17 (legal page text) before F14.
 - Dataset open actions (`docs/DATASET.md`) are for the team and the supervisor; they do not block Phase 1.
@@ -57,6 +57,21 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-05 (PKT) · Ayan · F0
+
+**Asked:** build F0 (project setup) per the plan; answered the F0 questions; then split the migrations per table, drop row level security, and run the setup against the new Supabase project.
+**Done:**
+- Backend (`backend/`): FastAPI app with `GET /health` and `GET /me` (protected); settings from `.env`; Supabase token check with the project JWKS keys (`app/core/security.py`); `{detail, code}` errors; SQLAlchemy models for the 10 Phase 1 ERD tables; ten Alembic migrations, one per table (`0001_create_app_user` to `0010_create_appointment`), with check constraints for role, account status and appointment status; no RLS; display IDs per D13 (`app/services/id_service.py`, numbers from 1001); scripts `setup_storage`, `seed_admin`, `seed_questionnaire` (placeholder questions until D1, IDs `QN-1`, `QN-1-Q01`.., engine `ENG-1`).
+- Frontend (`frontend/`): Vite + React + React Router; tokens and the screen rules (sage overrides folded in) split into `styles/`; Plus Jakarta Sans; logo, favicon and `Logo` component; `AuthLayout` and the `LoginPage` screen (auth-Login). The login form does not sign in yet; F1 connects it.
+- `README.md` install and run steps; `.env.example` for backend and frontend (backend example now says `SUPABASE_URL` is the bare project URL; the local `.env` had `/rest/v1/` at the end and was corrected).
+- Supabase: tables created, bucket `mri-scans` private, first admin `ADM-1001` seeded, placeholder questionnaire seeded.
+- Docs: decisions recorded in `docs/DECISIONS.md`; `CONVENTIONS.md` and `PHASE-1-PLAN.md` updated (no JWT secret; `engine_id` on `screening_question`).
+**Verified by Claude Code:** On Supabase: all ten migrations up, down and up again; `alembic check` finds no difference between models and migrations; RLS off on every table; admin `ADM-1001` is ADMIN/ACTIVE/FULL; questionnaire `QN-1` with 20 questions and engine `ENG-1`; bucket private (public URL returns 400); the admin signs in through Supabase Auth and the API accepts the real ES256 token (`/me` 200), `/health` 200, `/me` without token 401. Earlier, on a throwaway PostgreSQL and fake key server outside the repo: garbage, wrong-key, expired, wrong-audience and wrong-issuer tokens 401, valid token without an account 403, CORS allows only the frontend origin, the README followed in a clean copy (install, migrate, seed, frontend build; no service key in the build). Login page screenshot vs `auth-Login.png`: matches (only text anti-aliasing differs; email text 1px lower because it is a real input); toggle on state checked. All test files deleted.
+**Decisions:** D13, D14, JWKS token check, `engine_id` for SCORES, the libraries, the data model points, one migration per table, no RLS (Ayan, 5 Dec 2026).
+**Plan check:** all F0 criteria ticked.
+**Git:** committed and pushed to main: `Add project setup with Supabase schema and login page`.
+**Next:** F1 (Muhammad Yahya per D14) after `/start`. Both `.env` files are filled locally (frontend: publishable key, same project as the backend); each developer needs their own copies.
 
 ### 2026-12-05 (PKT) · Ayan · Setup fix
 

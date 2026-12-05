@@ -61,13 +61,13 @@ frontend/
 ```
 backend/
 ├── pyproject.toml
-├── .env.example              DATABASE_URL, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_JWT_SECRET,
+├── .env.example              DATABASE_URL, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
 │                             ADMIN_*, MRI_* limits, MRI_UPLOAD_REQUIRES_FLAGGED_SCREENING, CLINIC_*, SESSION_*, FRONTEND_ORIGIN
 ├── alembic.ini
 ├── alembic/versions/         one migration per schema change
 └── app/
     ├── main.py               creates the app, mounts routers, CORS
-    ├── core/                 config.py (settings from .env), security.py (Supabase JWT check), errors.py
+    ├── core/                 config.py (settings from .env), security.py (Supabase JWT check with the JWKS keys), errors.py
     ├── db/                   session.py, base.py
     ├── models/               SQLAlchemy models following the ERD: app_user.py, patient.py, doctor.py, admin.py,
     │                         questionnaire.py, screening_question.py, screening_engine.py, cognitive_screening.py,

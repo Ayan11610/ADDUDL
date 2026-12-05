@@ -43,7 +43,7 @@ Phase 1 creates these tables. `feedback` (module 10) and the AI entities (MRIPre
 | `doctor` | doctor_id, user_id, specialization, license_no, is_verified, verified_by | Doctor is-a User. `license_no` is the PMDC number in the boards. `verified_by` (admin_id) is the ERD's "Admin VERIFIES Doctor". |
 | `admin` | admin_id, user_id, access_level | Admin is-a User. The first admin is seeded from `.env`. |
 | `questionnaire` | questionnaire_id, title, version, total_questions | Fixed questionnaire, seeded (content: D1). |
-| `screening_question` | question_id, questionnaire_id, domain, question_text, options, weight | CONTAINS. `options` as JSON. Seeded. |
+| `screening_question` | question_id, questionnaire_id, engine_id, domain, question_text, options, weight | CONTAINS, SCORES. `options` as JSON. Seeded. |
 | `screening_engine` | engine_id, rule_set_version, threshold_score | One row for the rule set in use (D1). |
 | `cognitive_screening` | screening_id, patient_id, questionnaire_id, engine_id, responses, total_score, risk_level, mri_recommended, screened_at | TAKES, BASED ON, EVALUATES. `responses` as JSON. `total_score`, `risk_level` and `mri_recommended` stay empty while evaluation is deferred (UC-05 exception). |
 | `mri_scan` | scan_id, patient_id, uploaded_by, file_path, file_format, file_size, scan_status, uploaded_at | UPLOADS. `uploaded_by` = the user who uploaded (patient or doctor). `scan_status` = `UPLOADED` in Phase 1; the 8th adds the analysis states. Rejected uploads are not stored (state machine 5.5). |
@@ -85,14 +85,14 @@ REST over HTTPS, JSON. The frontend uses the Supabase JS client **only** for sig
 ---
 
 ## F0 Project setup, database and storage (module 11)
-Needs: Supabase project URL, anon key, service role key, JWT secret and database connection string in `.env`; D13.
-- [ ] Repository layout from `docs/CONVENTIONS.md`; `README.md` with install and run commands.
-- [ ] Supabase connected (database, Auth, private Storage bucket `mri-scans`); `.env.example` for backend and frontend; settings loaded from `.env`.
-- [ ] Alembic set up; first migration creates the Phase 1 tables above.
-- [ ] Seed: the first admin (details from `.env`), the fixed questionnaire, its questions and the screening engine row (D1 content when F8 starts; placeholders marked clearly until then).
-- [ ] Plain CSS set up: `tokens.css` and the screen styles in `frontend/src/styles/`, Plus Jakarta Sans loaded, logo and favicon in place, base app shell renders.
-- [ ] FastAPI verifies Supabase access tokens (JWT) and returns 401 without one; CORS limited to the frontend origin.
-- [ ] No test files, test scripts, test dependencies or test runner setup.
+Needs: Supabase project URL, anon key, service role key and database connection string in `.env`; D13 (decided 5 Dec 2026).
+- [x] Repository layout from `docs/CONVENTIONS.md`; `README.md` with install and run commands.
+- [x] Supabase connected (database, Auth, private Storage bucket `mri-scans`); `.env.example` for backend and frontend; settings loaded from `.env`.
+- [x] Alembic set up; first migration creates the Phase 1 tables above.
+- [x] Seed: the first admin (details from `.env`), the fixed questionnaire, its questions and the screening engine row (D1 content when F8 starts; placeholders marked clearly until then).
+- [x] Plain CSS set up: `tokens.css` and the screen styles in `frontend/src/styles/`, Plus Jakarta Sans loaded, logo and favicon in place, base app shell renders.
+- [x] FastAPI verifies Supabase access tokens (JWT, with the project JWKS keys) and returns 401 without one; CORS limited to the frontend origin.
+- [x] No test files, test scripts, test dependencies or test runner setup.
 
 **Claude Code verifies:** follows `README.md` in a clean copy outside the repository; calls `GET /health` and a protected route without a token (401); checks the tables, the seeded admin and the seeded questionnaire in Supabase, and that the bucket is private; opens the login page with Playwright and compares it with `auth-Login.png`.
 

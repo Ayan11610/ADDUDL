@@ -1,0 +1,20 @@
+"""ADDS API: creates the FastAPI app, mounts the routers and limits CORS to the React app."""
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api.routes import health, me
+from app.core.config import get_settings
+from app.core.errors import register_error_handlers
+
+app = FastAPI(title="ADDS API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[get_settings().frontend_origin],
+    allow_methods=["*"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+register_error_handlers(app)
+
+app.include_router(health.router)
+app.include_router(me.router)

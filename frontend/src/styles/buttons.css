@@ -1,0 +1,49 @@
+/* Buttons (.btn): quiet by default; .bp primary, .bt text, .bk block. */
+.btn {
+  height: var(--h-button);
+  padding: 0 16px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--forest);
+  font: 600 var(--fs-small) var(--font);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  background: var(--canvas);
+}
+
+.bp {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+}
+
+.bp:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.bt {
+  border-color: transparent;
+  background: none;
+  padding: 0 10px;
+}
+
+.bt:hover {
+  background: var(--canvas);
+  border-color: transparent;
+}
+
+.bk {
+  width: 100%;
+  height: var(--h-button-block);
+}

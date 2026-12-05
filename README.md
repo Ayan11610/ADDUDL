@@ -19,4 +19,42 @@ The rules Claude Code follows are in `CLAUDE.md`; everything else is in `docs/` 
 
 React (JavaScript, Vite, plain CSS, Natural Sage design) · FastAPI (Python) · Supabase (PostgreSQL, Auth, Storage).
 
-Install and run commands are added here in F0 (project setup).
+## Install and run
+
+You need Python 3.12 or newer, Node.js 20 or newer, and access to the team's Supabase project.
+
+### 1. Backend (FastAPI)
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -e .
+cp .env.example .env                 # then fill in the Supabase values and the first admin
+```
+
+First time only, against the Supabase project:
+
+```bash
+alembic upgrade head                      # creates the Phase 1 tables
+python -m app.scripts.setup_storage       # creates the private mri-scans bucket
+python -m app.scripts.seed_admin          # creates the first admin from .env
+python -m app.scripts.seed_questionnaire  # seeds the screening questionnaire (placeholder until D1)
+```
+
+Run the API (http://localhost:8000, check http://localhost:8000/health):
+
+```bash
+uvicorn app.main:app --reload
+```
+
+### 2. Frontend (React + Vite)
+
+```bash
+cd frontend
+npm install
+cp .env.example .env                 # then fill in the Supabase URL and anon key
+npm run dev                          # http://localhost:5173
+```
+
+`.env` files hold secrets and are never committed. The Supabase service role key goes only in `backend/.env`.
