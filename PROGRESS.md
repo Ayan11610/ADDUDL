@@ -13,8 +13,8 @@ The team works one person at a time. This file is committed together with the co
 | # | Module | Phase 1 feature (see docs/PHASE-1-PLAN.md) | Status | Last touched |
 | --- | --- | --- | --- | --- |
 | F0 | 11 | Project setup, database and storage | Done | 2026-12-05 Ayan |
-| F1 | 1 | Login, logout, sessions, role routing | In progress (PAT-01/PAT-02 landing now built in F7; Ayan to tick it) | 2026-12-05 Ayan |
-| F2 | 1 | Registration and email verification | In progress (ADM-03 listing now built in F5; Ayan to tick it) | 2026-12-05 Ayan |
+| F1 | 1 | Login, logout, sessions, role routing | Done | 2026-12-06 Ayan |
+| F2 | 1 | Registration and email verification | Done | 2026-12-06 Ayan |
 | F3 | 1 | Password reset and change password | Done | 2026-12-05 Muhammad Yahya |
 | F4 | 1 | Profiles | Done | 2026-12-05 Muhammad Yahya |
 | F5 | 1 | Doctor verification | Done | 2026-12-05 Muhammad Yahya |
@@ -58,6 +58,14 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 (PKT) · Muhammad Yahya · F1 and F2 done
+
+**Asked:** record that Ayan has ticked F1 and F2, then wrap up.
+**Done:** in docs/PHASE-1-PLAN.md, ticked F1 "role landing" (built in F7) and F2 "doctors appear in ADM-03" (built in F5); reworded the F1 protected-URL line to match the decision that login always opens the dashboard. F1 and F2 marked Done in the status table.
+**Verified by Claude Code:** both behaviours were checked earlier: each role lands on its dashboard (F7 and the 5 Dec login checks); pending doctors listed in ADM-03 (F5).
+**Git:** committed ("Mark F1 and F2 done"), not pushed yet.
+**Next:** answer the F7 phone layout question (`cmp-MobileNav`), then F8 Cognitive screening.
 
 ### 2026-12-05 (PKT) · Muhammad Yahya · Login always opens the dashboard
 

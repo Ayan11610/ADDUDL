@@ -103,8 +103,8 @@ UC-01, SFR-002, sequence 5.4.1, state machine 5.5. Boards: `auth-Login`, `auth-L
 - [x] Admin console login (AUTH-07) is separate; only `ADMIN` accounts get in through it, and patients and doctors get in only through the main login.
 - [x] `PENDING` doctors see AUTH-03, `REJECTED` doctors AUTH-04, `BLOCKED` users AUTH-05 (generic text: no reason or date is stored). Unverified emails are refused with the verify-email message.
 - [x] Supabase rate-limiting shows AUTH-06.
-- [ ] Patients land on PAT-01 (or PAT-02 when new), doctors on DOC-01, admins on ADM-01.
-- [x] Signed-out users who open a protected URL go to login, then back to that URL; a user opening another role's URL sees ERR-02 and the API returns 403.
+- [x] Patients land on PAT-01 (or PAT-02 when new), doctors on DOC-01, admins on ADM-01 (built in F7; ticked by Ayan, 6 Dec 2026).
+- [x] Signed-out users who open a protected URL go to login, then to their dashboard (the URL is not remembered, decided 5 Dec 2026); a user opening another role's URL sees ERR-02 and the API returns 403.
 - [x] Logout asks first (CMP: Log out), ends the Supabase session and opens the login page behind the loading screen (AUTH-22 removed, decided 5 Dec 2026). After 28 idle minutes ERR-19 warns; after 30 the session ends with AUTH-23.
 - [x] A blocked user's current session stops working on their next request (backend checks `account_status` every time).
 
@@ -117,7 +117,7 @@ UC-02, SFR-001, sequence 5.4.2. Boards: `auth-RegisterRole`, `auth-RegisterPatie
 - [x] Choose account type (AUTH-08), then two steps for patients and doctors with only the ERD's fields (D3).
 - [x] Password rules (8 to 72 characters, upper and lower case, a number, a symbol, not the email; decided 5 Dec 2026); missing-field and format errors (AUTH-11); an existing email shows AUTH-12.
 - [x] Supabase sends the verification email in the NTF-28 layout; AUTH-15, AUTH-16a, AUTH-16b.
-- [ ] Patients become `ACTIVE`; doctors are `PENDING` with `is_verified = false` and appear in ADM-03 (AUTH-13, AUTH-14). Statuses and screens done; the ADM-03 listing is checked when F5 is built.
+- [x] Patients become `ACTIVE`; doctors are `PENDING` with `is_verified = false` and appear in ADM-03 (AUTH-13, AUTH-14). The ADM-03 listing is built in F5 (ticked by Ayan, 6 Dec 2026).
 - [x] First login goes where D16 decides (D16: no onboarding, straight to the dashboard).
 
 **Claude Code verifies:**
