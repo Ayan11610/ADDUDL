@@ -60,6 +60,14 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-06 (PKT) · Muhammad Yahya · Refresh waits for the dashboard
+
+**Asked:** do the same as the login loader for a page refresh.
+**Done:** `AuthProvider`: one `dashboardReady(account, path)` helper used by login and by the session restore; on a refresh of the role's dashboard the page renders under the loader until the figures arrive (no minimum, capped at 15 s); other pages, another role's URL and DOC-02 are not held. Recorded in docs/DECISIONS.md.
+**Verified by Claude Code:** Playwright (14/14): refreshing the patient, doctor and admin dashboards never shows an empty dashboard (2.3 to 2.9 s); Settings and admin Users refresh without waiting (about 1.3 s); a 5 s dashboard keeps the loader; a failing one ends it with the error shown; offline refresh shows "Try again", which lands on a filled dashboard; pending doctor not held; signed-out refresh goes to login; login and logout unchanged; no page errors. Test accounts deleted.
+**Git:** committed and pushed to main ("Keep loader on dashboard refresh").
+**Next:** F7 phone layout question (`cmp-MobileNav`), then F8 Cognitive screening.
+
 ### 2026-12-06 (PKT) · Muhammad Yahya · Login loader waits for the dashboard
 
 **Asked:** option A for the empty dashboard after login; commit and push.

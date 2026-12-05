@@ -23,7 +23,8 @@ This file records what the team has decided and what is still open. Where a deci
 
 ### Loader after login, 6 Dec 2026 (decided by Muhammad Yahya)
 
-- **The login loader waits for the dashboard:** after login the dashboard loads under the loading screen, which ends when both `BRAND_LOADER_MIN_MS` has passed and the dashboard's figures have arrived (or failed, which shows the dashboard's own error), capped at 15 s. A pending doctor's DOC-02 loads nothing, so only the minimum applies. Page refresh is unchanged.
+- **The login loader waits for the dashboard:** after login the dashboard loads under the loading screen, which ends when both `BRAND_LOADER_MIN_MS` has passed and the dashboard's figures have arrived (or failed, which shows the dashboard's own error), capped at 15 s. A pending doctor's DOC-02 loads nothing, so only the minimum applies.
+- **Refresh waits for the dashboard too (decided later the same day):** refreshing a dashboard keeps the loader until its figures are in, with no minimum time; refreshing any other page is unchanged.
 
 ### Changes across F1 to F7, 5 Dec 2026 (decided by Muhammad Yahya)
 

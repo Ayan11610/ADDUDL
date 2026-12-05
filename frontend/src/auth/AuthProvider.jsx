@@ -1,8 +1,8 @@
 // Holds the signed-in user. On load it restores the Supabase session and asks the backend who it
 // is, behind the branded loader; if the backend later refuses the session (blocked, expired), the
 // user is signed out. Login and logout also pass through the loader, for at least
-// BRAND_LOADER_MIN_MS (decided 5 Dec 2026); after login it also stays until the dashboard's figures
-// have loaded, so the user never sees an empty dashboard (decided 6 Dec 2026).
+// BRAND_LOADER_MIN_MS (decided 5 Dec 2026). After login, and on a refresh of the dashboard, it also
+// stays until the dashboard's figures have loaded, so no one sees an empty dashboard (decided 6 Dec 2026).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getMe } from '../api/me.js';
@@ -32,6 +32,19 @@ export default function AuthProvider({ children }) {
 
   const dashboardLoaded = useCallback(() => dashboardWait.current?.(), []);
 
+  // Promise for the dashboard's figures, or null when the user is not about to see a dashboard (a
+  // doctor waiting for approval sees DOC-02). Capped, so a hanging request cannot keep the loader up;
+  // the dashboard then shows its own error.
+  const dashboardReady = useCallback((account, path) => {
+    if (account.account_status === 'PENDING' || path !== ROLE_HOME[account.role]) return null;
+    const loaded = new Promise((resolve) => {
+      dashboardWait.current = resolve;
+    });
+    return Promise.race([loaded, wait(REQUEST_TIMEOUT_MS)]).then(() => {
+      dashboardWait.current = null;
+    });
+  }, []);
+
   const signOut = useCallback(async () => {
     await supabase.auth.signOut({ scope: 'local' });
     setUser(null);
@@ -41,19 +54,28 @@ export default function AuthProvider({ children }) {
     setFailure(null);
     try {
       const { data } = await withTimeout(supabase.auth.getSession());
+      let ready = null;
       if (data.session) {
         try {
-          setUser(await withTimeout(getMe()));
+          const account = await withTimeout(getMe());
+          ready = dashboardReady(account, window.location.pathname.replace(/\/$/, ''));
+          setUser(account);
+          setBusy(Boolean(ready));
         } catch (error) {
           if (isNetworkFailure(error)) throw error;
           await signOut();
         }
       }
       setRestoring(false);
+      // A refreshed dashboard renders under the loader until its figures are in (no minimum here).
+      if (ready) {
+        await ready;
+        setBusy(false);
+      }
     } catch {
       setFailure(NETWORK_FAILURE);
     }
-  }, [signOut]);
+  }, [signOut, dashboardReady]);
 
   useEffect(() => {
     restore();
@@ -90,21 +112,11 @@ export default function AuthProvider({ children }) {
           setBusy(false);
           return result;
         }
-        // A doctor waiting for approval lands on DOC-02, which loads nothing. The 15 s cap means a
-        // hanging request cannot keep the loader up; the dashboard then shows its own error.
-        const loaded =
-          result.user.account_status === 'PENDING'
-            ? null
-            : new Promise((resolve) => {
-                dashboardWait.current = resolve;
-              });
-        navigate(ROLE_HOME[result.user.role], { replace: true });
+        const home = ROLE_HOME[result.user.role];
+        const ready = dashboardReady(result.user, home);
+        navigate(home, { replace: true });
         setUser(result.user);
-        await Promise.all([
-          wait(BRAND_LOADER_MIN_MS - (Date.now() - shownAt)),
-          loaded && Promise.race([loaded, wait(REQUEST_TIMEOUT_MS)]),
-        ]);
-        dashboardWait.current = null;
+        await Promise.all([wait(BRAND_LOADER_MIN_MS - (Date.now() - shownAt)), ready]);
         setBusy(false);
         return result;
       },
@@ -117,7 +129,7 @@ export default function AuthProvider({ children }) {
         setBusy(false);
       },
     }),
-    [user, signOut, navigate, dashboardLoaded],
+    [user, signOut, navigate, dashboardLoaded, dashboardReady],
   );
 
   if (restoring) return <LoadingScreen failure={failure} onRetry={restore} />;
