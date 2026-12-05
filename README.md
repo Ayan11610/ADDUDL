@@ -2,7 +2,6 @@
 
 Alzheimer's Disease Detection Using Deep Learning. Final-year project, COMSATS University Islamabad, Wah Campus. The web app it builds is called **ADDS** (Alzheimer's Disease Detection System): patients take a cognitive screening, upload brain MRI scans and book doctors, and doctors review AI-assisted results.
 
-Developers: Ayan and Muhammad Yahya. Presenting team (SRDS): Syeda Ishwah Zahra (FA23-BSE-009) and Zainab Shehzadi (FA23-BSE-117). Supervisor: Dr. Muhammad Bilal.
 
 ## Status
 
