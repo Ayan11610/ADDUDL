@@ -4,7 +4,6 @@ import { getMe } from '../api/me.js';
 import { setRemember, supabase } from './supabase.js';
 
 const ACCOUNT_NOTICES = {
-  ACCOUNT_PENDING: 'pending',
   ACCOUNT_REJECTED: 'rejected',
   ACCOUNT_BLOCKED: 'blocked',
 };

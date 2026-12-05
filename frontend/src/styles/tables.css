@@ -1,0 +1,84 @@
+/* Data tables (adm-Verifications, adm-VerifyHistory and later lists): table rows, the person cell
+   (.who with a small avatar .av.s and its colour .a0 to .a2) and the status chips .s.ok / .s.er. */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-small);
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+td:first-child {
+  font-weight: 600;
+  color: var(--forest);
+}
+
+tbody tr {
+  transition: background 0.12s;
+}
+
+tbody tr:hover td {
+  background: var(--canvas);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.av.s {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+
+.av.a0 {
+  background: var(--olive-soft);
+  color: var(--olive);
+}
+
+.av.a1 {
+  background: var(--tint);
+  color: var(--primary);
+}
+
+.av.a2 {
+  background: var(--sand);
+  color: var(--sand-ink);
+}
+
+.s.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.s.ok i {
+  background: var(--ok);
+}
+
+.s.er {
+  background: var(--err-soft);
+  color: var(--err);
+}
+
+.s.er i {
+  background: var(--err);
+}

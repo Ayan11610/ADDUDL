@@ -22,6 +22,12 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### Decisions for F5, 5 Dec 2026 (decided by Muhammad Yahya)
+
+- **F5 is built by Muhammad Yahya** (D14 gave it to Ayan; the rest of D14 is unchanged).
+- **Pending doctor at login:** a doctor waiting for approval logs in and sees only the DOC-02 "Verification pending" page (clock icon, "Submitted" with the registration date `created_at`, Log out). The backend still refuses every other route for a pending account (state machine 5.5: access denied). This replaces the AUTH-03 login alert for pending doctors. Rejected and blocked accounts keep their login alerts (AUTH-04, AUTH-05).
+- **`verified_by` on reject:** approving and rejecting both store the deciding admin in `doctor.verified_by`, so the verification history's "By" column is filled for both. `is_verified` stays false for rejected doctors.
+
 ### Decisions for F3 and F4, 5 Dec 2026 (decided by Muhammad Yahya)
 - **Change password goes through the backend:** `POST /me/password` checks the current password with Supabase (sequence 5.4.3: `changePassword(oldPwd, newPwd)` → `verifyCredentials`), applies the password rules (see Field rules) and sets the new password. Forgot and reset password stay on the Supabase client (allowed for auth).
 - **F3 and F4 are built together:** the Settings page is finished in one go (Profile and Password tabs).

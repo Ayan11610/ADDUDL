@@ -32,7 +32,7 @@ export const NAV_ITEMS = {
     {
       section: 'Manage',
       items: [
-        { to: '/admin/verifications', label: 'Verifications', icon: 'shield' },
+        { to: '/admin/verifications', label: 'Verifications', icon: 'shield', badge: 'pendingDoctors' },
         { to: '/admin/users', label: 'Users', icon: 'users' },
       ],
     },

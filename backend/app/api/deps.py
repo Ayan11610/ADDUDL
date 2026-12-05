@@ -41,6 +41,13 @@ def active_user(user: AppUser = Depends(current_user)) -> AppUser:
     return user
 
 
+def own_account_user(user: AppUser = Depends(current_user)) -> AppUser:
+    """GET /me only: also lets a pending doctor in, so the app can show DOC-02. Every other route
+    still refuses them (state machine 5.5: pending is access denied)."""
+    check_account_status(user, allow_pending_doctor=True)
+    return user
+
+
 def require_role(*roles: str) -> Callable[[AppUser], AppUser]:
     """Use case diagrams 3.1 to 3.8: each route is open only to the roles drawn for it."""
 

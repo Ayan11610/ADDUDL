@@ -58,6 +58,23 @@
   font-weight: 600;
 }
 
+/* Count badge on a nav item (ADM-02: pending verifications). */
+.ni .c {
+  margin-left: auto;
+  font-size: 11px;
+  background: var(--primary);
+  color: var(--surface);
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.ni.on .c {
+  background: var(--surface);
+  color: var(--primary);
+}
+
 .sbf {
   margin-top: auto;
   display: flex;

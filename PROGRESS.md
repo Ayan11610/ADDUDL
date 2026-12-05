@@ -14,10 +14,10 @@ The team works one person at a time. This file is committed together with the co
 | --- | --- | --- | --- | --- |
 | F0 | 11 | Project setup, database and storage | Done | 2026-12-05 Ayan |
 | F1 | 1 | Login, logout, sessions, role routing | In progress (landing on PAT-01/PAT-02 waits for F7) | 2026-12-05 Ayan |
-| F2 | 1 | Registration and email verification | In progress (ADM-03 listing waits for F5) | 2026-12-05 Ayan |
+| F2 | 1 | Registration and email verification | In progress (ADM-03 listing now built in F5; Ayan to tick it) | 2026-12-05 Ayan |
 | F3 | 1 | Password reset and change password | Done | 2026-12-05 Muhammad Yahya |
 | F4 | 1 | Profiles | Done | 2026-12-05 Muhammad Yahya |
-| F5 | 1 | Doctor verification | Not started | |
+| F5 | 1 | Doctor verification | Done | 2026-12-05 Muhammad Yahya |
 | F6 | 1 | User account management | Not started | |
 | F7 | 1 | Dashboards and navigation | Not started | |
 | F8 | 3 | Cognitive screening | Not started | |
@@ -58,6 +58,31 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-05 (PKT) · Muhammad Yahya · F5 Doctor verification
+
+**Asked:** build F5 (doctor verification) after the decisions.
+**Done:**
+- Backend: `GET /admin/verifications?status=PENDING|APPROVED|REJECTED`, `GET /admin/doctors/{id}`, `POST /admin/doctors/{id}/verify`, `POST /admin/doctors/{id}/reject` (admin only; `api/routes/verifications.py`, `services/verification_service.py` with `verify_doctor` / `update_verification` as in sequence 5.4.4, `schemas/verification.py`). Approve sets `is_verified`, ACTIVE and `verified_by`; reject sets REJECTED and `verified_by`; a decided doctor gives 409 `ALREADY_DECIDED`. `GET /me` now also answers a pending doctor (`own_account_user`), every other route still refuses them.
+- Frontend: `features/verifications/` (Verifications page with tabs, Pending and history tables, application page, approve and reject dialogs, DOC-02 `PendingPage`), `api/verifications.js`, sidebar count on "Verifications" (`useNavBadges.js`), `RequireAuth` shows DOC-02 to pending doctors, styles `tables.css`, `verifications.css`, `.bd` button, nav badge. The AUTH-03 login alert is removed (no longer reachable).
+- Fixes found while checking: `ApiError` now keeps the backend's `detail` (before, every refusal showed "Could not reach ADDS", also in F3/F4 forms); initials skip "Dr." ("Dr. Sana Malik" → SM, as the boards show).
+**Verified by Claude Code:**
+- API (34/34): 401 signed out and 403 for patient, active doctor and pending doctor on all four routes; pending list oldest first with the ERD fields; bad status 422; unknown doctor 404; approve and reject store the right status, `is_verified` and `verified_by`; deciding again (approve/reject an approved, rejected or never-pending doctor) 409; pending doctor `GET /me` 200 but `PATCH /me` 403; approved doctor `GET /me` 200, rejected 403 `ACCOUNT_REJECTED`; each tab lists the right doctors.
+- Playwright: pending doctor sees only DOC-02 (also on other doctor URLs) and logs out through the dialog; sidebar count; pending list, review, approve dialog, toast, back to list, count drops; reject dialog; Approved and Rejected tabs with "By"; a second admin decides first → the error shows and the buttons go away; empty state; approved doctor reaches the dashboard; rejected doctor gets "Application not approved"; patient on the admin page gets 403.
+- Compared side by side with `adm-Verifications`, `adm-Application`, `adm-VerifyHistory`, `adm-VerificationsEmpty`, `doc-Pending`, `cmp-Dialogs1`, `cmp-Dialogs2`: match, apart from the noted leave-outs (search, bell, 8th-semester nav, Documents/Hospital/Phone, Date column, reject reason) and the tabs kept above the empty state.
+- Temporary accounts, rows and check files deleted. No new file over 170 lines.
+**Decisions:** tabs kept above "All caught up", and the empty Approved/Rejected text (approved by Muhammad Yahya, 5 Dec 2026; docs/SCREENS.md).
+**Plan check:** all four F5 criteria ticked.
+**Git:** committed (Add doctor verification); not pushed.
+**Next:** push; Ayan pulls (F5 is done, start F6 or F9). Then F8 screening (Yahya) or F7.
+
+### 2026-12-05 (PKT) · Muhammad Yahya · F5 (decisions only)
+
+**Asked:** /start; the user chose F5 (doctor verification) to build next.
+**Done:** read the F5 plan, boards (`adm-Verifications`, `adm-VerificationsEmpty`, `adm-Application`, `adm-VerifyHistory`, `doc-Pending`, `cmp-Dialogs1`, `cmp-Dialogs2`) and diagrams (use case 3.5, sequence 5.4.4, class 5.3, ERD 5.4, state machine 5.5). No code yet.
+**Decisions:** F5 built by Muhammad Yahya instead of Ayan; pending doctors log in to DOC-02 only; `verified_by` set on approve and reject (Muhammad Yahya, 5 Dec 2026; in docs/DECISIONS.md).
+**Git:** committed with F5.
+**Next:** build F5 after the go-ahead. **Ayan:** F5 is taken; start with F6 or F9.
 
 ### 2026-12-05 (PKT) · Muhammad Yahya · F3 and F4 wrap-up
 

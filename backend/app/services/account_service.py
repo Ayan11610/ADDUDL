@@ -12,7 +12,10 @@ _REFUSED = {
 }
 
 
-def check_account_status(user: AppUser) -> None:
+def check_account_status(user: AppUser, allow_pending_doctor: bool = False) -> None:
+    # A pending doctor may read their own account only, to see DOC-02 (decided 5 Dec 2026).
+    if allow_pending_doctor and user.role == "DOCTOR" and user.account_status == "PENDING":
+        return
     refused = _REFUSED.get(user.account_status)
     if refused:
         code, detail = refused

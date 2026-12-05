@@ -1,4 +1,4 @@
-/* Buttons (.btn): quiet by default; .bp primary, .bt text, .bi icon, .bk block. */
+/* Buttons (.btn): quiet by default; .bp primary, .bd danger, .bt text, .bi icon, .bk block. */
 .btn {
   height: var(--h-button);
   padding: 0 16px;
@@ -30,6 +30,16 @@
 .bp:hover {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
+}
+
+.bd {
+  color: var(--err);
+  border-color: var(--err-line);
+}
+
+.bd:hover {
+  background: var(--err-soft);
+  border-color: var(--err);
 }
 
 .bt {

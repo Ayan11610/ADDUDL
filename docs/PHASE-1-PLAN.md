@@ -147,10 +147,10 @@ UC-03, SFR-003, sequence 5.4.3. Boards: `pat-Profile`, `pat-ProfileEdit`, `doc-P
 
 ## F5 Doctor verification (module 1)
 UC-04, SFR-017, sequence 5.4.4. Boards: `adm-Verifications`, `adm-VerificationsEmpty`, `adm-Application`, `adm-VerifyHistory`, `doc-Pending`, `cmp-Dialogs1` (Approve doctor), `cmp-Dialogs2` (Reject application).
-- [ ] Pending, Approved and Rejected tabs; application detail with the ERD fields and the registration date (`created_at`).
-- [ ] Approve: `is_verified = true`, `account_status = ACTIVE`, `verified_by` = this admin. Reject: `account_status = REJECTED` (no reason stored; the dialog's reason field is left out).
-- [ ] A pending doctor who logs in sees only DOC-02.
-- [ ] Verification history: doctor, decision and "by" (from `verified_by`); no date column.
+- [x] Pending, Approved and Rejected tabs; application detail with the ERD fields and the registration date (`created_at`).
+- [x] Approve: `is_verified = true`, `account_status = ACTIVE`, `verified_by` = this admin. Reject: `account_status = REJECTED`, `verified_by` = this admin (decided 5 Dec 2026; no reason stored; the dialog's reason field is left out).
+- [x] A pending doctor who logs in sees only DOC-02.
+- [x] Verification history: doctor, decision and "by" (from `verified_by`); no date column.
 
 **Claude Code verifies:**
 - **API:** verify and reject, a non-admin gets 403, verifying an already-decided doctor is refused.

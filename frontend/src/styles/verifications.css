@@ -1,0 +1,49 @@
+/* Detail pages (adm-Application): breadcrumb (.bc), subtitle (.sub), section heading (.sh) and the
+   two-column grid (.g2); plus the doc-Pending holding page. */
+.bc {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.bc a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sub {
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  margin-top: 6px;
+}
+
+.sh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0 8px;
+  font-weight: 700;
+  font-size: var(--fs-card-title);
+  color: var(--forest);
+  letter-spacing: -0.01em;
+}
+
+.g2 {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.application-head {
+  gap: 14px;
+}
+
+.pending-av {
+  margin-left: auto;
+}
+
+.pending-date {
+  font-size: 15px;
+}

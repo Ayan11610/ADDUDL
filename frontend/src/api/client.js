@@ -9,7 +9,6 @@ const ENDED_NOTICES = {
   NOT_AUTHENTICATED: 'expired',
   INVALID_TOKEN: 'expired',
   ACCOUNT_BLOCKED: 'blocked',
-  ACCOUNT_PENDING: 'pending',
   ACCOUNT_REJECTED: 'rejected',
 };
 
@@ -18,6 +17,7 @@ export class ApiError extends Error {
     super(detail);
     this.status = status;
     this.code = code;
+    this.detail = detail;
     this.fields = fields;
   }
 }

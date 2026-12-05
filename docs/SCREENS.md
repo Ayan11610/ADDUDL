@@ -44,7 +44,7 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | `auth-LoginBlocked` | AUTH-05 · Login · account blocked | M1 | 7th | F1 | Generic message (no block reason or date stored) |
 | `auth-LoginInvalid` | AUTH-02 · Login · invalid credentials | M1 | 7th | F1 |  |
 | `auth-LoginLocked` | AUTH-06 · Login · too many attempts | M1 | 7th | F1 | Shown when Supabase rate-limits sign-in; use the wait time Supabase returns |
-| `auth-LoginPending` | AUTH-03 · Login · doctor pending verification | M1 | 7th | F1 |  |
+| `auth-LoginPending` | AUTH-03 · Login · doctor pending verification | M1 | 7th | F1 | Not used: pending doctors log in to DOC-02 instead (decided 5 Dec 2026) |
 | `auth-LoginRejected` | AUTH-04 · Login · doctor rejected | M1 | 7th | F1 | Generic message (no rejection reason stored) |
 | `auth-RegisterDoctor` | AUTH-10a · Doctor registration · account | M1 | 7th | F2 |  |
 | `auth-RegisterDoctor2` | AUTH-10b · Doctor registration · professional details | M1 | 7th | F2 | PMDC number → license_no, Specialty → specialization; Hospital and Licence document not in the ERD, left out (D3) |
@@ -176,7 +176,7 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | `doc-PatientHistory` | DOC-18 · Patient assessment history | M11 | 8th | – | UC-12 |
 | `doc-Patients` | DOC-10 · My patients | M2 | 7th | F13 | My patients (D11). Columns: name, ID, age, last visit. "Last result" and the Stage filter are 8th |
 | `doc-PatientsEmpty` | DOC-11 · Patients · empty | M2 | 7th | F13 |  |
-| `doc-Pending` | DOC-02 · Pending verification holding page | M1 | 7th | F5 |  |
+| `doc-Pending` | DOC-02 · Pending verification holding page | M1 | 7th | F5 | The only page a pending doctor sees after login; "Submitted" = created_at (decided 5 Dec 2026) |
 | `doc-Profile` | DOC-32 · Doctor profile | M1 | 7th | F4 | Full name, email (read-only), Specialty, PMDC (read-only: changing it needs re-verification). Hospital and phone not in the ERD, left out |
 | `doc-ProfileEdit` | DOC-33 · Edit profile | M1 | 7th | F4 | Full name, email (read-only), Specialty, PMDC (read-only: changing it needs re-verification). Hospital and phone not in the ERD, left out |
 | `doc-Queue` | DOC-13 · Cases awaiting review | M9 | 8th | – | UC-09 |
@@ -218,8 +218,8 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | `adm-Users` | ADM-08 · All users | M1 | 7th | F6 | "Last active" = Supabase last sign-in |
 | `adm-UsersNoResults` | ADM-09 · Users · no results | M1 | 7th | F6 |  |
 | `adm-Verifications` | ADM-03 · Pending doctor verifications | M1 | 7th | F5 | Tabs Pending / Approved / Rejected. "Submitted" = created_at |
-| `adm-VerificationsEmpty` | ADM-04 · Verifications · empty | M1 | 7th | F5 |  |
-| `adm-VerifyHistory` | ADM-07 · Verification history | M1 | 7th | F5 | Doctor, decision, by (verified_by). "Date" not in the ERD, left out |
+| `adm-VerificationsEmpty` | ADM-04 · Verifications · empty | M1 | 7th | F5 | Tabs stay above the empty state so Approved and Rejected stay reachable; empty Approved/Rejected tabs use the same pattern ("No approved doctors", "No rejected applications"); approved by Muhammad Yahya, 5 Dec 2026 |
+| `adm-VerifyHistory` | ADM-07 · Verification history | M1 | 7th | F5 | Doctor, decision, by (verified_by, set on approve and reject). "Date" not in the ERD, left out. The Approved and Rejected tabs each list their own decisions |
 
 ## Dialogs & components
 

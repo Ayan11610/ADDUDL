@@ -1,4 +1,5 @@
-// Sidebar (PAT-03, DOC-03, ADM-02): logo, the role's Phase 1 items, and the user card with log out.
+// Sidebar (PAT-03, DOC-03, ADM-02): logo, the role's Phase 1 items with their counts, and the user
+// card with log out.
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ROLE_HOME, ROLE_LABEL } from '../../auth/roles.js';
@@ -8,10 +9,12 @@ import Icon from '../ui/Icon.jsx';
 import Logo from '../ui/Logo.jsx';
 import LogoutDialog from './LogoutDialog.jsx';
 import { NAV_ITEMS } from './navItems.js';
+import useNavBadges from './useNavBadges.js';
 
 export default function Sidebar() {
   const { user } = useAuth();
   const [confirmLogout, setConfirmLogout] = useState(false);
+  const badges = useNavBadges(user.role);
 
   return (
     <nav className="sb">
@@ -30,6 +33,7 @@ export default function Sidebar() {
             >
               <Icon name={item.icon} />
               {item.label}
+              {badges[item.badge] > 0 && <span className="c">{badges[item.badge]}</span>}
             </NavLink>
           ))}
         </div>
