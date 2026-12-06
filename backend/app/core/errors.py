@@ -13,21 +13,21 @@ _FALLBACK = {
 
 
 class ApiError(Exception):
-    def __init__(self, status_code: int, code: str, detail: str):
+    def __init__(self, status_code: int, code: str, detail: str, fields: dict[str, str] | None = None):
         self.status_code = status_code
         self.code = code
         self.detail = detail
+        self.fields = fields
 
 
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def handle_api_error(_: Request, exc: ApiError) -> JSONResponse:
         headers = {"WWW-Authenticate": "Bearer"} if exc.status_code == 401 else None
-        return JSONResponse(
-            status_code=exc.status_code,
-            content={"detail": exc.detail, "code": exc.code},
-            headers=headers,
-        )
+        content = {"detail": exc.detail, "code": exc.code}
+        if exc.fields:
+            content["fields"] = exc.fields
+        return JSONResponse(status_code=exc.status_code, content=content, headers=headers)
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:

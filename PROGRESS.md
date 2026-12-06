@@ -20,7 +20,7 @@ The team works one person at a time. This file is committed together with the co
 | F5 | 1 | Doctor verification | Done | 2026-12-05 Muhammad Yahya |
 | F6 | 1 | User account management | Done | 2026-12-05 Muhammad Yahya |
 | F7 | 1 | Dashboards and navigation | Done | 2026-12-06 Muhammad Yahya |
-| F8 | 3 | Cognitive screening | Not started | |
+| F8 | 3 | Cognitive screening | Done | 2026-12-06 Muhammad Yahya |
 | F9 | 4 | MRI upload and validation (gated) | Not started | |
 | F10 | 4 | MRI scan list and viewer | Not started | |
 | F11 | 2 | Find a doctor and booking | Not started | |
@@ -37,7 +37,7 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
 - Database exposure without RLS (decided 5 Dec 2026): before deployment, choose how to stop the anon key reaching the tables through Supabase's REST API (for example revoke the anon and authenticated grants on the public tables, or turn off the Data API in the Supabase dashboard).
-- D1 (screening questions and scoring): the team writes the 20 questions and weights (score out of 30) before F8; F0 seeds placeholders until then.
+- AD8 wording (D1, 6 Dec 2026): confirm permission and attribution for the official AD8 wording; neutral wording is seeded until then.
 - D17 (legal page text) before F14.
 - Supabase password policy (decided 5 Dec 2026): **Ayan** runs `python -m app.scripts.apply_auth_emails` in `backend/` (needs `SUPABASE_ACCESS_TOKEN`, only in Ayan's `.env`) so the reset page enforces the stronger rules too.
 - Dataset open actions (`docs/DATASET.md`) are for the team and the supervisor; they do not block Phase 1.
@@ -59,6 +59,53 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-06 (PKT) · Muhammad Yahya · F8 no references
+
+**Asked:** no references in the questionnaire.
+**Done:** removed the AD8 and Mini-Cog credit lines from the question screens (`QuestionStep.jsx`, `labels.js`, `.qz-credit` in `screening.css`). Developer comments in the code still name the sources.
+**Verified by Claude Code:** Playwright walked every question type (about you, safety check, words, all 8 AD8 questions, clock, date); no reference text on any screen; no page errors. Temporary user deleted.
+**Decisions:** no references on the questionnaire screens (docs/DECISIONS.md, D1).
+**Plan check:** no change.
+**Git:** committed and pushed to `main`.
+**Next:** F9 (Ayan) or the next feature the team picks.
+
+### 2026-12-06 (PKT) · Muhammad Yahya · Loading screen fix
+
+**Asked:** fix the splash screen at the start; it does not load properly.
+**Done:** the loading screen's styles moved from `frontend/src/styles/loading.css` (deleted, import removed from `app.css`) into a `<style>` block in `frontend/index.html`, with token fallbacks matching `tokens.css`. Before, the copy of the loader in `index.html` showed unstyled (large logo top-left, serif "adds" on white) until the app's JavaScript brought the CSS.
+**Verified by Claude Code:** with the app's JavaScript held back 3 s, the first paint is the centred branded loader (page background, Plus Jakarta Sans, sliding bar) at 1280 and 390 wide; the loaders after login, on refresh and after logout are styled; the production build keeps the styles in `index.html`; no page errors. Temporary user deleted.
+**Decisions:** none.
+**Plan check:** no criteria change.
+**Git:** committed and pushed to `main`.
+**Next:** commit F8 and this fix; then F9 (Ayan) or the next feature the team picks.
+
+### 2026-12-06 (PKT) · Muhammad Yahya · F8
+
+**Asked:** build the cognitive screening from the team's brief (AD8 + Mini-Cog-style tasks + rule-based expert system) with no data model change, on `main`, no test or new seed files, the brief itself never committed.
+**Done:**
+- Backend: pure engine in `backend/app/services/screening/` (`rules.json` rules R1–R5 and reason texts, generic `rule_engine.py`, `scoring.py`, `engine.py` with validateResponses / determineRiskLevel / recommendMRI); `screening_service.py`, `schemas/screening.py`, `api/routes/screening.py` (`GET /screening/questionnaire`, `POST /screening/submit`, `GET /screening/history`, `GET /screening/{id}`); `ApiError` can carry per-question messages.
+- Existing seed `app/scripts/seed_questionnaire.py` now writes the 25 D1 questions, questionnaire 1.0 and engine `adds-screening-v1` (threshold 2); run again and Supabase updated (idempotent).
+- Frontend: `features/screening/` (intro, one question per screen with the unanswered alert, word, clock and recall tasks, review with Edit, evaluating, result with Why? and disclaimer, deferred, unavailable with Retry, history, read-only detail), `api/screening.js`, `styles/screening.css`, patient routes, board icons (arrows, refresh, chart, plus, minus); the score is saved but not shown: the result, detail, history, dashboard tile and Recent activity show the risk level instead (dashboard API: `latest_risk_level` replaces `latest_score`; `features/dashboard/score.js` removed).
+**Verified by Claude Code:** engine: the brief's 10 cases pass. API 35/35: 401 signed out; 403 for doctors and admins on questionnaire, submit and history, another patient, a doctor without a confirmed appointment and an admin on detail; 200 for the doctor with a confirmed appointment (D11); 404 unknown; 422 with the missing list, invalid answers and a bad word list; LOW, HIGH (R2), MODERATE (R3 and R4) and URGENT short-circuit scores exact; a client-sent `_evaluation` ignored; a deferred screening evaluated on open; a failing engine still saves the answers. Playwright 36/36 at 1440: intro, PAT-06 alert, words with a wrong try, AD8, clock by drag and buttons, date, recall, review with Edit, evaluating, MRI / low / urgent results, deferred, unavailable then Retry, history, detail, dashboard tile; screening pages fit at 360/390/430/768/1280; a full run on a 390 phone; no page errors. Compared with the F8 boards. One bug found and fixed: the clock jumped mid-drag when the unanswered alert cleared. After the switch to risk level: Playwright 10/10 (dashboard tile and activity chip, history columns, detail and result tiles, no "/17" anywhere, result fits at 360 and 768, no page errors). Intro "Screening history" button: Playwright 5/5 (hidden with no screenings, shown after one, opens the history, fits at 360). Detail "Back to history" button: Playwright 4/4 (visible, opens history, fits at 360); a long tile label ("MRI recommended") ran under its icon at 360 px, fixed in `mobile.css` by hyphenating, no overlap at 360/390/430 on the detail page and dashboard. Temporary users, rows and files deleted. Not checked: a real phone.
+**Decisions:** D1 decided (docs/DECISIONS.md).
+**Plan check:** F8 all criteria ticked.
+**Git:** committed and pushed to `main`.
+**Next:** F9 (Ayan) or the next feature the team picks.
+
+### 2026-12-06 (PKT) · Muhammad Yahya · Session wrap-up (F7 phone layout, phone and tablet pass)
+
+**Asked:** /wrap-up.
+**Verified by Claude Code (committed code):**
+- API (36/36): `/patient/dashboard`, `/doctor/dashboard`, `/admin/dashboard`, `/admin/users`, `/admin/verifications` and `/me` give 401 signed out, 200 to their own role and 403 to every other role, a pending doctor and a blocked patient (`/me` 200 for a pending doctor as decided in F5, 403 when blocked).
+- Playwright (149/149): 11 auth screens and the patient, doctor, admin and pending-doctor pages at 360, 390, 430, 768 and 1280 px are never wider than the screen; at 360 px each role has the phone bars, More opens the menu, Escape closes it, log out from the menu (dialog fits) lands on login; at 1280 px the desktop sidebar is back with no phone parts; no page errors. One first-run failure was the check script (the patient's last page was the 403 page, which has no sidebar); rechecked on the dashboard, it passes.
+- Compared with the boards: desktop login matches `auth-Login`; phone dashboard and menu match `cmp-MobileNav` apart from the decided changes (no Reports, close button, user card, logo colours).
+- Repository: no file over 250 lines (largest `dashboard.css` 201, unchanged), no test files, fixtures, test scripts or screenshots, no model or migration changes, no MRI images (only the logo favicons), nothing from modules 5 to 10. Test accounts, rows and check files deleted.
+- Not checked: a real phone (iOS notch and keyboard emulated by viewport size only).
+**Decisions:** none new (recorded earlier today in docs/DECISIONS.md).
+**Plan check:** F7 all criteria ticked (Done). F15: phone-width item done for the screens built so far; the rest of F15 open. F8 to F16 not started.
+**Git:** committed `5140294` and `639a015` on main; not pushed.
+**Next:** push to main so Ayan can pull; then answer D1 (screening questions and scoring) and build F8.
+
 ### 2026-12-06 (PKT) · Muhammad Yahya · Phone and tablet layout for every built screen
 
 **Asked:** audit every screen for phones and fix what is broken (auth screens first), keeping the design.
@@ -67,8 +114,8 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** Playwright audit of about 40 screens and states (auth, settings and edit, password, dashboards, DOC-02, 403, not found, verifications, application, users and menu, user pages, dialogs) at 360, 390, 430, 768 and 1280 px: no page wider than the screen and nothing cut off at any width; all inputs 16 px on phones. Desktop 1280 px compared pixel by pixel with before: 29 of 38 identical, the rest differ only in data loading time or values. Interaction checks (21/21): tables scroll in the card and the last action button is reachable, the page itself never scrolls sideways, Status menu inside the screen and works by tap at 360 and 768, login submit reachable with a keyboard-height viewport, register errors fit. Tap checks: taps 13 px off the Forgot password, Register, Privacy and Terms links still hit them; tapping "Remember me" toggles. Not checked: a real iPhone (notch and keyboard were emulated by viewport size only). No password show/hide toggle exists, so none was added. Test accounts and check files deleted.
 **Decisions:** breakpoints, auth panel hidden below 1024 px, minimal sizes on phones, tables scroll in card (Muhammad Yahya, 6 Dec 2026; docs/DECISIONS.md).
 **Plan check:** F15 "every Phase 1 screen usable at phone width" done for the screens built so far; F15 stays open for its other items and later screens.
-**Git:** F7 committed `5140294` (Add phone navigation and dashboard layout); this work not committed.
-**Next:** commit this; push when ready; then D1 and F8 Cognitive screening.
+**Git:** committed `639a015`: Make every screen work on phones and tablets (F7 in `5140294`).
+**Next:** push; then D1 and F8 Cognitive screening.
 
 ### 2026-12-06 (PKT) · Muhammad Yahya · F7 phone layout
 
@@ -186,7 +233,7 @@ Copy this block for each new entry, newest first.
 **Asked:** build F6 (user account management) next.
 **Done:** read the F6 plan, boards (`adm-Users`, `adm-UsersNoResults`, `adm-PatientUser`, `adm-DoctorUser`, `adm-UpdateStatus`, `adm-StatusFailed`, `cmp-Dialogs1`) and diagrams (use case 3.5, sequence 5.4.4, class 5.3, state machine 5.5). No code yet.
 **Decisions:** F6 built by Muhammad Yahya; list = patients + approved doctors, in separate Patients and Doctors tabs; 20 per page with Previous/Next; custom filter menu; Supabase ban on block (Muhammad Yahya, 5 Dec 2026; in docs/DECISIONS.md).
-**Git:** not committed.
+**Git:** committed and pushed to `main`.
 **Next:** build F6 after the go-ahead. **Ayan:** F5 and F6 are taken; start with F9.
 
 ### 2026-12-05 (PKT) · Muhammad Yahya · F5 Doctor verification

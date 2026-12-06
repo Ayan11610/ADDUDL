@@ -17,6 +17,9 @@ import AdminDashboard from '../features/dashboard/AdminDashboard.jsx';
 import DoctorDashboard from '../features/dashboard/DoctorDashboard.jsx';
 import PatientDashboard from '../features/dashboard/PatientDashboard.jsx';
 import PasswordTab from '../features/profile/PasswordTab.jsx';
+import ScreeningDetailPage from '../features/screening/ScreeningDetailPage.jsx';
+import ScreeningHistoryPage from '../features/screening/ScreeningHistoryPage.jsx';
+import ScreeningPage from '../features/screening/ScreeningPage.jsx';
 import ProfileTab from '../features/profile/ProfileTab.jsx';
 import SettingsPage from '../features/profile/SettingsPage.jsx';
 import ApplicationPage from '../features/verifications/ApplicationPage.jsx';
@@ -35,6 +38,15 @@ const settings = (
     <Route index element={<ProfileTab />} />
     <Route path="password" element={<PasswordTab />} />
   </Route>
+);
+// Patient pages: the screening (F8, UC-05) with its history and read-only detail, and settings.
+const patientPages = (
+  <>
+    <Route path="screening" element={<ScreeningPage />} />
+    <Route path="screening/history" element={<ScreeningHistoryPage />} />
+    <Route path="screening/:screeningId" element={<ScreeningDetailPage />} />
+    {settings}
+  </>
 );
 // Admin pages: verifications (F5, UC-04 Verify Doctor), users (F6, UC-04 View User Details and
 // Update Account Status) and the view-only account.
@@ -58,7 +70,7 @@ const adminPages = (
 );
 
 const AREAS = [
-  { path: '/patient', role: 'PATIENT', home: <PatientDashboard />, pages: settings },
+  { path: '/patient', role: 'PATIENT', home: <PatientDashboard />, pages: patientPages },
   { path: '/doctor', role: 'DOCTOR', home: <DoctorDashboard />, pages: settings },
   { path: '/admin', role: 'ADMIN', home: <AdminDashboard />, pages: adminPages },
 ];

@@ -1,0 +1,184 @@
+/* Screening boards (pat-ScreeningIntro to pat-ScreeningDetail, err-ScreeningService): the question
+   column (.qz) with its progress bar (.bar) and answer cards (.opt, radio on the left as drawn),
+   the word, clock and recall tasks, the reasons list and the centred states. */
+.bar {
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--radius-pill);
+}
+
+.qz {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.qz-progress {
+  justify-content: space-between;
+}
+
+.qz-lead {
+  margin: 12px 0 -10px;
+}
+
+.qz-title {
+  font-size: 24px;
+  margin-top: 12px;
+}
+
+.qz-lead + .qz-title {
+  margin-top: 0;
+}
+
+.qz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.qz .rd {
+  margin-left: 0;
+}
+
+.qz-in {
+  max-width: 320px;
+}
+
+.qz-text {
+  margin: 0;
+}
+
+.qz-nav {
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.qz-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.qz-words span {
+  padding: 14px 22px;
+  border-radius: var(--radius-card);
+  background: var(--tint);
+  color: var(--forest);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.qz-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.clk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.clk-face {
+  width: 260px;
+  max-width: 100%;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.clk-rim {
+  fill: var(--surface);
+  stroke: var(--line-control);
+  stroke-width: 2;
+}
+
+.clk-num {
+  fill: var(--forest);
+  font: 600 15px var(--font);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.clk-hand {
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.clk-hand.hour {
+  stroke: var(--forest);
+  stroke-width: 7;
+}
+
+.clk-pin {
+  fill: var(--forest);
+}
+
+.clk-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clk-controls .mu {
+  width: 96px;
+}
+
+.tscroll .qz-cell,
+.qz-cell {
+  white-space: normal;
+  min-width: 240px;
+}
+
+.qz-why {
+  margin: 0;
+  padding: 0 0 8px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qz-actions {
+  flex-wrap: wrap;
+}
+
+.qz-state-text {
+  margin: 0;
+}
+
+.qz-wait {
+  width: 280px;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.qz-wait div {
+  width: 60%;
+}
+
+@media (max-width: 767px) {
+  .qz-title {
+    font-size: 20px;
+  }
+
+  .qz-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qz-in {
+    max-width: none;
+  }
+}

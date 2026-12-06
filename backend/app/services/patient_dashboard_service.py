@@ -45,7 +45,7 @@ def patient_dashboard(db: Session, user: AppUser) -> PatientDashboardOut:
         if a.appointment_date >= today and a.status in ("PENDING", "CONFIRMED")
     ]
     activity = (
-        [ActivityRow(kind="SCREENING", at=s.screened_at, total_score=s.total_score) for s in screenings]
+        [ActivityRow(kind="SCREENING", at=s.screened_at, risk_level=s.risk_level) for s in screenings]
         + [ActivityRow(kind="SCAN", at=s.uploaded_at) for s in scans]
         + [
             ActivityRow(kind="CONSULTATION", at=a.appointment_date)
@@ -59,7 +59,7 @@ def patient_dashboard(db: Session, user: AppUser) -> PatientDashboardOut:
         is_new=not (screenings or scans or appointments),
         screening_done=bool(screenings),
         scan_uploaded=bool(scans),
-        latest_score=screenings[0].total_score if screenings else None,
+        latest_risk_level=screenings[0].risk_level if screenings else None,
         next_visit=next((row.appointment_date for row in upcoming if row.status == "CONFIRMED"), None),
         upcoming=upcoming[:UPCOMING_ROWS],
         activity=activity[:ACTIVITY_ROWS],

@@ -14,18 +14,19 @@ class AppointmentRow(BaseModel):
 
 
 class ActivityRow(BaseModel):
-    """One line of PAT-01 Recent activity: a screening, an upload or a past consultation."""
+    """One line of PAT-01 Recent activity: a screening (with its risk level; empty while evaluation
+    is deferred), an upload or a past consultation."""
 
     kind: str
     at: datetime | date
-    total_score: float | None = None
+    risk_level: str | None = None
 
 
 class PatientDashboardOut(BaseModel):
     is_new: bool
     screening_done: bool
     scan_uploaded: bool
-    latest_score: float | None
+    latest_risk_level: str | None
     next_visit: date | None
     upcoming: list[AppointmentRow]
     activity: list[ActivityRow]

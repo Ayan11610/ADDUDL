@@ -182,11 +182,11 @@ Section 2.4, SFR-020. Boards: `pat-Dashboard`, `pat-DashboardNew`, `pat-Navigati
 
 ## F8 Cognitive screening (module 3)
 UC-05, SFR-004, SFR-005, sequence 5.4.5, state machine 5.5. Boards: `pat-ScreeningIntro`, `pat-Question`, `pat-QuestionIncomplete`, `pat-ScreeningReview`, `pat-ScreeningEvaluating`, `pat-ScreeningResult`, `pat-ScreeningDeferred`, `pat-ScreeningHistory`, `pat-ScreeningDetail`, `err-ScreeningService`. Depends on: D1.
-- [ ] The fixed questionnaire is read from the database (Questionnaire, ScreeningQuestion), one question at a time with progress, Back and Next, then a review table with Edit (answers kept in the browser until submit; nothing extra stored).
-- [ ] Submitting checks every question is answered (PAT-06, `validateResponses`).
-- [ ] The rule-based ScreeningEngine computes the total score, the risk level and `mri_recommended` (`determineRiskLevel`, `recommendMRI`) and saves the CognitiveScreening (`saveResult`). No LLM in Phase 1.
-- [ ] Result (PAT-09) with score, risk level, MRI recommended and question count; "Upload MRI" shown only when an MRI is recommended. If evaluation fails, responses are stored and PAT-10 / ERR-07 are shown (UC-05 exception).
-- [ ] History (PAT-11) and read-only detail (PAT-12).
+- [x] The fixed questionnaire is read from the database (Questionnaire, ScreeningQuestion), one question at a time with progress, Back and Next, then a review table with Edit (answers kept in the browser until submit; nothing extra stored).
+- [x] Submitting checks every question is answered (PAT-06, `validateResponses`).
+- [x] The rule-based ScreeningEngine computes the total score, the risk level and `mri_recommended` (`determineRiskLevel`, `recommendMRI`) and saves the CognitiveScreening (`saveResult`). No LLM in Phase 1.
+- [x] Result (PAT-09) with score, risk level, MRI recommended and question count; "Upload MRI" shown only when an MRI is recommended. If evaluation fails, responses are stored and PAT-10 / ERR-07 are shown (UC-05 exception).
+- [x] History (PAT-11) and read-only detail (PAT-12).
 
 **Claude Code verifies:**
 - **API:** incomplete responses refused; the score and risk for known answer sets match D1 exactly; a patient cannot read another patient's screenings (403); doctors and admins cannot submit.

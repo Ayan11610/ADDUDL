@@ -1,0 +1,87 @@
+{
+  "ruleSetVersion": "adds-screening-v1",
+  "thresholdScore": 2,
+  "rules": [
+    {
+      "id": "R1",
+      "when": { "fact": "redFlagCount", "op": ">=", "value": 1 },
+      "riskLevel": "URGENT",
+      "mriRecommended": false,
+      "message": "Symptoms that started suddenly or with these signs need prompt medical attention. Please see a doctor or go to emergency care as soon as possible."
+    },
+    {
+      "id": "R2",
+      "when": {
+        "all": [
+          { "fact": "ad8Score", "op": ">=", "value": 2 },
+          {
+            "any": [
+              { "fact": "miniCogScore", "op": "<=", "value": 2 },
+              { "fact": "orientationErrors", "op": ">=", "value": 2 }
+            ]
+          }
+        ]
+      },
+      "riskLevel": "HIGH",
+      "mriRecommended": true,
+      "message": "MRI evaluation recommended. Please book a consultation with a doctor."
+    },
+    {
+      "id": "R3",
+      "when": {
+        "any": [
+          { "fact": "ad8Score", "op": ">=", "value": 2 },
+          { "fact": "miniCogScore", "op": "<=", "value": 2 },
+          { "fact": "orientationErrors", "op": ">=", "value": 2 }
+        ]
+      },
+      "riskLevel": "MODERATE",
+      "mriRecommended": true,
+      "message": "MRI evaluation recommended."
+    },
+    {
+      "id": "R4",
+      "when": {
+        "all": [
+          {
+            "any": [
+              { "fact": "ad8Score", "op": "==", "value": 1 },
+              { "fact": "miniCogScore", "op": "==", "value": 3 }
+            ]
+          },
+          { "fact": "riskFactorCount", "op": ">=", "value": 1 }
+        ]
+      },
+      "riskLevel": "MODERATE",
+      "mriRecommended": false,
+      "message": "Some mild signs were found. A doctor consultation is suggested; an MRI may be considered by the doctor."
+    },
+    {
+      "id": "R5",
+      "when": { "all": [] },
+      "riskLevel": "LOW",
+      "mriRecommended": false,
+      "message": "No strong signs of cognitive impairment were found. Repeat the screening in 12 months, or sooner if symptoms appear."
+    }
+  ],
+  "reasons": [
+    { "when": { "fact": "redFlagCount", "op": "==", "value": 1 }, "text": "1 warning sign was reported in the safety check" },
+    { "when": { "fact": "redFlagCount", "op": ">=", "value": 2 }, "text": "{redFlagCount} warning signs were reported in the safety check" },
+    { "when": { "fact": "ad8Score", "op": "==", "value": 0 }, "text": "No changes were reported on the memory questionnaire" },
+    { "when": { "fact": "ad8Score", "op": "==", "value": 1 }, "text": "1 change was reported on the memory questionnaire" },
+    { "when": { "fact": "ad8Score", "op": ">=", "value": 2 }, "text": "{ad8Score} changes were reported on the memory questionnaire" },
+    { "when": { "fact": "recallScore", "op": "==", "value": 3 }, "text": "All 3 words were recalled" },
+    { "when": { "fact": "recallScore", "op": "==", "value": 1 }, "text": "1 of 3 words was recalled" },
+    {
+      "when": { "any": [{ "fact": "recallScore", "op": "==", "value": 0 }, { "fact": "recallScore", "op": "==", "value": 2 }] },
+      "text": "{recallScore} of 3 words were recalled"
+    },
+    { "when": { "fact": "clockScore", "op": "==", "value": 2 }, "text": "The clock was set correctly" },
+    { "when": { "fact": "clockScore", "op": "==", "value": 0 }, "text": "The clock was not set to 10 past 11" },
+    { "when": { "fact": "orientationErrors", "op": "==", "value": 0 }, "text": "All orientation questions were answered correctly" },
+    { "when": { "fact": "orientationErrors", "op": "==", "value": 1 }, "text": "1 orientation answer was incorrect" },
+    { "when": { "fact": "orientationErrors", "op": ">=", "value": 2 }, "text": "{orientationErrors} orientation answers were incorrect" },
+    { "when": { "fact": "riskFactorCount", "op": "==", "value": 1 }, "text": "1 health risk factor was reported" },
+    { "when": { "fact": "riskFactorCount", "op": ">=", "value": 2 }, "text": "{riskFactorCount} health risk factors were reported" }
+  ]
+}

@@ -1,9 +1,9 @@
-// PAT-01 Recent activity: screenings (with the score), MRI uploads and past consultations, newest
+// PAT-01 Recent activity: screenings (with the risk level, decided 6 Dec 2026), MRI uploads and past consultations, newest
 // first. "MRI analysed" and "Report issued" rows are 8th-semester; "View all" opens History (8th)
 // and is left out.
 import Icon from '../../components/ui/Icon.jsx';
 import { formatDayMonth } from '../../lib/format.js';
-import { scoreText } from './score.js';
+import { riskOf } from '../screening/labels.js';
 
 const ROWS = {
   SCREENING: { icon: 'list', title: 'Screening completed' },
@@ -22,8 +22,8 @@ export default function ActivityList({ rows }) {
             <b>{ROWS[row.kind].title}</b>
             <small>{formatDayMonth(row.at)}</small>
           </div>
-          {row.kind === 'SCREENING' && row.total_score !== null && (
-            <div className="x"><span className="s g"><i />{scoreText(row.total_score)}</span></div>
+          {row.kind === 'SCREENING' && (
+            <div className="x"><span className={`s ${riskOf(row.risk_level).tone}`}><i />{riskOf(row.risk_level).label}</span></div>
           )}
           {row.kind === 'CONSULTATION' && (
             <div className="x"><span className="s ok"><i />Done</span></div>
