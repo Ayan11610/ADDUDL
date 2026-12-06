@@ -217,11 +217,11 @@ UC-07, SFR-008, sequence 5.4.7. Boards: `pat-Scans`, `pat-ScansEmpty`, `pat-Scan
 
 ## F11 Find a doctor and booking (module 2)
 UC-06, SFR-012, sequence 5.4.6, state machine 5.5. Boards: `pub-FindDoctor`, `pat-FindDoctor`, `pat-DoctorProfile`, `pat-Book`, `pat-BookSlotTaken`, `pat-BookConfirmed`. Depends on: D4.
-- [ ] Lists verified, active doctors only, searchable by name and filterable by specialization ("Available" when they have a free slot in the booking window).
-- [ ] Doctor profile with the ERD fields and the next free slots.
-- [ ] Slots come from the fixed clinic hours (D4); a slot is free when no `PENDING` or `CONFIRMED` appointment of that doctor uses it (`checkAvailability`).
-- [ ] Booking (`bookAppointment` → `book`) saves `PENDING` with the reason; if the slot was taken meanwhile, PAT-35; success PAT-36 (no "Add to calendar").
-- [ ] A patient cannot double-book the same slot; past slots and slots outside the booking window are not offered.
+- [x] Lists verified, active doctors only, searchable by name and filterable by specialization ("Available" when they have a free slot in the booking window).
+- [x] Doctor profile with the ERD fields and the next free slots.
+- [x] Slots come from the fixed clinic hours (D4); a slot is free when no `PENDING` or `CONFIRMED` appointment of that doctor uses it (`checkAvailability`).
+- [x] Booking (`bookAppointment` → `book`) saves `PENDING` with the reason; if the slot was taken meanwhile, PAT-35; success PAT-36 (no "Add to calendar").
+- [x] A patient cannot double-book the same slot; past slots and slots outside the booking window are not offered.
 
 **Claude Code verifies:**
 - **API:** slot generation matches D4; booking a taken slot refused; booking an unverified or blocked doctor refused; doctors and admins cannot book.
@@ -229,7 +229,7 @@ UC-06, SFR-012, sequence 5.4.6, state machine 5.5. Boards: `pub-FindDoctor`, `pa
 
 ## F12 Appointments (module 2)
 UC-06, SFR-012, sequence 5.4.6, state machine 5.5. Boards: `pat-Appointments`, `pat-AppointmentsEmpty`, `pat-Appointment`, `pat-Reschedule`, `doc-Requests`, `doc-RequestsEmpty`, `doc-Calendar`, `doc-Appointments`, `doc-Appointment`, `cmp-Dialogs1` (Cancel appointment). Depends on: D5.
-- [ ] Patient: Upcoming, Past and Cancelled tabs ("Requested" = `PENDING`); detail; cancel (no reason stored); reschedule as decided in D5.
+- [ ] Patient: Upcoming, Past and Cancelled tabs ("Requested" = `PENDING`); detail; cancel (no reason stored); reschedule as decided in D5. *(The list with its tabs was built with F11, 6 Dec 2026; detail, cancel and reschedule remain.)*
 - [ ] Doctor: requests with "Accept" (confirm); calendar (week); list with Requests, Upcoming and Past tabs; detail.
 - [ ] Only these transitions: `PENDING → CONFIRMED` (doctor), `PENDING → CANCELLED` and `CONFIRMED → CANCELLED` (patient). No decline, complete or doctor cancel.
 - [ ] "Past" is derived from the date; "Linked" on the detail page shows the patient's latest screening and scans, read from their tables.

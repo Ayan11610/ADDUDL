@@ -1,8 +1,8 @@
-// Filter chip (adm-Users "Status ⌄"). Opens a small menu card under the chip with the options;
-// the chosen one is ticked (decided 5 Dec 2026: no board shows it open). Closes on a choice, a
-// click outside or Escape.
+// Filter chip (adm-Users "Status ⌄", pat-FindDoctor "Specialty"). Opens a small menu card under the
+// chip with the options; the chosen one is ticked (decided 5 Dec 2026: no board shows it open).
+// Closes on a choice, a click outside or Escape.
 import { useEffect, useRef, useState } from 'react';
-import Icon from '../../components/ui/Icon.jsx';
+import Icon from './Icon.jsx';
 
 export default function FilterMenu({ label, options, value, onChange }) {
   const [open, setOpen] = useState(false);

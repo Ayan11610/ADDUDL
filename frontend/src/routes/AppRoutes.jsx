@@ -20,6 +20,10 @@ import PasswordTab from '../features/profile/PasswordTab.jsx';
 import ScreeningDetailPage from '../features/screening/ScreeningDetailPage.jsx';
 import ScreeningHistoryPage from '../features/screening/ScreeningHistoryPage.jsx';
 import ScreeningPage from '../features/screening/ScreeningPage.jsx';
+import AppointmentsPage from '../features/booking/AppointmentsPage.jsx';
+import BookPage from '../features/booking/BookPage.jsx';
+import DoctorProfilePage from '../features/booking/DoctorProfilePage.jsx';
+import FindDoctorPage from '../features/booking/FindDoctorPage.jsx';
 import ScansPage from '../features/scans/ScansPage.jsx';
 import ScanViewerPage from '../features/scans/ScanViewerPage.jsx';
 import UploadPage from '../features/scans/UploadPage.jsx';
@@ -42,10 +46,14 @@ const settings = (
     <Route path="password" element={<PasswordTab />} />
   </Route>
 );
-// Patient pages: the screening (F8, UC-05) with its history and read-only detail, the MRI upload,
-// scan list and viewer (F9, F10, UC-07) and settings.
+// Patient pages: the screening (F8, UC-05) with its history and read-only detail, find a doctor,
+// booking and the appointment list (F11, UC-06), the MRI upload, scan list and viewer (F9, F10, UC-07) and settings.
 const patientPages = (
   <>
+    <Route path="appointments" element={<AppointmentsPage />} />
+    <Route path="appointments/book" element={<FindDoctorPage />} />
+    <Route path="appointments/book/:doctorId" element={<BookPage />} />
+    <Route path="appointments/doctors/:doctorId" element={<DoctorProfilePage />} />
     <Route path="scans" element={<ScansPage area="patient" />} />
     <Route path="scans/upload" element={<UploadPage area="patient" />} />
     <Route path="scans/:scanId" element={<ScanViewerPage area="patient" />} />

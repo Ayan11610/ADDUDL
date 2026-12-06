@@ -15,6 +15,14 @@ class Settings(BaseSettings):
     mri_upload_requires_flagged_screening: bool = True
     frontend_origin: str = "http://localhost:5173"
 
+    # Fixed clinic hours (D4), the same for every verified doctor: days (0 = Monday), opening hours,
+    # slot length and how far ahead patients can book.
+    clinic_days: str = "0,1,2,3,4"
+    clinic_start: str = "09:00"
+    clinic_end: str = "17:00"
+    slot_minutes: int = 30
+    booking_window_days: int = 28
+
     admin_full_name: str = "ADDS Admin"
     admin_email: str = ""
     admin_password: str = ""

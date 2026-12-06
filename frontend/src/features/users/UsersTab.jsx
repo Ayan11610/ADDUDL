@@ -5,7 +5,7 @@ import { useState } from 'react';
 import Alert from '../../components/ui/Alert.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import ChangeDialogs from './ChangeDialogs.jsx';
-import FilterMenu from './FilterMenu.jsx';
+import FilterMenu from '../../components/ui/FilterMenu.jsx';
 import NoUsers from './NoUsers.jsx';
 import Pager from './Pager.jsx';
 import UsersTable from './UsersTable.jsx';

@@ -23,7 +23,7 @@ The team works one person at a time. This file is committed together with the co
 | F8 | 3 | Cognitive screening | Done | 2026-12-06 Muhammad Yahya |
 | F9 | 4 | MRI upload and validation (gated) | Done | 2026-12-06 Muhammad Yahya |
 | F10 | 4 | MRI scan list and viewer | Done | 2026-12-06 Muhammad Yahya |
-| F11 | 2 | Find a doctor and booking | Not started | |
+| F11 | 2 | Find a doctor and booking | Done | 2026-12-06 Muhammad Yahya |
 | F12 | 2 | Appointments | Not started | |
 | F13 | 2 | Doctor: my patients | Not started | |
 | F14 | Site | Public website | Not started | |
@@ -58,6 +58,19 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 (PKT) · Muhammad Yahya · F11
+
+**Asked:** build F11, find a doctor and booking.
+**Done:**
+- Backend: `services/booking/` with `slots.py` (D4 clinic hours, booking window, past slots), `availability.py` (checkAvailability, free and taken slots), `directory_service.py` (doctor list, specializations, profile with the next free days, slots) and `booking_service.py` (bookAppointment → book: offered slot, row locks, patient clash, doctor slot free, PENDING with reason). Routes: GET `/doctors` (no login, for the public page in F14), GET `/doctors/specializations`, GET `/doctors/{id}` and `/doctors/{id}/slots` (patients), POST `/appointments` (patients). Clinic hour settings in config and `.env.example`.
+- Frontend: `features/booking/` (FindDoctorPage, DoctorCard, DoctorProfilePage, BookPage, MonthCalendar, useBooking, bookingLabels), `api/booking.js`, `styles/booking.css`; routes `/patient/appointments/book`, `/patient/appointments/book/<doctor>`, `/patient/appointments/doctors/<doctor>`, and "Appointments" opens Find a doctor until F12. `FilterMenu` moved to `components/ui/` and shared with the users page.
+**Verified by Claude Code:** API 39/39: list shows only verified, active doctors; name search; specialization filter; slots only Monday to Friday, 09:00 to 16:30 every 30 minutes, inside the 28-day window; profile fields; booking saves PENDING with the reason; taken slot 409; own clash (same doctor and another doctor) 409; weekend, before opening, off the grid, closing time, yesterday and beyond the window 422; bad time format and long reason 422; doctor and admin 403; signed out 401; unverified and blocked doctors 404; a cancelled appointment frees its slot; two patients booking the same slot at once: exactly one wins and one row exists. Past slots today checked with a simulated weekday clock. Playwright 17/17 against pat-FindDoctor, pat-DoctorProfile, pat-Book, pat-BookSlotTaken (two patients racing for 13:00), pat-BookConfirmed, plus search, filter, empty state, month arrows, own clash message and phone width; profile page rechecked after moving it under Appointments. Temporary users, appointments and scripts deleted.
+**Patient appointment list (same day, asked by the user):** GET `/appointments` (patient's own, with a `past` flag from the date) in `services/appointment_service.py`; `features/booking/AppointmentsPage.jsx` (pat-Appointments, pat-AppointmentsEmpty) with Upcoming, Past and Cancelled tabs. "Appointments", the dashboard's "All →" and "View appointment" open it; the temporary redirect to Find a doctor is gone. API 7/7 (own rows only, order, past flag, empty, doctor 403, signed out 401). Playwright 9/9: tabs and their rows, a new booking shows in Upcoming as Requested after "View appointment", dashboard link, empty state, phone width. Find a doctor then got a "Back to appointments" arrow button and a linked breadcrumb, both checked on desktop and phone.
+**Decisions:** D4 decided; public page with F14; patient clash blocked; the patient's appointment list built now (see `docs/DECISIONS.md`).
+**Plan check:** all five F11 criteria ticked. The pub-FindDoctor board waits for F14 (its backend is ready).
+**Git:** committed and pushed to `main`.
+**Next:** F12 (appointment detail, cancel, reschedule (D5) and the doctor's side: requests with Accept, week calendar, list, detail). Ask D5 first.
 
 ### 2026-12-06 (PKT) · Muhammad Yahya · F10
 

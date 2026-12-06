@@ -10,13 +10,21 @@ This file records what the team has decided and what is still open. Where a deci
 
 | ID | Question | Options | Recommendation | SRDS impact | Needed by |
 | --- | --- | --- | --- | --- | --- |
-| D4 | Fixed clinic hours (values) | Days, start and end time, slot length, booking window. The booking board shows 09:00–11:30 and 14:00–15:00; the doctor onboarding board shows Mon–Fri 09:00–17:00, 30 minutes. | Monday to Friday, 09:00 to 17:00, 30-minute slots, booking up to 4 weeks ahead, same for every verified doctor; values in the backend `.env`. | None | F11 |
 | D5 | Reschedule (PAT-38) and the state machine, which has no "rescheduled" state | A: cancel the old appointment and create a new `PENDING` one for the new slot. B: change the date and slot of the same appointment and set it back to `PENDING`. | A: it uses only the states drawn in figure 5.5. The UI shows it as one action. | None | F12 |
 | D9 | Contact form (PUB-08) with no table to store messages | A: "Send message" opens the user's email app addressed to the support email, with the form text filled in. B: show contact details only and leave out the form. | A | None | F14 |
 | D12 | How AD appears in results and reports under dataset Option B (`docs/DATASET.md`) | Its own label, or reported as the most advanced stage | Decide in the 8th semester | Deviation noted in the final report | 8th |
 | D17 | Text of the Disclaimer, Privacy and Terms pages | The boards hold placeholder clauses ("Short clause text."). The team writes the text, or Claude Code drafts it from the SRDS (4.2.1.3 decision support, 4.3 security and privacy) for the team to approve. | Claude Code drafts from the SRDS; the team approves before F14 is marked done | None | F14 |
 
 ## Decided
+
+### D4 and F11 Find a doctor and booking, 6 Dec 2026 (decided by Muhammad Yahya)
+
+- **F11 is built by Muhammad Yahya** (D14 gave it to Ayan; the rest of D14 is unchanged).
+- **D4 clinic hours:** Monday to Friday, 09:00 to 17:00 (last slot 16:30), 30-minute slots, bookable from now up to 28 days ahead, the same for every verified doctor. Values in the backend `.env` (`CLINIC_DAYS`, `CLINIC_START`, `CLINIC_END`, `SLOT_MINUTES`, `BOOKING_WINDOW_DAYS`). Slots that have already started today are not offered (Pakistan time).
+- **No double booking:** a doctor's slot is free when no PENDING or CONFIRMED appointment uses it (cancelled ones free it). A patient also cannot hold two PENDING or CONFIRMED appointments at the same date and time with any doctor. The patient's and doctor's rows are locked while a booking is saved, so two people racing for one slot cannot both get it.
+- **Public Find a doctor page (PUB-06)** is built with the public site in F14. F11 already opens the doctor list (`GET /doctors`) without login for it; the profile and slots are for patients.
+- **The patient's appointment list (pat-Appointments PAT-30, pat-AppointmentsEmpty PAT-31) is built now, with F11** (decided the same day: after booking, the patient must see what they booked). Tabs Upcoming, Past and Cancelled; columns Date, Time, Doctor, Status ("Requested" = PENDING, "Confirmed", "Cancelled"); "Past" comes from the date; Type is left out (not in the ERD). Upcoming is nearest first, Past and Cancelled newest first. "Appointments" in the menu, the dashboard's "All →" and "View appointment" on the confirmation open it. The detail page (PAT-37), cancelling, rescheduling (D5) and the doctor's side stay in F12. Find a doctor has a "Back to appointments" button (left arrow, like the screening detail's "Back to history") and its "Appointments /" breadcrumb is a link (decided the same day).
+- **Screens:** the doctor's name on a card opens the profile (PAT-33), at `/patient/appointments/doctors/<id>`. The profile shows PMDC only (hospital, experience, languages and fee are not in the ERD) and the next three days with free times, up to six times a day then "+N more". A doctor with no free slot shows "No free slots" instead of "Available". The calendar has previous and next month arrows (no board shows them; the 28-day window can span two months). Confirm booking stays disabled until a time is chosen; the reason is optional (up to 500 characters). After a refused booking the slots reload, the taken time shows struck out and no time stays selected.
 
 ### F10 MRI scan list and viewer, 6 Dec 2026 (decided by Muhammad Yahya)
 

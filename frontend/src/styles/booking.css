@@ -1,0 +1,108 @@
+/* Find a doctor and booking (pat-FindDoctor, pat-DoctorProfile, pat-Book, pat-BookSlotTaken): the
+   doctor cards, the month calendar (.cal) and the time chips (.times). */
+.doc-filters {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.doc-filters .sr {
+  max-width: 360px;
+}
+
+.doc-name {
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.doc-name:hover {
+  text-decoration: underline;
+}
+
+.doc-spec {
+  font-size: var(--fs-small);
+}
+
+.doc-foot {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+
+.doc-head {
+  gap: 16px;
+}
+
+.cal-head {
+  justify-content: space-between;
+}
+
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-dow {
+  font-size: 12px;
+  text-align: center;
+}
+
+.cal-day {
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: 500 var(--fs-small) var(--font);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.cal-day:hover:not(:disabled) {
+  background: var(--canvas);
+}
+
+.cal-day:disabled {
+  color: var(--line-control);
+  cursor: default;
+}
+
+.cal-day.on {
+  background: var(--forest);
+  color: var(--surface);
+}
+
+.book-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.times .chip {
+  justify-content: center;
+}
+
+.times .chip.on {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--surface);
+}
+
+.times .chip.taken {
+  background: var(--canvas);
+  color: var(--line-control-hover);
+  text-decoration: line-through;
+  cursor: default;
+}
+
+@media (max-width: 767px) {
+  .doc-filters .sr {
+    max-width: none;
+  }
+}
