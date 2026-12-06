@@ -19,7 +19,7 @@ The team works one person at a time. This file is committed together with the co
 | F4 | 1 | Profiles | Done | 2026-12-05 Muhammad Yahya |
 | F5 | 1 | Doctor verification | Done | 2026-12-05 Muhammad Yahya |
 | F6 | 1 | User account management | Done | 2026-12-05 Muhammad Yahya |
-| F7 | 1 | Dashboards and navigation | In progress (Muhammad Yahya; phone layout open) | 2026-12-05 Muhammad Yahya |
+| F7 | 1 | Dashboards and navigation | Done | 2026-12-06 Muhammad Yahya |
 | F8 | 3 | Cognitive screening | Not started | |
 | F9 | 4 | MRI upload and validation (gated) | Not started | |
 | F10 | 4 | MRI scan list and viewer | Not started | |
@@ -40,7 +40,6 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - D1 (screening questions and scoring): the team writes the 20 questions and weights (score out of 30) before F8; F0 seeds placeholders until then.
 - D17 (legal page text) before F14.
 - Supabase password policy (decided 5 Dec 2026): **Ayan** runs `python -m app.scripts.apply_auth_emails` in `backend/` (needs `SUPABASE_ACCESS_TOKEN`, only in Ayan's `.env`) so the reset page enforces the stronger rules too.
-- F7 phone layout (`cmp-MobileNav`): build it now or later, and how doctors and admins get it (asked 5 Dec 2026).
 - Dataset open actions (`docs/DATASET.md`) are for the team and the supervisor; they do not block Phase 1.
 
 ## Log
@@ -59,6 +58,16 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 (PKT) · Muhammad Yahya · F7 phone layout
+
+**Asked:** finish F7 now (the phone layout), then look at D1 for F8.
+**Done:** below 768 px the sidebar gives way to CMP-22: top bar with logo and menu button, bottom bar (patient Home, Scans, Visits, More; doctor Home, Visits, Patients, Scans, More; admin Home, Verifications with count, Users, More) and a full-screen menu with the role's items, a close button and the user card with log out. Dashboards stack on a phone, tiles two per row. New `components/layout/TabBar.jsx`, `MobileMenu.jsx`, `NavItem.jsx`, `UserCard.jsx` (shared with the sidebar), `TAB_ITEMS` in `navItems.js`, `menu` icon, `styles/mobile.css`; the nav counts are now loaded once in `AppShell`.
+**Verified by Claude Code:** Playwright at 374 × 764 for patient, doctor and admin (49/49, run twice): sidebar and breadcrumb hidden, bottom bar items and active tab, Verifications count, no sideways overflow, menu from the menu button and from More, focus on close, Escape and X close it, choosing an item navigates and closes, log out from the menu card (dialog fits the screen) lands on login; desktop at 1440 × 900 unchanged (sidebar, breadcrumb, no phone parts); resizing to desktop hides an open menu; new patient (PAT-02) on a phone; no page errors. Compared with `cmp-MobileNav`: top bar, tiles and bottom bar match, minus Reports and with the agreed menu additions. Fixed while checking: the menu button showed on desktop; step labels ran together and the tile label ran under its icon on a phone. Test accounts and check files deleted.
+**Decisions:** F7 phone layout (Muhammad Yahya, 6 Dec 2026; docs/DECISIONS.md).
+**Plan check:** all F7 criteria ticked; F7 Done.
+**Git:** not committed.
+**Next:** commit F7; then decide D1 and build F8 Cognitive screening.
 
 ### 2026-12-06 (PKT) · Muhammad Yahya · Refresh waits for the dashboard
 

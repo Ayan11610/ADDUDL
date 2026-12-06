@@ -173,7 +173,8 @@ Section 2.4, SFR-020. Boards: `pat-Dashboard`, `pat-DashboardNew`, `pat-Navigati
 - [x] Patient dashboard: step bar (screening and MRI upload done or pending; later steps not started), Screening score and Next visit tiles, Upcoming list, recent activity from screenings, uploads and appointments. AI tiles wait for the 8th.
 - [x] Doctor dashboard: Today's appointments and Patients tiles, Today list. Review queue and report figures wait for the 8th.
 - [x] Admin dashboard: Users, Doctors and Pending verifications tiles, scans uploaded per month, pending verifications list.
-- [x] All numbers come from the API and match the database. (`cmp-MobileNav`, the phone layout, is not built yet: waiting for a decision.)
+- [x] All numbers come from the API and match the database.
+- [x] Phone layout (`cmp-MobileNav`, CMP-22) for every role below 768 px: top bar with the menu button, bottom bar, full-screen menu with close and log out; the dashboards laid out for a phone (decided 6 Dec 2026). The other pages follow in F15.
 
 **Claude Code verifies:**
 - **API:** counts for each role match the database; a role never receives another role's data.

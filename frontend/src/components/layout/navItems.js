@@ -39,3 +39,24 @@ export const NAV_ITEMS = {
     { section: 'Account', items: [{ to: '/admin/settings', label: 'Settings', icon: 'settings' }] },
   ],
 };
+
+// Phone bottom bar (CMP-22), followed by "More". The board's patient bar loses Reports (8th);
+// doctors and admins get the same pattern with their own items (decided 6 Dec 2026).
+export const TAB_ITEMS = {
+  PATIENT: [
+    { to: '/patient', label: 'Home', icon: 'home' },
+    { to: '/patient/scans', label: 'Scans', icon: 'scan' },
+    { to: '/patient/appointments', label: 'Visits', icon: 'calendar' },
+  ],
+  DOCTOR: [
+    { to: '/doctor', label: 'Home', icon: 'home' },
+    { to: '/doctor/appointments', label: 'Visits', icon: 'calendar' },
+    { to: '/doctor/patients', label: 'Patients', icon: 'users' },
+    { to: '/doctor/scans', label: 'Scans', icon: 'scan' },
+  ],
+  ADMIN: [
+    { to: '/admin', label: 'Home', icon: 'home' },
+    { to: '/admin/verifications', label: 'Verifications', icon: 'shield', badge: 'pendingDoctors' },
+    { to: '/admin/users', label: 'Users', icon: 'users' },
+  ],
+};

@@ -1,0 +1,181 @@
+/* Phone layout (CMP-22, cmp-MobileNav; decided 6 Dec 2026). Below 768 px the sidebar gives way to a
+   top bar with the logo and menu button, a bottom bar and a full-screen menu; the dashboards
+   stack, with the stat tiles two per row. The phone parts stay hidden on wider screens. */
+.tb .tb-logo,
+.tb .tb-menu,
+.tabbar,
+.drw {
+  display: none;
+}
+
+.ib {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ib:hover {
+  background: var(--canvas);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 11px var(--font);
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tab.on {
+  color: var(--forest);
+}
+
+.tab-icon {
+  position: relative;
+  display: grid;
+}
+
+.tab .c {
+  position: absolute;
+  top: -6px;
+  left: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.drw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 20px 10px;
+}
+
+.drw .ni {
+  padding: 11px 14px;
+}
+
+.drw .ni.on {
+  background: var(--surface);
+  color: var(--forest);
+}
+
+.drw .ni.on .c {
+  background: var(--primary);
+  color: var(--surface);
+}
+
+@media (max-width: 767px) {
+  .app {
+    height: 100dvh;
+  }
+
+  .sb,
+  .tb .ctx {
+    display: none;
+  }
+
+  .mn {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tb {
+    padding: 0 16px;
+  }
+
+  .tb .tb-logo {
+    display: flex;
+  }
+
+  .tb .tb-menu {
+    display: grid;
+    margin-left: auto;
+  }
+
+  .ct {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .tabbar {
+    display: flex;
+    flex: none;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .drw {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 20px 12px 16px;
+    background: var(--canvas);
+    overflow-y: auto;
+  }
+
+  .hd {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .st {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Keep tile labels clear of the icon box in the narrower tiles. */
+  .sc .sl {
+    padding-right: 40px;
+  }
+
+  /* Five steps in one row: smaller labels so neighbours do not run together. */
+  .stw {
+    gap: 6px;
+  }
+
+  .stp {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .g2,
+  .g3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dl {
+    width: auto;
+    max-width: calc(100vw - 32px);
+  }
+
+  .toast {
+    top: 16px;
+    right: 16px;
+    width: calc(100vw - 32px);
+  }
+}

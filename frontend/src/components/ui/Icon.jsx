@@ -61,6 +61,7 @@ const PATHS = {
     </>
   ),
   more: <path d="M5 12h.01M12 12h.01M19 12h.01" />,
+  menu: <path d="M3 6h18M3 12h18M3 18h18" />,
   check: <path d="M20 6L9 17l-5-5" />,
   mail: (
     <>

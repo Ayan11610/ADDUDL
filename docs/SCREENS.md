@@ -232,7 +232,7 @@ Every board from the design canvas "ADDS · All screens · Natural Sage" (196), 
 | `cmp-Lightbox` | CMP-15 · Image lightbox | M4 | 7th | F10 | Heatmap overlay is 8th |
 | `cmp-ListControls` | CMP-18–20 · List controls | All | 7th | F15 |  |
 | `cmp-Menus` | CMP-16–17 · Menus and dropdowns | All | 7th | F15 | "Delete" (scan) not built; stage items are 8th |
-| `cmp-MobileNav` | CMP-22 · Mobile navigation | All | 7th | F15 |  |
+| `cmp-MobileNav` | CMP-22 · Mobile navigation | All | 7th | F7 | Built in F7 for every role (decided 6 Dec 2026): bottom bar without Reports (8th); doctor and admin get the same pattern with their items; the menu adds a close button and the user card with log out; logo in its normal colours. Other pages at phone width: F15 |
 
 ## Notifications & emails
 

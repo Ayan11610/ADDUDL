@@ -21,6 +21,13 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### F7 phone layout (cmp-MobileNav), 6 Dec 2026 (decided by Muhammad Yahya)
+
+- **Built now in F7** (the board was indexed under F15). Below 768 px wide the sidebar gives way to the phone layout of CMP-22: a top bar with the logo and a menu button, a bottom bar, and a full-screen menu.
+- **Every role gets the same pattern** (the board shows only the patient). Bottom bar: patient Home, Scans, Visits, More (Reports is 8th); doctor Home, Visits, Patients, Scans, More; admin Home, Verifications (with the pending count), Users, More. "More" and the menu button open the menu with all the role's Phase 1 items.
+- **The menu adds a close (X) button** in its top row and **the sidebar's user card** (name, role, log out with the "Log out?" dialog) at the bottom, so a phone user can log out. Escape or choosing an item closes it. The logo uses its normal colours (the board's white wordmark on the light panel is a leftover of the recolour).
+- **Scope:** the phone navigation on every signed-in page, plus the three dashboards laid out for a phone (tiles two per row as on the board, sections stacked). The other pages are made phone-ready in F15.
+
 ### Loader after login, 6 Dec 2026 (decided by Muhammad Yahya)
 
 - **The login loader waits for the dashboard:** after login the dashboard loads under the loading screen, which ends when both `BRAND_LOADER_MIN_MS` has passed and the dashboard's figures have arrived (or failed, which shows the dashboard's own error), capped at 15 s. A pending doctor's DOC-02 loads nothing, so only the minimum applies.
