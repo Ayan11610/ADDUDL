@@ -24,13 +24,19 @@ export default function useBooking(doctorId) {
   }), [doctorId]);
 
   useEffect(() => {
+    // A reply from a superseded load is ignored, and a day the patient has already picked is kept.
+    let current = true;
     Promise.all([doctorProfile(doctorId), loadSlots()])
       .then(([profile, rows]) => {
+        if (!current) return;
         setDoctor(profile);
         const first = rows.find((row) => row.slots.some((slot) => slot.free));
-        setDay(first?.date ?? null);
+        setDay((picked) => picked ?? first?.date ?? null);
       })
-      .catch((error) => setFailed(error.detail ?? 'Could not reach ADDS. Try again.'));
+      .catch((error) => current && setFailed(error.detail ?? 'Could not reach ADDS. Try again.'));
+    return () => {
+      current = false;
+    };
   }, [doctorId, loadSlots]);
 
   const chooseDay = (key) => {

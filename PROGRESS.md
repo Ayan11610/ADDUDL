@@ -24,7 +24,7 @@ The team works one person at a time. This file is committed together with the co
 | F9 | 4 | MRI upload and validation (gated) | Done | 2026-12-06 Muhammad Yahya |
 | F10 | 4 | MRI scan list and viewer | Done | 2026-12-06 Muhammad Yahya |
 | F11 | 2 | Find a doctor and booking | Done | 2026-12-06 Muhammad Yahya |
-| F12 | 2 | Appointments | Not started | |
+| F12 | 2 | Appointments | In progress (patient list built with F11) | 2026-12-06 Muhammad Yahya |
 | F13 | 2 | Doctor: my patients | Not started | |
 | F14 | Site | Public website | Not started | |
 | F15 | All | Global states, dialogs, toasts | Not started | |
@@ -58,6 +58,20 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-07 00:30 (PKT) · Muhammad Yahya · wrap-up F9 to F11
+
+**Asked:** /wrap-up for the session (F9, F10, F11 and the patient appointment list).
+**Done:**
+- Fixed a booking bug found in the wrap-up check: a late slot reply (React loads twice in development) reset the day the patient had picked, so the booking was saved on the first free day. `frontend/src/features/booking/useBooking.js` now ignores a superseded load and keeps a picked day.
+**Verified by Claude Code:** with temporary users, the backend and frontend started for the check, then stopped.
+- API 31/31: F8 smoke (questionnaire, 403 doctor, 401); F9 gate (SCREENING_REQUIRED), NOT_BRAIN_MRI with no row kept, patient upload, doctor upload for own patient, NOT_YOUR_PATIENT, unverified doctor ACCOUNT_PENDING, blocked ACCOUNT_BLOCKED, admin 403, 401; F10 list, image for the patient's doctor, SCAN_FORBIDDEN for another doctor and another patient, admin 403, 401; F11 public doctor list, slots, book, SLOT_TAKEN, PATIENT_CLASH, unverified doctor 404, doctor/admin/blocked 403, weekend SLOT_NOT_OFFERED, patient list, doctor list 403.
+- Playwright 17/17 after the fix (two first-run failures were check timing and a wrong expected count, rechecked separately: zoom reaches 1.5x, doctor list shows 4 rows with the Patient column). Late-reply reproduction: picked day reset before the fix, kept after; the booking row was saved on the picked day. Screens compared with pat-ScanViewer, pat-Scans, pat-Upload, pat-FindDoctor, pat-Book, pat-Appointments; differences are only the parts SCREENS.md leaves out.
+- Repo checks: no touched code file over 200 lines; no test files, fixtures, test scripts or screenshots; no model or migration changes; no MRI images in the repo (only the logo PNGs). Temporary users, rows and 4 Storage objects deleted; the existing scans A-1001 to A-1004 and 2 appointments of the real accounts were left alone.
+**Decisions:** none.
+**Plan check:** F9, F10 and F11 criteria all ticked; F12 list part done, F12 detail, cancel, reschedule (D5 open) and the doctor's side still open.
+**Git:** committed and pushed to `main`.
+**Next:** F12 (ask D5 first): appointment detail and cancel for patients; doctor requests with Accept, week calendar, list and detail.
 
 ### 2026-12-06 (PKT) · Muhammad Yahya · F11
 
