@@ -1,7 +1,8 @@
 /* Users (adm-Users ADM-08 to ADM-13): search field (.sr), filter chip (.chip) with its menu, the
    pager, the small radio options of Update status, and name links in tables. */
 .sr {
-  width: 320px;
+  width: 100%;
+  max-width: 320px;
   height: 38px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);

@@ -2,6 +2,7 @@
    content. The boards' fixed 1440 x 900 frame becomes the full browser window. */
 .app {
   height: 100vh;
+  height: 100dvh;
   display: flex;
   background: var(--page);
 }

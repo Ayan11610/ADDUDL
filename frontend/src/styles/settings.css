@@ -38,7 +38,7 @@
 
 .kv {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 160px minmax(0, 1fr);
   font-size: var(--fs-small);
 }
 
@@ -57,6 +57,7 @@
   color: var(--forest);
   font-weight: 500;
   white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .av.l {

@@ -6,7 +6,7 @@ import StatusChip from './StatusChip.jsx';
 
 export default function UsersTable({ users, onMore }) {
   return (
-    <section className="sec">
+    <section className="sec tscroll">
       <table>
         <thead>
           <tr>

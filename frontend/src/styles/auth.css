@@ -1,6 +1,7 @@
 /* Auth layout (auth-Login and the other auth boards): form panel left, forest panel right. */
 .auth {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   gap: 12px;
   padding: 12px;
@@ -34,7 +35,8 @@
 }
 
 .auth-form {
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   display: flex;
   flex-direction: column;
   gap: 20px;

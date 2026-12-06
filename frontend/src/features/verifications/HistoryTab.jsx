@@ -17,7 +17,7 @@ export default function HistoryTab({ status }) {
     return <ListState applications={applications} failed={failed} emptyText={decision.empty} />;
   }
   return (
-    <section className="sec">
+    <section className="sec tscroll">
       <table>
         <thead>
           <tr>

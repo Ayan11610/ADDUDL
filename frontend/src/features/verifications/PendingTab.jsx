@@ -13,7 +13,7 @@ export default function PendingTab() {
     return <ListState applications={applications} failed={failed} emptyText="All caught up" />;
   }
   return (
-    <section className="sec">
+    <section className="sec tscroll">
       <table>
         <thead>
           <tr>

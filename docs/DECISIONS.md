@@ -21,6 +21,16 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### Phone and tablet layout for every built screen, 6 Dec 2026 (decided by Muhammad Yahya)
+
+Brings the F15 "every Phase 1 screen usable at phone width" item forward for the screens built so far. No board shows these sizes, so the boards' look is kept and only the layout adapts.
+
+- **Breakpoints:** phone below 768 px, tablet below 1024 px. They are added as overrides on top of the desktop rules, so desktop stays as on the boards.
+- **Auth pages below 1024 px:** the green side panel is hidden; the white form card takes the full width (logo and Help on top, form, footer links).
+- **Sizes on phones (minimal):** the boards' text sizes stay. On phones, inputs use 16 px text (iOS does not zoom on focus), buttons, tabs and the menu button are at least 44 px tall, and small text links get a 44 px tap area through padding without looking different. Desktop is unchanged.
+- **Tables below 1024 px:** the table scrolls sideways inside its card, with a soft fade at the right edge while there is more to see.
+- Full-height layouts use `100dvh`; the phone bars respect the safe-area insets.
+
 ### F7 phone layout (cmp-MobileNav), 6 Dec 2026 (decided by Muhammad Yahya)
 
 - **Built now in F7** (the board was indexed under F15). Below 768 px wide the sidebar gives way to the phone layout of CMP-22: a top bar with the logo and a menu button, a bottom bar, and a full-screen menu.

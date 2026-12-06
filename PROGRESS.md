@@ -59,6 +59,17 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-06 (PKT) · Muhammad Yahya · Phone and tablet layout for every built screen
+
+**Asked:** audit every screen for phones and fix what is broken (auth screens first), keeping the design.
+**Found (before):** desktop-only CSS, no breakpoints except F7's phone nav. All 13 auth screens were 946 px wide on a 360 px phone and broken at 768 px (fixed 520 px side panel, 400 px form); admin tables cut off their action buttons below 1024 px; the Status menu went off-screen; long emails ran out of label/value cards; the profile edit form stayed two columns; inputs 13 to 14 px (iOS zoom); 34 to 40 px tap targets.
+**Done:** one scale, phone below 768 px and tablet below 1024 px, added as overrides so desktop is unchanged. New `styles/responsive.css`; shared fixes in `auth.css` (fluid form width, `100dvh`), `shell.css` and `feedback.css` (`100dvh`), `users.css` (fluid search), `settings.css` (label/value rows shrink and wrap); `tscroll` on the three tables; safe-area insets on the phone bars and auth page; `viewport-fit=cover`. Below 1024 px: no green auth panel, tables scroll in their card with an edge fade, one-column grids, Status menu right-aligned. Phones: inputs 16 px, buttons, tabs, chips, menu items and icon buttons at least 44 px, invisible 44 px tap areas on text links, label above value, one-column forms, tighter page padding.
+**Verified by Claude Code:** Playwright audit of about 40 screens and states (auth, settings and edit, password, dashboards, DOC-02, 403, not found, verifications, application, users and menu, user pages, dialogs) at 360, 390, 430, 768 and 1280 px: no page wider than the screen and nothing cut off at any width; all inputs 16 px on phones. Desktop 1280 px compared pixel by pixel with before: 29 of 38 identical, the rest differ only in data loading time or values. Interaction checks (21/21): tables scroll in the card and the last action button is reachable, the page itself never scrolls sideways, Status menu inside the screen and works by tap at 360 and 768, login submit reachable with a keyboard-height viewport, register errors fit. Tap checks: taps 13 px off the Forgot password, Register, Privacy and Terms links still hit them; tapping "Remember me" toggles. Not checked: a real iPhone (notch and keyboard were emulated by viewport size only). No password show/hide toggle exists, so none was added. Test accounts and check files deleted.
+**Decisions:** breakpoints, auth panel hidden below 1024 px, minimal sizes on phones, tables scroll in card (Muhammad Yahya, 6 Dec 2026; docs/DECISIONS.md).
+**Plan check:** F15 "every Phase 1 screen usable at phone width" done for the screens built so far; F15 stays open for its other items and later screens.
+**Git:** F7 committed `5140294` (Add phone navigation and dashboard layout); this work not committed.
+**Next:** commit this; push when ready; then D1 and F8 Cognitive screening.
+
 ### 2026-12-06 (PKT) · Muhammad Yahya · F7 phone layout
 
 **Asked:** finish F7 now (the phone layout), then look at D1 for F8.
@@ -66,7 +77,7 @@ Copy this block for each new entry, newest first.
 **Verified by Claude Code:** Playwright at 374 × 764 for patient, doctor and admin (49/49, run twice): sidebar and breadcrumb hidden, bottom bar items and active tab, Verifications count, no sideways overflow, menu from the menu button and from More, focus on close, Escape and X close it, choosing an item navigates and closes, log out from the menu card (dialog fits the screen) lands on login; desktop at 1440 × 900 unchanged (sidebar, breadcrumb, no phone parts); resizing to desktop hides an open menu; new patient (PAT-02) on a phone; no page errors. Compared with `cmp-MobileNav`: top bar, tiles and bottom bar match, minus Reports and with the agreed menu additions. Fixed while checking: the menu button showed on desktop; step labels ran together and the tile label ran under its icon on a phone. Test accounts and check files deleted.
 **Decisions:** F7 phone layout (Muhammad Yahya, 6 Dec 2026; docs/DECISIONS.md).
 **Plan check:** all F7 criteria ticked; F7 Done.
-**Git:** not committed.
+**Git:** committed `5140294`: Add phone navigation and dashboard layout.
 **Next:** commit F7; then decide D1 and build F8 Cognitive screening.
 
 ### 2026-12-06 (PKT) · Muhammad Yahya · Refresh waits for the dashboard

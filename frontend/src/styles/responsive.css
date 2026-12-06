@@ -1,0 +1,180 @@
+/* Tablet (below 1024 px) and phone (below 768 px) layout for the pages; the app frame and phone
+   navigation are in mobile.css. No board covers these sizes, so the boards' look stays and only
+   the layout adapts (decided 6 Dec 2026). */
+
+@media (max-width: 1023px) {
+  /* Auth pages: the green side panel is dropped; the white form card takes the width. */
+  .auth-side {
+    display: none;
+  }
+
+  .auth-body {
+    padding: 36px 24px 24px;
+  }
+
+  .g2,
+  .g3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Tables scroll sideways inside their card. The local/scroll background pair shows a soft fade
+     on an edge only while there is more to see beyond it. */
+  .tscroll {
+    overflow-x: auto;
+    background:
+      linear-gradient(to right, var(--surface) 30%, transparent) left / 40px 100% no-repeat local,
+      linear-gradient(to left, var(--surface) 30%, transparent) right / 40px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(35, 55, 80, 0.14), transparent) left / 16px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(35, 55, 80, 0.14), transparent) right / 16px 100% no-repeat scroll,
+      var(--surface);
+  }
+
+  .tscroll th,
+  .tscroll td {
+    white-space: nowrap;
+  }
+
+  .tscroll tbody tr:hover td {
+    background: none;
+  }
+
+  /* The Status menu opens from the chip at the right of the row, so it aligns to its right edge. */
+  .filter .menu {
+    left: auto;
+    right: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --h-button: 44px;
+  }
+
+  .auth {
+    padding: 0;
+  }
+
+  .auth-main {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .auth-top,
+  .auth-foot {
+    padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  }
+
+  .auth-top {
+    height: 64px;
+  }
+
+  .auth-body {
+    padding: 16px 20px 32px;
+  }
+
+  .auth-foot {
+    height: auto;
+    min-height: 56px;
+    padding-bottom: env(safe-area-inset-bottom);
+    flex-wrap: wrap;
+  }
+
+  /* Inputs at 16 px so iOS does not zoom in on focus. */
+  .in,
+  .sr input,
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Tap targets of at least 44 px. */
+  .ib,
+  .chip,
+  .sr {
+    height: 44px;
+  }
+
+  .ib,
+  .bi {
+    min-width: 44px;
+  }
+
+  .tabs a,
+  .menu button,
+  .drw .ni,
+  .tab {
+    min-height: 44px;
+  }
+
+  .tabs a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .auth-options > label {
+    min-height: 44px;
+  }
+
+  /* Small text links keep their look; an invisible area around them takes the tap. */
+  .auth-options a,
+  .auth-alt a,
+  .auth-foot a,
+  .bc a,
+  .sh a,
+  .who a,
+  .lg {
+    position: relative;
+  }
+
+  .auth-options a::after,
+  .auth-alt a::after,
+  .auth-foot a::after,
+  .bc a::after,
+  .sh a::after,
+  .who a::after,
+  .lg::after {
+    content: '';
+    position: absolute;
+    inset: 50% -6px auto;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  /* Label above value in the label/value cards, so long emails have the full width. */
+  .kv {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kv > span {
+    padding-bottom: 2px;
+    border-bottom: 0;
+  }
+
+  .kv > div {
+    padding-top: 0;
+  }
+
+  .fg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sr {
+    max-width: none;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .err-top {
+    padding: 0 20px;
+  }
+
+  .err-body {
+    padding-left: 20px;
+  }
+
+  .ec,
+  .empty .ec {
+    padding: 40px 20px;
+  }
+}
