@@ -2,7 +2,7 @@
 // PAT-17): file format, image readable, brain MRI check (D2). The backend runs the checks in one go,
 // so they show as checking until its answer arrives.
 import Icon from '../../components/ui/Icon.jsx';
-import { megabytes } from './useUpload.js';
+import { progressText } from './scanLabels.js';
 
 const STEPS = ['File format', 'Image readable', 'Brain MRI check'];
 
@@ -20,7 +20,7 @@ export default function UploadStatus({ state, onCancel }) {
             <div className="row up-head">
               <b>{file.name}</b>
               <span className="mu">
-                {validating ? 'Uploaded' : `${percent}% · ${megabytes(loaded).replace(' MB', '')} of ${megabytes(file.size)}`}
+                {validating ? 'Uploaded' : `${percent}% · ${progressText(loaded, file.size)}`}
               </span>
             </div>
             <div className="bar"><div style={{ width: `${percent}%` }} /></div>

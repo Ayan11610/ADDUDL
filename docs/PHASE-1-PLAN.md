@@ -206,10 +206,10 @@ UC-07, SFR-006, sequence 5.4.7, state machine 5.5, `docs/DATASET.md`. Boards: `p
 
 ## F10 MRI scan list and viewer (module 4)
 UC-07, SFR-008, sequence 5.4.7. Boards: `pat-Scans`, `pat-ScansEmpty`, `pat-ScanViewer`, `doc-Scans`, `doc-ScanViewer`, `cmp-Lightbox`.
-- [ ] Patient list (own scans) and doctor list (on the patient's profile, their patients' scans): scan ID, date, size, status. Status is "Uploaded" in Phase 1.
-- [ ] Viewer on the dark scan window with zoom and full screen (lightbox); details panel (ID, uploaded, format, size); Download of the file to its owner and their doctors.
-- [ ] "Analyse", "Run analysis", the heatmap toggle, the Analysed status and the slice control (3D only, D2) are not built in Phase 1.
-- [ ] Images are streamed only to the owner patient and their doctors (D11); a load failure shows a retry.
+- [x] Patient list (own scans) and doctor list (on the patient's profile, their patients' scans): scan ID, date, size, status. Status is "Uploaded" in Phase 1.
+- [x] Viewer on the dark scan window with zoom and full screen (lightbox); details panel (ID, uploaded, format, size); Download of the file to its owner and their doctors.
+- [x] "Analyse", "Run analysis", the heatmap toggle, the Analysed status and the slice control (3D only, D2) are not built in Phase 1.
+- [x] Images are streamed only to the owner patient and their doctors (D11); a load failure shows a retry.
 
 **Claude Code verifies:**
 - **API:** owner and their doctor can open the image; another patient or doctor gets 403; signed out 401.

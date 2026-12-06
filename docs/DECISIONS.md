@@ -18,13 +18,22 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### F10 MRI scan list and viewer, 6 Dec 2026 (decided by Muhammad Yahya)
+
+- **F10 is built by Muhammad Yahya** (D14 gave it to Ayan; the rest of D14 is unchanged).
+- **Doctor's "MRI scans"** opens one list of the scans of all the doctor's patients (D11), in the PAT-13 table with a Patient column (name · ID) and "Upload scan". No board shows this page. The per-patient Scans tab (doc-Scans DOC-19) is built with the patient profile in F13 and reuses the same table.
+- **Zoom** happens in the lightbox (CMP-15): click the image in the scan window to open it full screen; zoom with the mouse wheel, a pinch or "−" / "+" buttons (styled like its Download and Close buttons), drag to move a zoomed image, Escape closes. The viewer page itself has no zoom controls.
+- **Left out of the boards:** Type column and "T1 axial" (not in the ERD), "Analysed" / "Not analysed" and "Analyse", "Run analysis", the View card (slice control and heatmap toggle), Slices row. The status chip reads "Uploaded". The image chip shows the scan ID. The doctor's viewer subtitle adds the patient (date · name · ID).
+- **Empty list** uses the team's empty-state card (decided 5 Dec 2026), not the board's bare centred version.
+- **Sizes** under 1 MB show in KB (for example "46.8 KB") so a small file never reads "0.0 MB".
+- **Images** are streamed by the backend from the private bucket with `Cache-Control: no-store`; Download saves the file as `<scan ID>.png` or `.jpg`.
+
 ### D2, D10 MRI upload (F9), 6 Dec 2026 (decided by Muhammad Yahya)
 
 - **F9 is built by Muhammad Yahya** (D14 gave it to Ayan; the rest of D14 is unchanged).
 - **D2 formats and checks:** PNG and JPG only, up to 50 MB. The board's format line reads "JPG or PNG · max 50 MB"; the slice control is left out. `validateScan` (`backend/app/services/scan_validation.py`) checks, in order: size; file format (extension `.png`, `.jpg` or `.jpeg`, and the real type must agree); image readable (decodes fully); brain MRI check. In Phase 1 the brain MRI check is rule based (made stricter the same day): greyscale, at least 128 × 128 px, not blank, roughly square (sides within 1.5 : 1), mostly dark edges (at least 60 % of a 5 % edge strip is background) and one bright shape near the middle (10 to 85 % of the image, centre within 20 % of the image centre). It makes a random picture unlikely to pass, not impossible (for example a greyscale portrait on a black background passes); a model check may replace it in the 8th semester. `file_size` is stored in bytes; `file_format` is `PNG` or `JPEG`.
 - **D10 gate and consent:** the gate uses the empty-state pattern (ERR-17) with a lock icon. Patient: "Take the screening first" with "Start screening", or "Your latest screening did not recommend an MRI" with "Book a doctor". Doctor: the reason only, for the chosen patient. A latest screening that is still being evaluated counts as not recommended. The data consent dialog (CMP-14) is left out. The gate screen was shown to and approved by Muhammad Yahya the same day.
 - **Packages:** Pillow (image checks) and python-multipart (FastAPI file upload) added to `backend/pyproject.toml`.
-- **"MRI scans" (sidebar, phone bar, breadcrumb) opens the upload page** until the scan list (F10) is built; F10 replaces this (decided the same day).
 - **Validation screen (PAT-17):** the backend runs every check in one request, so the three steps show "Checking" until the answer comes back, then the success or rejection screen.
 
 ### D1 Screening questions and scoring (F8), 6 Dec 2026 (decided by Muhammad Yahya)

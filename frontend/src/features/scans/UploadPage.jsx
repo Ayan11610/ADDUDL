@@ -12,7 +12,8 @@ import Field from '../../components/ui/Field.jsx';
 import DropZone from './DropZone.jsx';
 import UploadGate from './UploadGate.jsx';
 import UploadStatus from './UploadStatus.jsx';
-import useUpload, { megabytes } from './useUpload.js';
+import { fileSize } from './scanLabels.js';
+import useUpload from './useUpload.js';
 
 const FAILED = 'Could not reach ADDS. Try again.';
 
@@ -43,7 +44,7 @@ export default function UploadPage({ area }) {
 
   if (state.phase === 'done') {
     return (
-      <CenterState tone="ok" icon="check" title="Scan uploaded" text={`${state.scan.scan_id} · ${megabytes(state.scan.file_size)}`}>
+      <CenterState tone="ok" icon="check" title="Scan uploaded" text={`${state.scan.scan_id} · ${fileSize(state.scan.file_size)}`}>
         <Link className="btn" to={`/${area}/scans/${state.scan.scan_id}`}>View scan</Link>
       </CenterState>
     );

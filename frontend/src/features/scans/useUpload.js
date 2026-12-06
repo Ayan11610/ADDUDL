@@ -7,8 +7,6 @@ import { uploadScan } from '../../api/scans.js';
 export const MAX_BYTES = 50 * 1024 * 1024;
 const EXTENSIONS = ['png', 'jpg', 'jpeg'];
 
-export const megabytes = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-
 function precheck(file) {
   if (file.size > MAX_BYTES) {
     return { step: 'size', message: `File is ${Math.round(file.size / (1024 * 1024))} MB. Max is 50 MB.` };

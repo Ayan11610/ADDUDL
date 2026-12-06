@@ -27,7 +27,7 @@ def _doctor_id(db: Session, user: AppUser) -> str:
     return db.scalar(select(Doctor.doctor_id).where(Doctor.user_id == user.user_id))
 
 
-def _doctors_patients(db: Session, user: AppUser):
+def doctors_patients(db: Session, user: AppUser):
     # D11: a doctor's patient has at least one CONFIRMED appointment with that doctor.
     confirmed = exists().where(
         Appointment.patient_id == Patient.patient_id,
@@ -38,7 +38,7 @@ def _doctors_patients(db: Session, user: AppUser):
 
 
 def upload_patients(db: Session, user: AppUser) -> list[PatientChoice]:
-    rows = db.execute(_doctors_patients(db, user).order_by(AppUser.full_name)).all()
+    rows = db.execute(doctors_patients(db, user).order_by(AppUser.full_name)).all()
     return [PatientChoice(patient_id=pid, full_name=name) for pid, name in rows]
 
 
@@ -46,7 +46,7 @@ def _patient_for(db: Session, user: AppUser, patient_id: str | None) -> str:
     if user.role == "PATIENT":
         return db.scalar(select(Patient.patient_id).where(Patient.user_id == user.user_id))
     if not patient_id or db.execute(
-        _doctors_patients(db, user).where(Patient.patient_id == patient_id)
+        doctors_patients(db, user).where(Patient.patient_id == patient_id)
     ).first() is None:
         raise ApiError(403, "NOT_YOUR_PATIENT", "You can only upload scans for your own patients.")
     return patient_id

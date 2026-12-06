@@ -1,5 +1,6 @@
-// MRI upload (UC-07, SFR-006): the upload gate, the doctor's patients and the upload itself. The
-// upload uses XMLHttpRequest because fetch cannot report upload progress (PAT-16) yet.
+// MRI scans (UC-07, SFR-006, SFR-008): the upload gate, the doctor's patients, the upload, the scan
+// list and details, and the image. The upload uses XMLHttpRequest because fetch cannot report upload
+// progress (PAT-16) yet.
 import { supabase } from '../auth/supabase.js';
 import { ApiError, apiFetch } from './client.js';
 
@@ -8,6 +9,23 @@ const query = (patientId) => (patientId ? `?patient_id=${encodeURIComponent(pati
 export const uploadGate = (patientId) => apiFetch(`/scans/upload-gate${query(patientId)}`);
 
 export const uploadPatients = () => apiFetch('/scans/upload-patients');
+
+export const listScans = () => apiFetch('/scans');
+
+export const scanDetail = (scanId) => apiFetch(`/scans/${encodeURIComponent(scanId)}`);
+
+// The image comes through the backend with the access token (private bucket), as a Blob.
+export async function scanImage(scanId) {
+  const { data } = await supabase.auth.getSession();
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/scans/${encodeURIComponent(scanId)}/image`, {
+    headers: { Authorization: `Bearer ${data.session?.access_token}` },
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new ApiError(response.status, body.code, body.detail);
+  }
+  return response.blob();
+}
 
 // Returns { done, cancel }: done resolves with the stored scan or rejects with an ApiError (status 0
 // when the connection failed or the upload was cancelled).

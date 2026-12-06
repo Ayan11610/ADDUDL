@@ -20,6 +20,8 @@ import PasswordTab from '../features/profile/PasswordTab.jsx';
 import ScreeningDetailPage from '../features/screening/ScreeningDetailPage.jsx';
 import ScreeningHistoryPage from '../features/screening/ScreeningHistoryPage.jsx';
 import ScreeningPage from '../features/screening/ScreeningPage.jsx';
+import ScansPage from '../features/scans/ScansPage.jsx';
+import ScanViewerPage from '../features/scans/ScanViewerPage.jsx';
 import UploadPage from '../features/scans/UploadPage.jsx';
 import ProfileTab from '../features/profile/ProfileTab.jsx';
 import SettingsPage from '../features/profile/SettingsPage.jsx';
@@ -40,24 +42,26 @@ const settings = (
     <Route path="password" element={<PasswordTab />} />
   </Route>
 );
-// Patient pages: the screening (F8, UC-05) with its history and read-only detail, the MRI upload
-// (F9, UC-07) and settings.
+// Patient pages: the screening (F8, UC-05) with its history and read-only detail, the MRI upload,
+// scan list and viewer (F9, F10, UC-07) and settings.
 const patientPages = (
   <>
-    {/* Until the scan list (F10) is built, "MRI scans" opens the upload page (decided 6 Dec 2026). */}
-    <Route path="scans" element={<Navigate to="/patient/scans/upload" replace />} />
+    <Route path="scans" element={<ScansPage area="patient" />} />
     <Route path="scans/upload" element={<UploadPage area="patient" />} />
+    <Route path="scans/:scanId" element={<ScanViewerPage area="patient" />} />
     <Route path="screening" element={<ScreeningPage />} />
     <Route path="screening/history" element={<ScreeningHistoryPage />} />
     <Route path="screening/:screeningId" element={<ScreeningDetailPage />} />
     {settings}
   </>
 );
-// Doctor pages: the MRI upload for their patients (F9, UC-07, D11) and settings.
+// Doctor pages: the MRI upload, scan list and viewer for their patients (F9, F10, UC-07, D11) and
+// settings.
 const doctorPages = (
   <>
-    <Route path="scans" element={<Navigate to="/doctor/scans/upload" replace />} />
+    <Route path="scans" element={<ScansPage area="doctor" />} />
     <Route path="scans/upload" element={<UploadPage area="doctor" />} />
+    <Route path="scans/:scanId" element={<ScanViewerPage area="doctor" />} />
     {settings}
   </>
 );

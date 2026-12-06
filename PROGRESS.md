@@ -22,7 +22,7 @@ The team works one person at a time. This file is committed together with the co
 | F7 | 1 | Dashboards and navigation | Done | 2026-12-06 Muhammad Yahya |
 | F8 | 3 | Cognitive screening | Done | 2026-12-06 Muhammad Yahya |
 | F9 | 4 | MRI upload and validation (gated) | Done | 2026-12-06 Muhammad Yahya |
-| F10 | 4 | MRI scan list and viewer | Not started | |
+| F10 | 4 | MRI scan list and viewer | Done | 2026-12-06 Muhammad Yahya |
 | F11 | 2 | Find a doctor and booking | Not started | |
 | F12 | 2 | Appointments | Not started | |
 | F13 | 2 | Doctor: my patients | Not started | |
@@ -59,6 +59,18 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-06 (PKT) · Muhammad Yahya · F10
+
+**Asked:** build F10, MRI scan list and viewer.
+**Done:**
+- Backend: `services/scan_read_service.py` (list, details, image streamed from the private bucket; patient = own scans, doctor = D11 patients' scans, else 403; unknown scan 404), routes GET `/scans`, `/scans/{scan_id}`, `/scans/{scan_id}/image` in `api/routes/scans.py`, `ScanOut` in `schemas/scans.py`. The D11 query in `scan_service.py` is now public (`doctors_patients`) and shared.
+- Frontend: `features/scans/` ScansPage (patient and doctor lists, empty state), ScanViewerPage (scan window, details, Download, load failure with Retry), ScanLightbox (full screen, zoom, drag, Escape), useScanImage, scanLabels (sizes in KB under 1 MB, also used by the upload screens). Routes `/patient/scans`, `/doctor/scans`, `/<role>/scans/:scanId`; the temporary "MRI scans opens the upload page" redirect is gone. `download` icon. Viewer and lightbox styles in `styles/scans.css`.
+**Verified by Claude Code:** API 24/24: lists (own, doctor's patients only, empty for a doctor without patients), details and image for owner and their doctor (bytes identical, content type, no-store, file name), 403 for another patient, another doctor and a doctor whose patient is not theirs, 401 signed out, 404 unknown scan. Admin access not called (no admin account in the test; the routes allow only PATIENT and DOCTOR). Playwright 22/22 plus 5/5 after the size fix: list via the sidebar (pat-Scans, doc list), viewer (pat-ScanViewer), Download file name, lightbox open, zoom buttons, wheel zoom, drag, zoom back to 1, Escape, image load failure with Retry, another patient and another doctor blocked, empty states (pat-ScansEmpty), phone width without sideways scrolling, upload progress text, success line and "View scan" now opening the viewer. Temporary users, rows, Storage objects, images and scripts deleted. Three scans from earlier manual testing (A-1001 to A-1003) were left untouched.
+**Decisions:** doctor's "MRI scans" list across their patients; zoom in the lightbox (see `docs/DECISIONS.md`).
+**Plan check:** all four F10 criteria ticked.
+**Git:** committed and pushed to `main` (with F9).
+**Next:** F11 (find a doctor and booking).
+
 ### 2026-12-06 (PKT) · Muhammad Yahya · F9
 
 **Asked:** implement F9, MRI upload and validation (gated).
@@ -69,7 +81,7 @@ Copy this block for each new entry, newest first.
 **Decisions:** D2 and D10 decided (see `docs/DECISIONS.md`); F9 built by Muhammad Yahya. "MRI scans" (sidebar, phone bar, breadcrumb) opens the upload page until F10 is built; it showed a blank page before (Playwright 8/8, patient and doctor, desktop and phone).
 **Stricter brain MRI check (same day):** rule-based layout checks added to `scan_validation.py` (roughly square, dark edges, one bright shape near the middle). Generated images: 7 MRI-style slices accepted (axial, 512 px JPG, tight crop, low contrast, noisy background, sagittal reaching the bottom edge, 240 × 200); 10 of 11 other pictures rejected (photos, document, screenshot, inverted MRI, corner spot, off-centre shape, tiny shape, noise, wide banner). A greyscale portrait on a black background still passes (known limit without AI). API through the running backend: MRI-style slice 201, document 422 at the brain step. Real MRI files could not be tried (no network from the test sandbox); the team should try a few slices from the dataset.
 **Plan check:** all five F9 criteria ticked. "View scan" on PAT-20 links to `/<role>/scans/<scan_id>`, which F10 builds.
-**Git:** committed on `main`, not pushed.
+**Git:** committed and pushed to `main`.
 **Next:** F10 (MRI scan list and viewer), which replaces the "MRI scans" redirect with the list.
 
 ### 2026-12-06 (PKT) · Muhammad Yahya · F8 no references
