@@ -10,6 +10,95 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+    <!-- Branded loading screen (.ld), shown by the markup below while the app downloads and by
+         LoadingScreen.jsx later. Kept here, not in src/styles, so it is styled from the first paint:
+         the app's CSS only arrives with its JavaScript. Token fallbacks match tokens.css. -->
+    <style>
+      .ld {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background: var(--page, #EDF2EB);
+        font-family: var(--font, 'Plus Jakarta Sans', system-ui, sans-serif);
+      }
+
+      .ld-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: var(--fs-title, 28px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: var(--forest, #34483A);
+      }
+
+      .ld-mark {
+        animation: ld-breathe 1.8s ease-in-out infinite;
+      }
+
+      .ld-bar {
+        width: 140px;
+        height: 4px;
+        overflow: hidden;
+        border-radius: var(--radius-pill, 999px);
+        background: var(--line-soft, #ECF0EB);
+      }
+
+      .ld-bar i {
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: var(--radius-pill, 999px);
+        background: var(--primary, #426B55);
+        animation: ld-slide 1.4s ease-in-out infinite;
+      }
+
+      .ld-failure {
+        max-width: 320px;
+        margin: 0;
+        text-align: center;
+      }
+
+      @keyframes ld-breathe {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.85;
+        }
+
+        50% {
+          transform: scale(1.06);
+          opacity: 1;
+        }
+      }
+
+      @keyframes ld-slide {
+        from {
+          transform: translateX(-100%);
+        }
+
+        to {
+          transform: translateX(250%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ld-mark,
+        .ld-bar i {
+          animation: none;
+        }
+
+        .ld-bar i {
+          width: 100%;
+          opacity: 0.4;
+        }
+      }
+    </style>
   </head>
   <body>
     <!-- Same markup as LoadingScreen.jsx, so the branded loader shows while the app downloads on a
