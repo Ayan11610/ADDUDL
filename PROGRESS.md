@@ -21,7 +21,7 @@ The team works one person at a time. This file is committed together with the co
 | F6 | 1 | User account management | Done | 2026-12-05 Muhammad Yahya |
 | F7 | 1 | Dashboards and navigation | Done | 2026-12-06 Muhammad Yahya |
 | F8 | 3 | Cognitive screening | Done | 2026-12-06 Muhammad Yahya |
-| F9 | 4 | MRI upload and validation (gated) | Not started | |
+| F9 | 4 | MRI upload and validation (gated) | Done | 2026-12-06 Muhammad Yahya |
 | F10 | 4 | MRI scan list and viewer | Not started | |
 | F11 | 2 | Find a doctor and booking | Not started | |
 | F12 | 2 | Appointments | Not started | |
@@ -58,6 +58,19 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-06 (PKT) · Muhammad Yahya · F9
+
+**Asked:** implement F9, MRI upload and validation (gated).
+**Done:**
+- Backend: `services/scan_validation.py` (validateScan: size, format, readable, brain MRI check), `services/scan_service.py` (upload gate, D11 patient check, private bucket under `<patient_id>/<random>.png|jpg`, MRIScan row with `scan_status = UPLOADED`, `uploaded_by`; the object is removed if the row cannot be saved), `schemas/scans.py`, `api/routes/scans.py`: GET `/scans/upload-gate`, GET `/scans/upload-patients` (doctor), POST `/scans` (multipart). Setting `MRI_UPLOAD_REQUIRES_FLAGGED_SCREENING` (config, `.env.example`, default true). Pillow and python-multipart added.
+- Frontend: `features/scans/` (UploadPage, useUpload, DropZone, UploadStatus, UploadGate), `api/scans.js` (XMLHttpRequest for upload progress and Cancel), `styles/scans.css`, routes `/patient/scans/upload` and `/doctor/scans/upload`, a `file` icon. `CenterState` moved to `components/ui/` and shared with the screening.
+**Verified by Claude Code:** validator on 11 generated files (valid PNG and JPG; PDF named .png, truncated, GIF, PNG named .jpg, colour, colour-tinted, 96 px, blank, 51 MB): all as expected. API 25/25: gate (no screening, latest not flagged, flagged), each rejection with its step and nothing stored (no rows, no objects), valid PNG and JPG (row and object checked), 401 signed out, 403 pending doctor, wrong role, doctor without patient_id, doctor for a patient with only a PENDING appointment, doctor for someone else's patient, doctor's patient with the gate closed; doctor upload stores `uploaded_by` = the doctor. Service checks: gate off via the setting; storage failure keeps no row; a database failure removes the stored object. Playwright 17/17 against pat-Upload, pat-Uploading, pat-Validating, pat-UploadInvalid, pat-UploadTooLarge, pat-UploadSuccess, doc-UploadScan (matching, with D2 text and no "Run analysis"), both patient gate states, doctor gate, doctor with no patients, phone width 390 px. Temporary users, rows, Storage objects, images and scripts deleted.
+**Decisions:** D2 and D10 decided (see `docs/DECISIONS.md`); F9 built by Muhammad Yahya. "MRI scans" (sidebar, phone bar, breadcrumb) opens the upload page until F10 is built; it showed a blank page before (Playwright 8/8, patient and doctor, desktop and phone).
+**Stricter brain MRI check (same day):** rule-based layout checks added to `scan_validation.py` (roughly square, dark edges, one bright shape near the middle). Generated images: 7 MRI-style slices accepted (axial, 512 px JPG, tight crop, low contrast, noisy background, sagittal reaching the bottom edge, 240 × 200); 10 of 11 other pictures rejected (photos, document, screenshot, inverted MRI, corner spot, off-centre shape, tiny shape, noise, wide banner). A greyscale portrait on a black background still passes (known limit without AI). API through the running backend: MRI-style slice 201, document 422 at the brain step. Real MRI files could not be tried (no network from the test sandbox); the team should try a few slices from the dataset.
+**Plan check:** all five F9 criteria ticked. "View scan" on PAT-20 links to `/<role>/scans/<scan_id>`, which F10 builds.
+**Git:** committed on `main`, not pushed.
+**Next:** F10 (MRI scan list and viewer), which replaces the "MRI scans" redirect with the list.
 
 ### 2026-12-06 (PKT) · Muhammad Yahya · F8 no references
 

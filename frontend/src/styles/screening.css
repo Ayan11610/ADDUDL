@@ -155,10 +155,6 @@
   flex-wrap: wrap;
 }
 
-.qz-state-text {
-  margin: 0;
-}
-
 .qz-wait {
   width: 280px;
   max-width: 100%;

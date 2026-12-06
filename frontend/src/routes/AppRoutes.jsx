@@ -20,6 +20,7 @@ import PasswordTab from '../features/profile/PasswordTab.jsx';
 import ScreeningDetailPage from '../features/screening/ScreeningDetailPage.jsx';
 import ScreeningHistoryPage from '../features/screening/ScreeningHistoryPage.jsx';
 import ScreeningPage from '../features/screening/ScreeningPage.jsx';
+import UploadPage from '../features/scans/UploadPage.jsx';
 import ProfileTab from '../features/profile/ProfileTab.jsx';
 import SettingsPage from '../features/profile/SettingsPage.jsx';
 import ApplicationPage from '../features/verifications/ApplicationPage.jsx';
@@ -39,12 +40,24 @@ const settings = (
     <Route path="password" element={<PasswordTab />} />
   </Route>
 );
-// Patient pages: the screening (F8, UC-05) with its history and read-only detail, and settings.
+// Patient pages: the screening (F8, UC-05) with its history and read-only detail, the MRI upload
+// (F9, UC-07) and settings.
 const patientPages = (
   <>
+    {/* Until the scan list (F10) is built, "MRI scans" opens the upload page (decided 6 Dec 2026). */}
+    <Route path="scans" element={<Navigate to="/patient/scans/upload" replace />} />
+    <Route path="scans/upload" element={<UploadPage area="patient" />} />
     <Route path="screening" element={<ScreeningPage />} />
     <Route path="screening/history" element={<ScreeningHistoryPage />} />
     <Route path="screening/:screeningId" element={<ScreeningDetailPage />} />
+    {settings}
+  </>
+);
+// Doctor pages: the MRI upload for their patients (F9, UC-07, D11) and settings.
+const doctorPages = (
+  <>
+    <Route path="scans" element={<Navigate to="/doctor/scans/upload" replace />} />
+    <Route path="scans/upload" element={<UploadPage area="doctor" />} />
     {settings}
   </>
 );
@@ -71,7 +84,7 @@ const adminPages = (
 
 const AREAS = [
   { path: '/patient', role: 'PATIENT', home: <PatientDashboard />, pages: patientPages },
-  { path: '/doctor', role: 'DOCTOR', home: <DoctorDashboard />, pages: settings },
+  { path: '/doctor', role: 'DOCTOR', home: <DoctorDashboard />, pages: doctorPages },
   { path: '/admin', role: 'ADMIN', home: <AdminDashboard />, pages: adminPages },
 ];
 

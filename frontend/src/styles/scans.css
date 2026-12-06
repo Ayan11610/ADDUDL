@@ -1,0 +1,62 @@
+/* MRI upload boards (pat-Upload to pat-UploadSuccess, doc-UploadScan): the dashed drop zone (.dz),
+   red after a rejection, and the file row with its progress bar. */
+.dz {
+  border: 1.5px dashed var(--line-control);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.dz b {
+  color: var(--forest);
+  overflow-wrap: anywhere;
+}
+
+.dz.over {
+  border-color: var(--primary);
+  background: var(--tint);
+}
+
+.dz.er {
+  border-color: var(--err);
+}
+
+.up-ei {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.up-file {
+  flex: 1;
+  min-width: 0;
+}
+
+.up-head {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.up-head b {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .dz {
+    padding: 32px 20px;
+  }
+
+  .up-head {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+}

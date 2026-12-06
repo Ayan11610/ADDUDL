@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { screeningHistory } from '../../api/screening.js';
 import Alert from '../../components/ui/Alert.jsx';
 import Icon from '../../components/ui/Icon.jsx';
-import CenterState from './CenterState.jsx';
+import CenterState from '../../components/ui/CenterState.jsx';
 import QuestionStep from './QuestionStep.jsx';
 import ReviewAnswers from './ReviewAnswers.jsx';
 import ScreeningResult from './ScreeningResult.jsx';

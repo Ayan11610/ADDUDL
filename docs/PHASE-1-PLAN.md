@@ -194,11 +194,11 @@ UC-05, SFR-004, SFR-005, sequence 5.4.5, state machine 5.5. Boards: `pat-Screeni
 
 ## F9 MRI upload and validation, gated (module 4)
 UC-07, SFR-006, sequence 5.4.7, state machine 5.5, `docs/DATASET.md`. Boards: `pat-Upload`, `pat-Uploading`, `pat-Validating`, `pat-UploadInvalid`, `pat-UploadTooLarge`, `pat-UploadSuccess`, `doc-UploadScan`, `cmp-Dialogs3`. Depends on: D2, D10, D11.
-- [ ] **Gate:** an upload is allowed only for a patient whose latest CognitiveScreening has `mri_recommended = true`, when `MRI_UPLOAD_REQUIRES_FLAGGED_SCREENING=true`. Enforced in the backend (403 with a clear code) and explained in the UI (D10).
-- [ ] Patients upload for themselves; verified doctors upload for their patients (D11), with the patient shown as in DOC-20.
-- [ ] Drop zone and picker show the accepted formats and limit (D2); the data consent dialog (CMP-14) as decided in D10.
-- [ ] Progress with Cancel, then the validation steps (`validateScan`): file format (extension and real type agree), image readable (decodes fully), brain MRI check (as decided in D2), size. Rejections name the problem (PAT-18, PAT-19) and keep nothing.
-- [ ] Valid files go to the private bucket with a random object name; an MRIScan row is saved with `scan_status = UPLOADED`, `uploaded_by` set; PAT-20 without "Run analysis".
+- [x] **Gate:** an upload is allowed only for a patient whose latest CognitiveScreening has `mri_recommended = true`, when `MRI_UPLOAD_REQUIRES_FLAGGED_SCREENING=true`. Enforced in the backend (403 with a clear code) and explained in the UI (D10).
+- [x] Patients upload for themselves; verified doctors upload for their patients (D11), with the patient shown as in DOC-20.
+- [x] Drop zone and picker show the accepted formats and limit (D2); the data consent dialog (CMP-14) as decided in D10.
+- [x] Progress with Cancel, then the validation steps (`validateScan`): file format (extension and real type agree), image readable (decodes fully), brain MRI check (as decided in D2), size. Rejections name the problem (PAT-18, PAT-19) and keep nothing.
+- [x] Valid files go to the private bucket with a random object name; an MRIScan row is saved with `scan_status = UPLOADED`, `uploaded_by` set; PAT-20 without "Run analysis".
 
 **Claude Code verifies** (with test images generated in a temporary folder outside the repository, deleted afterwards and never committed):
 - **API:** a valid upload; each rejection rule; the gate (no screening, latest screening not flagged, flagged); the gate off via the setting; a doctor uploading for a non-patient (403); signed out (401); a failed upload keeps nothing in the bucket or the table.

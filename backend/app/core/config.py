@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     supabase_url: str
     supabase_service_role_key: str
     storage_bucket: str = "mri-scans"
+    # Upload gate (docs/DATASET.md): only for a patient whose latest screening recommends an MRI.
+    mri_upload_requires_flagged_screening: bool = True
     frontend_origin: str = "http://localhost:5173"
 
     admin_full_name: str = "ADDS Admin"
