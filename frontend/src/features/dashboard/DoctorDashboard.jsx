@@ -27,7 +27,7 @@ export default function DoctorDashboard() {
       </div>
       <UpcomingList
         title="Today"
-        link="/doctor/appointments"
+        link="/doctor/appointments/calendar"
         linkLabel="Calendar"
         rows={data.today}
         showTime

@@ -10,12 +10,19 @@ This file records what the team has decided and what is still open. Where a deci
 
 | ID | Question | Options | Recommendation | SRDS impact | Needed by |
 | --- | --- | --- | --- | --- | --- |
-| D5 | Reschedule (PAT-38) and the state machine, which has no "rescheduled" state | A: cancel the old appointment and create a new `PENDING` one for the new slot. B: change the date and slot of the same appointment and set it back to `PENDING`. | A: it uses only the states drawn in figure 5.5. The UI shows it as one action. | None | F12 |
 | D9 | Contact form (PUB-08) with no table to store messages | A: "Send message" opens the user's email app addressed to the support email, with the form text filled in. B: show contact details only and leave out the form. | A | None | F14 |
 | D12 | How AD appears in results and reports under dataset Option B (`docs/DATASET.md`) | Its own label, or reported as the most advanced stage | Decide in the 8th semester | Deviation noted in the final report | 8th |
 | D17 | Text of the Disclaimer, Privacy and Terms pages | The boards hold placeholder clauses ("Short clause text."). The team writes the text, or Claude Code drafts it from the SRDS (4.2.1.3 decision support, 4.3 security and privacy) for the team to approve. | Claude Code drafts from the SRDS; the team approves before F14 is marked done | None | F14 |
 
 ## Decided
+
+### D5 and F12 Appointments, 7 Dec 2026 (decided by Muhammad Yahya)
+
+- **F12 is built by Muhammad Yahya** (D14 gave it to Ayan; the rest of D14 is unchanged).
+- **D5 reschedule (option A):** Reschedule cancels the old appointment and creates a new `PENDING` one for the new slot with the same doctor and reason, in one transaction (only the states of figure 5.5; `cancel()` and `book()` of sequence 5.4.6). The patient sees one action ("Confirm new time"); the doctor accepts the new request again. If the new slot cannot be booked (taken, own clash, not offered), nothing changes.
+- **Accept on the doctor's detail page (option A):** DOC-07 shows "Accept" for a `PENDING` appointment, in place of the board's Cancel and Open case (neither is built). A confirmed appointment has no buttons there.
+- **Calendar (option A):** the week calendar (DOC-05) shows confirmed appointments and requests; a request is drawn in the "Requested" sand colour with "Requested" under the name. An entry not on the hour shows its time. Weekdays only; on a weekend the next week opens. It is opened from the dashboard's "Calendar →".
+- **Applied by Claude Code with these answers (to confirm):** an appointment whose date has passed can no longer be accepted, cancelled or rescheduled (409); the doctor's Requests list shows only requests that are not past; the doctor's "Appointments" menu item shows the number of open requests, as the boards show a count there; the tabs stay above "No pending requests", as on the verifications page; the "Linked" card shows a doctor the patient's latest scan and screening only once the patient is theirs (D11), otherwise "Shown once you accept an appointment with this patient."; Accept, cancel and reschedule show the "Changes saved" toast.
 
 ### D4 and F11 Find a doctor and booking, 6 Dec 2026 (decided by Muhammad Yahya)
 

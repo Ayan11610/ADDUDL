@@ -21,6 +21,12 @@ def day_slots(day: date) -> list[str]:
     return [f"{at // 60:02d}:{at % 60:02d}" for at in range(start, end - step + 1, step)]
 
 
+def end_of(slot: str) -> str:
+    """The slot's end time ("10:30" → "11:00"), as PAT-37 and DOC-07 write the time."""
+    at = _minutes(slot) + get_settings().slot_minutes
+    return f"{at // 60:02d}:{at % 60:02d}"
+
+
 def window() -> tuple[date, date]:
     """First and last bookable day: today to today + the booking window."""
     today = clock.today()

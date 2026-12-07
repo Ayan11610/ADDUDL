@@ -229,10 +229,10 @@ UC-06, SFR-012, sequence 5.4.6, state machine 5.5. Boards: `pub-FindDoctor`, `pa
 
 ## F12 Appointments (module 2)
 UC-06, SFR-012, sequence 5.4.6, state machine 5.5. Boards: `pat-Appointments`, `pat-AppointmentsEmpty`, `pat-Appointment`, `pat-Reschedule`, `doc-Requests`, `doc-RequestsEmpty`, `doc-Calendar`, `doc-Appointments`, `doc-Appointment`, `cmp-Dialogs1` (Cancel appointment). Depends on: D5.
-- [ ] Patient: Upcoming, Past and Cancelled tabs ("Requested" = `PENDING`); detail; cancel (no reason stored); reschedule as decided in D5. *(The list with its tabs was built with F11, 6 Dec 2026; detail, cancel and reschedule remain.)*
-- [ ] Doctor: requests with "Accept" (confirm); calendar (week); list with Requests, Upcoming and Past tabs; detail.
-- [ ] Only these transitions: `PENDING → CONFIRMED` (doctor), `PENDING → CANCELLED` and `CONFIRMED → CANCELLED` (patient). No decline, complete or doctor cancel.
-- [ ] "Past" is derived from the date; "Linked" on the detail page shows the patient's latest screening and scans, read from their tables.
+- [x] Patient: Upcoming, Past and Cancelled tabs ("Requested" = `PENDING`); detail; cancel (no reason stored); reschedule as decided in D5. *(The list with its tabs was built with F11, 6 Dec 2026.)*
+- [x] Doctor: requests with "Accept" (confirm); calendar (week); list with Requests, Upcoming and Past tabs; detail.
+- [x] Only these transitions: `PENDING → CONFIRMED` (doctor), `PENDING → CANCELLED` and `CONFIRMED → CANCELLED` (patient). No decline, complete or doctor cancel.
+- [x] "Past" is derived from the date; "Linked" on the detail page shows the patient's latest screening and scans, read from their tables.
 
 **Claude Code verifies:**
 - **API:** each allowed transition and each refused one; a doctor confirming another doctor's appointment (403); a patient cancelling someone else's (403).

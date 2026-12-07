@@ -51,14 +51,3 @@ class BookedOut(BaseModel):
     time_slot: str
     status: str
 
-
-class AppointmentRow(BaseModel):
-    """A row of the patient's appointment list (PAT-30). past: the date is before today."""
-
-    appointment_id: str
-    doctor_id: str
-    doctor_name: str
-    appointment_date: date
-    time_slot: str
-    status: str
-    past: bool

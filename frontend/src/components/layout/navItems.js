@@ -20,7 +20,7 @@ export const NAV_ITEMS = {
     {
       section: 'Clinical',
       items: [
-        { to: '/doctor/appointments', label: 'Appointments', icon: 'calendar' },
+        { to: '/doctor/appointments', label: 'Appointments', icon: 'calendar', badge: 'pendingRequests' },
         { to: '/doctor/patients', label: 'Patients', icon: 'users' },
         { to: '/doctor/scans', label: 'MRI scans', icon: 'scan' },
       ],
@@ -50,7 +50,7 @@ export const TAB_ITEMS = {
   ],
   DOCTOR: [
     { to: '/doctor', label: 'Home', icon: 'home' },
-    { to: '/doctor/appointments', label: 'Visits', icon: 'calendar' },
+    { to: '/doctor/appointments', label: 'Visits', icon: 'calendar', badge: 'pendingRequests' },
     { to: '/doctor/patients', label: 'Patients', icon: 'users' },
     { to: '/doctor/scans', label: 'Scans', icon: 'scan' },
   ],

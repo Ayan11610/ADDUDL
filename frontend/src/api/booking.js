@@ -1,5 +1,4 @@
-// Find a doctor and booking (UC-06, SFR-012): doctors, their profile and slots, a booking and the
-// patient's appointments.
+// Find a doctor and booking (UC-06, SFR-012): doctors, their profile and slots, and a booking.
 import { apiFetch } from './client.js';
 
 export function listDoctors({ search, specialization }) {
@@ -17,5 +16,3 @@ export const doctorProfile = (doctorId) => apiFetch(`/doctors/${encodeURICompone
 export const doctorSlots = (doctorId) => apiFetch(`/doctors/${encodeURIComponent(doctorId)}/slots`);
 
 export const bookAppointment = (booking) => apiFetch('/appointments', { method: 'POST', body: JSON.stringify(booking) });
-
-export const myAppointments = () => apiFetch('/appointments');

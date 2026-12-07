@@ -1,6 +1,6 @@
 // Upcoming appointments (pat-Dashboard) and the doctor's Today list (doc-Dashboard): avatar or
 // time, the other person's name, the date or time, and the status chip. "All →" / "Calendar →"
-// open the Appointments page.
+// open the Appointments page and the doctor's calendar.
 import { Link } from 'react-router-dom';
 import { formatDayMonth, initials } from '../../lib/format.js';
 import AppointmentChip from './AppointmentChip.jsx';

@@ -1,20 +1,16 @@
 // The patient's appointments (pat-Appointments PAT-30, pat-AppointmentsEmpty PAT-31): Upcoming, Past
 // and Cancelled tabs. "Requested" is PENDING; "Past" comes from the date (no "Completed" state, 5.5).
-// "Type" is not in the ERD and is left out; the detail page and cancelling come with F12.
+// "Type" is not in the ERD and is left out. The date opens the appointment (PAT-37).
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { myAppointments } from '../../api/booking.js';
+import { listAppointments } from '../../api/appointments.js';
 import Alert from '../../components/ui/Alert.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import NameCell from '../../components/ui/NameCell.jsx';
 import { formatDate } from '../../lib/format.js';
+import { statusOf } from './appointmentLabels.js';
 
-const STATUSES = {
-  PENDING: { label: 'Requested', tone: 'n' },
-  CONFIRMED: { label: 'Confirmed', tone: 'ok' },
-  CANCELLED: { label: 'Cancelled', tone: 'g' },
-};
 const TABS = [
   { key: 'upcoming', label: 'Upcoming', pick: (row) => row.status !== 'CANCELLED' && !row.past },
   { key: 'past', label: 'Past', pick: (row) => row.status !== 'CANCELLED' && row.past, newestFirst: true },
@@ -28,7 +24,7 @@ export default function AppointmentsPage() {
   const tab = TABS.find((item) => item.key === params.get('tab')) ?? TABS[0];
 
   useEffect(() => {
-    myAppointments().then(setRows).catch(() => setFailed(true));
+    listAppointments().then(setRows).catch(() => setFailed(true));
   }, []);
 
   const book = <Link className="btn bp" to="/patient/appointments/book"><Icon name="plus" />Book appointment</Link>;
@@ -63,10 +59,10 @@ export default function AppointmentsPage() {
                 </thead>
                 <tbody>
                   {shown.map((row) => {
-                    const status = STATUSES[row.status];
+                    const status = statusOf(row.status);
                     return (
                       <tr key={row.appointment_id}>
-                        <td>{formatDate(`${row.appointment_date}T00:00:00`)}</td>
+                        <td><Link to={`/patient/appointments/${row.appointment_id}`}>{formatDate(`${row.appointment_date}T00:00:00`)}</Link></td>
                         <td>{row.time_slot}</td>
                         <td><NameCell name={row.doctor_name} to={`/patient/appointments/doctors/${row.doctor_id}`} /></td>
                         <td><span className={`s ${status.tone}`}><i />{status.label}</span></td>

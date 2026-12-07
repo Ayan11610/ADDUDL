@@ -24,7 +24,7 @@ The team works one person at a time. This file is committed together with the co
 | F9 | 4 | MRI upload and validation (gated) | Done | 2026-12-06 Muhammad Yahya |
 | F10 | 4 | MRI scan list and viewer | Done | 2026-12-06 Muhammad Yahya |
 | F11 | 2 | Find a doctor and booking | Done | 2026-12-06 Muhammad Yahya |
-| F12 | 2 | Appointments | In progress (patient list built with F11) | 2026-12-06 Muhammad Yahya |
+| F12 | 2 | Appointments | Done | 2026-12-07 Muhammad Yahya |
 | F13 | 2 | Doctor: my patients | Not started | |
 | F14 | Site | Public website | Not started | |
 | F15 | All | Global states, dialogs, toasts | Not started | |
@@ -39,6 +39,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - Database exposure without RLS (decided 5 Dec 2026): before deployment, choose how to stop the anon key reaching the tables through Supabase's REST API (for example revoke the anon and authenticated grants on the public tables, or turn off the Data API in the Supabase dashboard).
 - AD8 wording (D1, 6 Dec 2026): confirm permission and attribution for the official AD8 wording; neutral wording is seeded until then.
 - D17 (legal page text) before F14.
+- Doctor "Decline" for appointment requests (raised 7 Dec 2026 by Muhammad Yahya): left out for now; revisit after all Phase 1 features. It would be PENDING → CANCELLED by the doctor (no new state), but it reverses the 30 Nov "no decline" decision, so both developers decide.
 - Supabase password policy (decided 5 Dec 2026): **Ayan** runs `python -m app.scripts.apply_auth_emails` in `backend/` (needs `SUPABASE_ACCESS_TOKEN`, only in Ayan's `.env`) so the reset page enforces the stronger rules too.
 - Dataset open actions (`docs/DATASET.md`) are for the team and the supervisor; they do not block Phase 1.
 
@@ -58,6 +59,21 @@ Copy this block for each new entry, newest first.
 **Git:** "not committed", "committed <short hash>: <message>", or "committed and pushed to <branch>".
 **Next:** the very next step, so a new session can start from it.
 -->
+
+### 2026-12-07 (PKT) · Muhammad Yahya · F12
+
+**Asked:** /start, then build F12 with D5 A, Accept on the doctor's detail page, and requests shown on the calendar.
+**Done:**
+- Backend: `GET /appointments` now serves patients and doctors (rows carry both names and the patient ID); `GET /appointments/{id}` (owner patient or doctor; slot end time, reason, "Linked" latest screening and scan, hidden from a doctor before D11); `POST /appointments/{id}/confirm` (doctor), `/cancel` and `/reschedule` (patient) in `services/booking/status_service.py` with the appointment row locked; reschedule = cancel + book in one transaction (D5). `booking_service.py` split into reusable steps; `schemas/appointments.py` (row moved from `schemas/booking.py`); `slots.end_of`.
+- Frontend: `features/appointments/` (patient list moved here, detail page for both roles with LinkedCard and the "Cancel appointment?" dialog, ReschedulePage with useReschedule, doctor list with Requests / Upcoming / Past and Accept, week CalendarPage), `api/appointments.js`, `styles/appointments.css`; `booking/SlotPicker.jsx` shared by booking and reschedule; open-request count on the doctor's "Appointments" (sidebar and phone bar); the dashboard's "Calendar →" opens the calendar; "View appointment" after booking opens the new appointment.
+**Verified by Claude Code:** with temporary users; backend and frontend started for the check, then stopped.
+- API 57/57: booking; lists (own rows only for patient and doctor, admin and pending doctor 403, signed out 401); detail (fields, end time, other patient and other doctor 403, admin 403, unknown 404, 401; Linked hidden before D11 and shown after); confirm (patient, other doctor, admin 403, 401, unknown 404, PENDING → CONFIRMED, again 409); cancel (doctor, other patient 403, 401, PENDING and CONFIRMED → CANCELLED, again 409, confirm a cancelled one 409); reschedule (doctor, other patient 403, bad time 422, weekend 422, own clash 409, taken slot 409 with the old one left CONFIRMED, success: old CANCELLED, new PENDING with same doctor and reason, old slot free again, reschedule a cancelled one 409); past appointment: confirm, cancel and reschedule 409; confirm and cancel at the same moment end CANCELLED with no error state.
+- Playwright 36/36 and 8/8: book → "View appointment" → detail; doctor badge; Requests and Accept (toast, badge drops, "No pending requests" under the tabs); Upcoming; doctor detail; calendar from the dashboard (confirmed green, request sand with "11:30 · Requested"); Accept on the detail page; patient Reschedule (current slot struck out, lands on the new request, old one in Cancelled, badge back to 1); Cancel dialog and cancelled detail without buttons; reschedule URL of a cancelled appointment; empty requests and empty calendar; another patient's appointment refused; Linked links (scan opens the viewer); no sideways scroll at 390 px on the lists, detail and calendar (calendar scrolls in its card); no page errors. Compared with pat-Appointment, pat-Reschedule, doc-Requests, doc-RequestsEmpty, doc-Appointments, doc-Appointment, doc-Calendar, cmp-Dialogs1: match apart from SCREENS.md leave-outs (Type, Decline, Open case, doctor Cancel, Availability, AI result row) and the decisions above.
+- Temporary users, appointments, screening and scan rows deleted (no Storage objects were made); scripts deleted. No code file over 150 lines.
+**Decisions:** D5 A, Accept on DOC-07, requests on the calendar, F12 by Muhammad Yahya; plus the rules applied by Claude Code listed in docs/DECISIONS.md for the team to confirm.
+**Plan check:** all four F12 criteria ticked.
+**Git:** not committed.
+**Next:** user reviews and commits; then F13 (doctor: my patients).
 
 ### 2026-12-07 00:30 (PKT) · Muhammad Yahya · wrap-up F9 to F11
 

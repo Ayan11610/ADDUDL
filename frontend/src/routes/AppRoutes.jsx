@@ -20,13 +20,17 @@ import PasswordTab from '../features/profile/PasswordTab.jsx';
 import ScreeningDetailPage from '../features/screening/ScreeningDetailPage.jsx';
 import ScreeningHistoryPage from '../features/screening/ScreeningHistoryPage.jsx';
 import ScreeningPage from '../features/screening/ScreeningPage.jsx';
-import AppointmentsPage from '../features/booking/AppointmentsPage.jsx';
 import BookPage from '../features/booking/BookPage.jsx';
 import DoctorProfilePage from '../features/booking/DoctorProfilePage.jsx';
 import FindDoctorPage from '../features/booking/FindDoctorPage.jsx';
 import ScansPage from '../features/scans/ScansPage.jsx';
 import ScanViewerPage from '../features/scans/ScanViewerPage.jsx';
 import UploadPage from '../features/scans/UploadPage.jsx';
+import AppointmentDetailPage from '../features/appointments/AppointmentDetailPage.jsx';
+import AppointmentsPage from '../features/appointments/AppointmentsPage.jsx';
+import CalendarPage from '../features/appointments/CalendarPage.jsx';
+import DoctorAppointmentsPage from '../features/appointments/DoctorAppointmentsPage.jsx';
+import ReschedulePage from '../features/appointments/ReschedulePage.jsx';
 import ProfileTab from '../features/profile/ProfileTab.jsx';
 import SettingsPage from '../features/profile/SettingsPage.jsx';
 import ApplicationPage from '../features/verifications/ApplicationPage.jsx';
@@ -47,13 +51,16 @@ const settings = (
   </Route>
 );
 // Patient pages: the screening (F8, UC-05) with its history and read-only detail, find a doctor,
-// booking and the appointment list (F11, UC-06), the MRI upload, scan list and viewer (F9, F10, UC-07) and settings.
+// booking (F11), the appointment list, detail and reschedule (F12, UC-06), the MRI upload, scan list
+// and viewer (F9, F10, UC-07) and settings.
 const patientPages = (
   <>
     <Route path="appointments" element={<AppointmentsPage />} />
     <Route path="appointments/book" element={<FindDoctorPage />} />
     <Route path="appointments/book/:doctorId" element={<BookPage />} />
     <Route path="appointments/doctors/:doctorId" element={<DoctorProfilePage />} />
+    <Route path="appointments/:appointmentId" element={<AppointmentDetailPage area="patient" />} />
+    <Route path="appointments/:appointmentId/reschedule" element={<ReschedulePage />} />
     <Route path="scans" element={<ScansPage area="patient" />} />
     <Route path="scans/upload" element={<UploadPage area="patient" />} />
     <Route path="scans/:scanId" element={<ScanViewerPage area="patient" />} />
@@ -63,10 +70,13 @@ const patientPages = (
     {settings}
   </>
 );
-// Doctor pages: the MRI upload, scan list and viewer for their patients (F9, F10, UC-07, D11) and
-// settings.
+// Doctor pages: appointments with requests, the week calendar and the detail (F12, UC-06), the MRI
+// upload, scan list and viewer for their patients (F9, F10, UC-07, D11) and settings.
 const doctorPages = (
   <>
+    <Route path="appointments" element={<DoctorAppointmentsPage />} />
+    <Route path="appointments/calendar" element={<CalendarPage />} />
+    <Route path="appointments/:appointmentId" element={<AppointmentDetailPage area="doctor" />} />
     <Route path="scans" element={<ScansPage area="doctor" />} />
     <Route path="scans/upload" element={<UploadPage area="doctor" />} />
     <Route path="scans/:scanId" element={<ScanViewerPage area="doctor" />} />

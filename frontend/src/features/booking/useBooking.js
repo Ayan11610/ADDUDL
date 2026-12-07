@@ -3,7 +3,6 @@
 // taken meanwhile reloads the slots, so it shows struck out.
 import { useCallback, useEffect, useState } from 'react';
 import { bookAppointment, doctorProfile, doctorSlots } from '../../api/booking.js';
-import { parseDay } from './bookingLabels.js';
 
 const REFUSED = ['SLOT_TAKEN', 'PATIENT_CLASH', 'SLOT_NOT_OFFERED'];
 
@@ -60,13 +59,5 @@ export default function useBooking(doctorId) {
     }
   };
 
-  const slotsOf = (key) => days?.find((row) => row.date === key)?.slots ?? [];
-  return {
-    doctor, days, day, time, reason, alert, busy, booked, failed,
-    firstDay: days?.length ? parseDay(days[0].date) : null,
-    lastDay: days?.length ? parseDay(days[days.length - 1].date) : null,
-    isOpen: (key) => slotsOf(key).some((slot) => slot.free),
-    slots: slotsOf(day),
-    chooseDay, setTime, setReason, confirm,
-  };
+  return { doctor, days, day, time, reason, alert, busy, booked, failed, chooseDay, setTime, setReason, confirm };
 }
