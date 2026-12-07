@@ -240,8 +240,8 @@ UC-06, SFR-012, sequence 5.4.6, state machine 5.5. Boards: `pat-Appointments`, `
 
 ## F13 Doctor: my patients (module 2)
 Section 2.4. Boards: `doc-Patients`, `doc-PatientsEmpty`, `doc-Patient`. Depends on: D11.
-- [ ] My patients = patients with an appointment with this doctor (D11); search and paging; name, ID, age, last visit.
-- [ ] Patient profile: header, Screening, Scans and Visits tiles, Overview tab (recent activity, contact) and Scans tab with "Upload scan" (F9). Results, History, Reports and "Open case" wait for the 8th.
+- [x] My patients = patients with an appointment with this doctor (D11); search and paging; name, ID, age, last visit.
+- [x] Patient profile: header, Screening, Scans and Visits tiles, Overview tab (recent activity, contact) and Scans tab with "Upload scan" (F9). Results, History, Reports and "Open case" wait for the 8th.
 
 **Claude Code verifies:**
 - **API:** a doctor cannot open a patient who is not theirs (403).

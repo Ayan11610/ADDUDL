@@ -25,7 +25,7 @@ The team works one person at a time. This file is committed together with the co
 | F10 | 4 | MRI scan list and viewer | Done | 2026-12-06 Muhammad Yahya |
 | F11 | 2 | Find a doctor and booking | Done | 2026-12-06 Muhammad Yahya |
 | F12 | 2 | Appointments | Done | 2026-12-07 Muhammad Yahya |
-| F13 | 2 | Doctor: my patients | Not started | |
+| F13 | 2 | Doctor: my patients | Done | 2026-12-07 Muhammad Yahya |
 | F14 | Site | Public website | Not started | |
 | F15 | All | Global states, dialogs, toasts | Not started | |
 | F16 | All | Hardening, demo data, deployment dry run | Not started | |
@@ -40,6 +40,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - AD8 wording (D1, 6 Dec 2026): confirm permission and attribution for the official AD8 wording; neutral wording is seeded until then.
 - D17 (legal page text) before F14.
 - Doctor "Decline" for appointment requests (raised 7 Dec 2026 by Muhammad Yahya): left out for now; revisit after all Phase 1 features. It would be PENDING → CANCELLED by the doctor (no new state), but it reverses the 30 Nov "no decline" decision, so both developers decide.
+- Doctor's view of appointments a patient cancelled (raised 7 Dec 2026 by Muhammad Yahya): left out for now; revisit after all Phase 1 features. Today they just leave the doctor's lists and calendar. Catch: under D5 a reschedule also leaves a CANCELLED row and the ERD has no field to tell "cancelled" from "moved", so the two would mix.
 - Supabase password policy (decided 5 Dec 2026): **Ayan** runs `python -m app.scripts.apply_auth_emails` in `backend/` (needs `SUPABASE_ACCESS_TOKEN`, only in Ayan's `.env`) so the reset page enforces the stronger rules too.
 - Dataset open actions (`docs/DATASET.md`) are for the team and the supervisor; they do not block Phase 1.
 
@@ -60,6 +61,21 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-07 (PKT) · Muhammad Yahya · F13
+
+**Asked:** build F13 (doctor: my patients); commit F12 first.
+**Done:**
+- Backend: `services/patient_record_service.py` (my_patients with search by name or ID, 20 per page, last visit; patient_profile with tiles, recent and contact; 404 unknown, 403 not the doctor's patient by D11), `schemas/patients.py`, routes GET `/patients` and `/patients/{id}` (doctors only, `api/routes/patients.py`). GET `/scans` takes `patient_id` for the profile's Scans tab (403 if not the caller's patient).
+- Frontend: `features/patients/` (PatientsPage, PatientPage with Overview and Scans tabs, OverviewTab, PatientScansTab), `api/patients.js`; `ScansTable` split out of ScansPage and shared; `Pager` moved to `components/ui/`; ActivityList has a doctor variant ("Recent", "Screening", no "Done"); the upload page preselects `?patient=`; the doctor's appointment detail links the patient's name to the profile (D11).
+**Verified by Claude Code:** with temporary users and 20 database-only patients; a separate backend (port 8001) and a built frontend (port 5174) so the user's own servers on 8000 and 5173 were not touched; both stopped afterwards and the ports checked free.
+- API 39/39: list (only D11 patients, pending-only patient left out, 21 total, 20 per page, page 2, order, last visit = past confirmed only, search by name and ID, no match, page 0 422, another doctor's list); 401 signed out, 403 patient, admin, pending doctor; profile fields, tiles (risk, scans 1, visits 1 with an upcoming confirmed and a cancelled one not counted), recent order; 403 pending-only patient and another doctor's patient, 404 unknown; per-patient scans (own 200, other doctor 403, pending-only 403, patient asking for another patient 403); the doctor's full scan list unchanged.
+- Playwright 26/26: sidebar to Patients, 20 rows and pager, page 2, search, no results and Clear search, Open, header, tiles, only Overview and Scans tabs, Recent rows without Done or Open case, Contact without City, Scans tab (no tiles, Upload scan primary), Upload scan preselects the patient, appointment "With" opens the profile, not-my-patient and unknown messages, "No patients yet" without the search box, phone 390 px without sideways scroll, a patient on a doctor URL gets ERR-02, no page errors. Compared with doc-Patients, doc-PatientsEmpty, doc-Patient, doc-Scans: match apart from SCREENS.md leave-outs (Last result, Stage, Latest result, History, Reports, Open case, City, Type, Analyse) and the decisions above.
+- Temporary users, rows and scripts deleted; no Storage objects made.
+**Decisions:** Last visit, Visits tile, Recent contents, F13 by Muhammad Yahya; rules applied by Claude Code listed in docs/DECISIONS.md for the team to confirm.
+**Plan check:** both F13 criteria ticked.
+**Git:** committed: Add doctor patients list and profile (not pushed).
+**Next:** push F12 and F13 when agreed; then F14 (public website, needs D9 and D17).
+
 ### 2026-12-07 (PKT) · Muhammad Yahya · F12
 
 **Asked:** /start, then build F12 with D5 A, Accept on the doctor's detail page, and requests shown on the calendar.
@@ -72,8 +88,8 @@ Copy this block for each new entry, newest first.
 - Temporary users, appointments, screening and scan rows deleted (no Storage objects were made); scripts deleted. No code file over 150 lines.
 **Decisions:** D5 A, Accept on DOC-07, requests on the calendar, F12 by Muhammad Yahya; plus the rules applied by Claude Code listed in docs/DECISIONS.md for the team to confirm.
 **Plan check:** all four F12 criteria ticked.
-**Git:** not committed.
-**Next:** user reviews and commits; then F13 (doctor: my patients).
+**Git:** committed `18780ee`: Add appointment detail, reschedule and doctor side (not pushed).
+**Next:** F13 (doctor: my patients).
 
 ### 2026-12-07 00:30 (PKT) · Muhammad Yahya · wrap-up F9 to F11
 

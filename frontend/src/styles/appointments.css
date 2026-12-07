@@ -1,12 +1,15 @@
-/* Appointments (pat-Appointment, doc-Appointment, doc-Calendar): links in list cells and the Linked
-   card, and the week calendar (.wk) with its entries (.wk-ev; requests .rq in the "Requested" sand). */
+/* Appointments (pat-Appointment, doc-Appointment, doc-Calendar): links in list cells, label/value
+   rows and the Linked card, and the week calendar (.wk) with its entries (.wk-ev; requests .rq in
+   the "Requested" sand). */
 td > a:not(.btn),
+.kv a,
 a.li {
   color: inherit;
   text-decoration: none;
 }
 
-td > a:not(.btn):hover {
+td > a:not(.btn):hover,
+.kv a:hover {
   text-decoration: underline;
 }
 

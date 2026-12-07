@@ -37,8 +37,14 @@ def _out(scan: MRIScan, patient_name: str) -> ScanOut:
     )
 
 
-def list_scans(db: Session, user: AppUser) -> list[ScanOut]:
-    rows = db.execute(_rows(db, user).order_by(MRIScan.uploaded_at.desc(), MRIScan.scan_id.desc())).all()
+def list_scans(db: Session, user: AppUser, patient_id: str | None = None) -> list[ScanOut]:
+    """patient_id: one patient's scans, for the Scans tab of the doctor's patient profile (DOC-19)."""
+    statement = _rows(db, user)
+    if patient_id:
+        if db.execute(_visible_patients(db, user).where(Patient.patient_id == patient_id)).first() is None:
+            raise ApiError(403, "NOT_YOUR_PATIENT", "You can only open your own patients.")
+        statement = statement.where(MRIScan.patient_id == patient_id)
+    rows = db.execute(statement.order_by(MRIScan.uploaded_at.desc(), MRIScan.scan_id.desc())).all()
     return [_out(scan, name) for scan, name in rows]
 
 

@@ -1,5 +1,5 @@
-// Paging under the users table, 20 per page (decided 5 Dec 2026; no board): "Showing 1–20 of 57"
-// with quiet Previous and Next buttons. Hidden when everything fits on one page.
+// Paging under the 20-per-page tables of users (decided 5 Dec 2026) and the doctor's patients (no
+// board): "Showing 1–20 of 57" with quiet Previous and Next buttons. Hidden when all fits on one page.
 export default function Pager({ page, pageSize, total, onPage }) {
   if (total <= pageSize) return null;
   const first = (page - 1) * pageSize + 1;

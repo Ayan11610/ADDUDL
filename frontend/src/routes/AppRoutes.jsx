@@ -31,6 +31,10 @@ import AppointmentsPage from '../features/appointments/AppointmentsPage.jsx';
 import CalendarPage from '../features/appointments/CalendarPage.jsx';
 import DoctorAppointmentsPage from '../features/appointments/DoctorAppointmentsPage.jsx';
 import ReschedulePage from '../features/appointments/ReschedulePage.jsx';
+import OverviewTab from '../features/patients/OverviewTab.jsx';
+import PatientPage from '../features/patients/PatientPage.jsx';
+import PatientScansTab from '../features/patients/PatientScansTab.jsx';
+import PatientsPage from '../features/patients/PatientsPage.jsx';
 import ProfileTab from '../features/profile/ProfileTab.jsx';
 import SettingsPage from '../features/profile/SettingsPage.jsx';
 import ApplicationPage from '../features/verifications/ApplicationPage.jsx';
@@ -70,13 +74,19 @@ const patientPages = (
     {settings}
   </>
 );
-// Doctor pages: appointments with requests, the week calendar and the detail (F12, UC-06), the MRI
-// upload, scan list and viewer for their patients (F9, F10, UC-07, D11) and settings.
+// Doctor pages: appointments with requests, the week calendar and the detail (F12, UC-06), their
+// patients with the profile's Overview and Scans tabs (F13, D11), the MRI upload, scan list and
+// viewer for their patients (F9, F10, UC-07) and settings.
 const doctorPages = (
   <>
     <Route path="appointments" element={<DoctorAppointmentsPage />} />
     <Route path="appointments/calendar" element={<CalendarPage />} />
     <Route path="appointments/:appointmentId" element={<AppointmentDetailPage area="doctor" />} />
+    <Route path="patients" element={<PatientsPage />} />
+    <Route path="patients/:patientId" element={<PatientPage />}>
+      <Route index element={<OverviewTab />} />
+      <Route path="scans" element={<PatientScansTab />} />
+    </Route>
     <Route path="scans" element={<ScansPage area="doctor" />} />
     <Route path="scans/upload" element={<UploadPage area="doctor" />} />
     <Route path="scans/:scanId" element={<ScanViewerPage area="doctor" />} />

@@ -41,8 +41,12 @@ async def upload(
 
 
 @router.get("", response_model=list[ScanOut])
-def list_scans(user: AppUser = Depends(require_role("PATIENT", "DOCTOR")), db: Session = Depends(get_db)):
-    return scan_read_service.list_scans(db, user)
+def list_scans(
+    patient_id: str | None = None,
+    user: AppUser = Depends(require_role("PATIENT", "DOCTOR")),
+    db: Session = Depends(get_db),
+):
+    return scan_read_service.list_scans(db, user, patient_id)
 
 
 @router.get("/{scan_id}", response_model=ScanOut)

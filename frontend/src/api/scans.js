@@ -10,7 +10,8 @@ export const uploadGate = (patientId) => apiFetch(`/scans/upload-gate${query(pat
 
 export const uploadPatients = () => apiFetch('/scans/upload-patients');
 
-export const listScans = () => apiFetch('/scans');
+// patientId: one patient's scans (the doctor's patient profile, DOC-19).
+export const listScans = (patientId) => apiFetch(`/scans${query(patientId)}`);
 
 export const scanDetail = (scanId) => apiFetch(`/scans/${encodeURIComponent(scanId)}`);
 

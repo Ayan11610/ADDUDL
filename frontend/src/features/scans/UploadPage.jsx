@@ -3,7 +3,7 @@
 // of their patients (D11). Formats and limit from D2; "Run analysis" (8th) and the DICOM/NIfTI text
 // are left out.
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { uploadGate, uploadPatients } from '../../api/scans.js';
 import Alert from '../../components/ui/Alert.jsx';
 import CenterState from '../../components/ui/CenterState.jsx';
@@ -19,6 +19,7 @@ const FAILED = 'Could not reach ADDS. Try again.';
 
 export default function UploadPage({ area }) {
   const doctor = area === 'doctor';
+  const asked = useSearchParams()[0].get('patient');
   const [patients, setPatients] = useState(doctor ? null : []);
   const [patientId, setPatientId] = useState('');
   const [gate, setGate] = useState(null);
@@ -31,10 +32,12 @@ export default function UploadPage({ area }) {
     uploadPatients()
       .then((list) => {
         setPatients(list);
-        if (list.length) setPatientId(list[0].patient_id);
+        // "Upload scan" on a patient's profile (DOC-12) opens with that patient chosen.
+        const chosen = list.find((patient) => patient.patient_id === asked) ?? list[0];
+        if (chosen) setPatientId(chosen.patient_id);
       })
       .catch(() => setFailed(true));
-  }, [doctor]);
+  }, [doctor, asked]);
 
   useEffect(() => {
     if (doctor && !patientId) return;

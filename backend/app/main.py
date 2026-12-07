@@ -2,7 +2,19 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import appointments, auth, dashboard, doctors, health, me, scans, screening, users, verifications
+from app.api.routes import (
+    appointments,
+    auth,
+    dashboard,
+    doctors,
+    health,
+    me,
+    patients,
+    scans,
+    screening,
+    users,
+    verifications,
+)
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 
@@ -26,3 +38,4 @@ app.include_router(screening.router)
 app.include_router(scans.router)
 app.include_router(doctors.router)
 app.include_router(appointments.router)
+app.include_router(patients.router)

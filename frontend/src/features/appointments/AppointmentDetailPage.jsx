@@ -14,6 +14,13 @@ import { weekdayDate } from '../booking/bookingLabels.js';
 import { failureText, longDate, statusOf } from './appointmentLabels.js';
 import LinkedCard from './LinkedCard.jsx';
 
+// The doctor's "With": the patient opens their profile (F13) once they are the doctor's (D11), which
+// is when the backend sends the Linked card.
+function PatientName({ appointment }) {
+  const text = `${appointment.patient_name} · ${appointment.patient_id}`;
+  return appointment.linked ? <Link to={`/doctor/patients/${appointment.patient_id}`}>{text}</Link> : text;
+}
+
 export default function AppointmentDetailPage({ area }) {
   const { appointmentId } = useParams();
   const showToast = useToast();
@@ -75,7 +82,7 @@ export default function AppointmentDetailPage({ area }) {
           <div className="sh">Details</div>
           <div className="kv">
             <span>With</span>
-            <div>{patient ? appointment.doctor_name : `${appointment.patient_name} · ${appointment.patient_id}`}</div>
+            <div>{patient ? appointment.doctor_name : <PatientName appointment={appointment} />}</div>
             <span>Date</span><div>{longDate(appointment.appointment_date)}</div>
             <span>Time</span><div>{appointment.time_slot} – {appointment.end_time}</div>
             <span>Status</span><div><span className={`s ${status.tone}`}><i />{status.label}</span></div>

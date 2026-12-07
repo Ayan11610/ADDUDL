@@ -7,7 +7,7 @@ import Icon from '../../components/ui/Icon.jsx';
 import ChangeDialogs from './ChangeDialogs.jsx';
 import FilterMenu from '../../components/ui/FilterMenu.jsx';
 import NoUsers from './NoUsers.jsx';
-import Pager from './Pager.jsx';
+import Pager from '../../components/ui/Pager.jsx';
 import UsersTable from './UsersTable.jsx';
 import useStatusChange from './useStatusChange.js';
 import useUsers from './useUsers.js';

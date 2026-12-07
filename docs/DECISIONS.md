@@ -16,6 +16,14 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### F13 Doctor: my patients, 7 Dec 2026 (decided by Muhammad Yahya)
+
+- **F13 is built by Muhammad Yahya** (D14 gave it to Ayan).
+- **Last visit** (DOC-10) is the date of the latest `CONFIRMED` appointment with this doctor that has already happened; "—" if none yet.
+- **Visits tile** (DOC-12) counts the `CONFIRMED` appointments with this doctor whose date has passed. The doctor never sees the patient's appointments with other doctors.
+- **Recent** (DOC-12 Overview) lists the latest 5 of: screenings (with the risk level chip), MRI uploads ("MRI uploaded") and those past visits ("Consultation").
+- **Applied by Claude Code with these answers (to confirm):** search matches the name or the patient ID; 20 per page with the users page's Previous / Next pager; the list is ordered by last visit, newest first; the search box is hidden on "No patients yet" (as on the board) and "No patients match your search" has "Clear search"; with "Latest result" (8th) gone, the Screening tile is the dark "hero" tile and shows the risk level, not the score (as decided for F8); the tiles show on Overview only, as the boards draw them; "Upload scan" opens the upload page with this patient already chosen; on the doctor's appointment detail, the patient's name opens their profile once they are the doctor's patient (D11); `GET /scans?patient_id=` gives one patient's scans and refuses (403) a patient who is not the doctor's.
+
 ### D5 and F12 Appointments, 7 Dec 2026 (decided by Muhammad Yahya)
 
 - **F12 is built by Muhammad Yahya** (D14 gave it to Ayan; the rest of D14 is unchanged).
