@@ -4,15 +4,15 @@
 import { Link } from 'react-router-dom';
 import { doctorDashboard } from '../../api/dashboard.js';
 import Icon from '../../components/ui/Icon.jsx';
-import LoadState from './LoadState.jsx';
+import PageState from '../../components/ui/PageState.jsx';
 import StatTile from './StatTile.jsx';
 import UpcomingList from './UpcomingList.jsx';
 import useDashboard from './useDashboard.js';
 
 export default function DoctorDashboard() {
-  const { data, failed } = useDashboard(doctorDashboard);
+  const { data, error, reload } = useDashboard(doctorDashboard);
 
-  if (!data) return <LoadState failed={failed} />;
+  if (error || !data) return <PageState error={error} onRetry={reload} skeleton="dashboard" tiles={2} />;
   return (
     <>
       <div className="hd">

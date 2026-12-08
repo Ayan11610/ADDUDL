@@ -7,10 +7,10 @@ import ListState from './ListState.jsx';
 import useApplications from './useApplications.js';
 
 export default function PendingTab() {
-  const { applications, failed } = useApplications('PENDING');
+  const { data: applications, error, reload } = useApplications('PENDING');
 
-  if (!applications?.length) {
-    return <ListState applications={applications} failed={failed} emptyText="All caught up" />;
+  if (error || !applications?.length) {
+    return <ListState applications={applications} error={error} onRetry={reload} emptyText="All caught up" />;
   }
   return (
     <section className="sec tscroll">

@@ -1,0 +1,115 @@
+/* Global states (F15): skeletons (load-Dashboard, load-Table, load-Detail) and the top-bar loader
+   (load-TopBar). The error pages, offline banner and dialogs reuse the rules in feedback.css. */
+.sk {
+  flex: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--line-soft), #F6F6F3, var(--line-soft));
+  background-size: 200% 100%;
+  animation: sk-shine 1.4s ease-in-out infinite;
+}
+
+/* The skeleton's parts sit in the content column like the page they stand for. */
+.sk-page {
+  display: contents;
+}
+
+.pn {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.pb {
+  padding: 18px;
+}
+
+.sk-rows .li:hover {
+  background: none;
+}
+
+.sk-end {
+  width: 120px;
+}
+
+.sk-gap {
+  height: 10px;
+}
+
+.sk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sk-tall {
+  height: 420px;
+}
+
+.sk-media {
+  height: 620px;
+  border-radius: var(--radius-card);
+}
+
+@keyframes sk-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Top-bar loader: track and progress across the top of the window, shown after a short wait. */
+.tl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: 3px;
+  background: var(--line);
+  animation: tl-show 0s 0.2s both;
+}
+
+.tl i {
+  display: block;
+  height: 100%;
+  background: var(--forest);
+  animation: tl-grow 8s cubic-bezier(0.1, 0.7, 0.2, 1) 0.2s both;
+}
+
+@keyframes tl-show {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes tl-grow {
+  from {
+    width: 10%;
+  }
+  to {
+    width: 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk,
+  .tl i {
+    animation: none;
+  }
+
+  .tl i {
+    width: 60%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sk-media {
+    height: 320px;
+  }
+}

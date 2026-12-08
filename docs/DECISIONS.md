@@ -16,6 +16,26 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### F15 Global states, 8 Dec 2026 (decided by Muhammad Yahya)
+
+- **F15 is built by Muhammad Yahya.**
+- **Unsaved changes (cmp-Dialogs2):** the router changes from `BrowserRouter` to a data router (`createBrowserRouter`, same routes, no new package) so in-app navigation can be stopped. "Unsaved changes / Leave without saving?" with Stay and Leave shows on profile edit, password change, registration, booking, reschedule, a screening in progress and an upload with a file chosen. Closing or reloading the tab shows the browser's own prompt.
+- **Offline banner (err-Offline):** the board's look with the text "You're offline. Reconnect to save changes." (ADDS keeps nothing offline, so "Changes will sync" would not be true).
+- **500 and 503:** when a page's data fails to load with a server error, ERR-04 "Something went wrong" replaces the page, with Try again. Any 503 from the server shows ERR-05 "Under maintenance" with Refresh. A failed save keeps the red alert inside its form.
+- **Unsupported browser (ERR-13):** shown from `index.html` when the browser is too old to run the app; "Update browser" opens browsehappy.com.
+- **Applied by Claude Code with these answers (to confirm):**
+  - A network failure and a 15-second timeout both show "Request timed out" with Try again (ERR-09); every backend request now stops after 15 s (`REQUEST_TIMEOUT_MS`).
+  - "Record not found" (ERR-12) replaces the old "does not exist" alerts on detail pages, with a button back to their list ("Back to scans", "Back to appointments", "Back to history", "Back to doctors", "Back to patients", "Back to users", "Back to verifications"). A refusal (403, 409) still shows its own message.
+  - Any unknown address shows the 404 page, also inside a role's area (after the sign-in check); "Go home" opens the user's dashboard, or the start page when signed out.
+  - ERR-03 (401 page) is not shown: signed-out users go straight to login (decided 5 Dec 2026). `load-App` is not used: the branded loader decided on 5 Dec 2026 stays.
+  - Skeletons: dashboards use load-Dashboard with as many tiles as the dashboard has; lists use load-Table; detail pages and the calendar use load-Detail; a tab inside a page (users, verifications, a patient's scans) shows only the skeleton rows. A search keeps its results on screen while the next ones load, so the search box never disappears.
+  - The top-bar loader runs across the top of the window while any backend request is in flight, after 0.2 s so quick answers do not flash it.
+  - "2 fields need attention" (ERR-14) is shown on the profile and password forms. The registration steps keep their own auth-board errors.
+  - "Upload failed" (NTF-23) shows when the connection drops or the server fails during an upload, and the drop zone returns. Rejected files keep PAT-18 and PAT-19.
+  - The "Session expires in 2 min" toast (NTF-24) is not built: the ERR-19 session dialog already gives that warning.
+  - Leaving does not ask after a save, on logout or when the session ends. The profile form's Cancel button discards the edit without asking.
+  - Backend: an unexpected error now answers 500 `{"detail": "Something went wrong.", "code": "SERVER_ERROR"}` with the CORS header, so the browser can show ERR-04 (before, the browser saw a network failure).
+
 ### F13 Doctor: my patients, 7 Dec 2026 (decided by Muhammad Yahya)
 
 - **F13 is built by Muhammad Yahya** (D14 gave it to Ayan).

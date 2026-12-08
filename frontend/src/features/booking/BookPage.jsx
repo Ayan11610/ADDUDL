@@ -1,11 +1,14 @@
 // Book appointment (pat-Book PAT-34; UC-06, sequence 5.4.6: bookAppointment → book →
 // checkAvailability): pick a day and a free time from the fixed clinic hours (D4), give a reason
 // and confirm. A slot taken meanwhile shows PAT-35; success shows PAT-36 without "Add to calendar".
+// Leaving with a time chosen or a reason typed asks first (cmp-Dialogs2, decided 8 Dec 2026).
 import { Link, useParams } from 'react-router-dom';
 import Alert from '../../components/ui/Alert.jsx';
 import CenterState from '../../components/ui/CenterState.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import Field from '../../components/ui/Field.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import UnsavedChanges from '../../components/ui/UnsavedChanges.jsx';
 import { weekdayDate } from './bookingLabels.js';
 import SlotPicker from './SlotPicker.jsx';
 import useBooking from './useBooking.js';
@@ -14,7 +17,6 @@ export default function BookPage() {
   const { doctorId } = useParams();
   const booking = useBooking(doctorId);
 
-  if (booking.failed) return <Alert tone="er" icon="alert">{booking.failed}</Alert>;
   if (booking.booked) {
     const { appointment_id: id, appointment_date: date, time_slot: time, doctor_name: name } = booking.booked;
     return (
@@ -23,7 +25,10 @@ export default function BookPage() {
       </CenterState>
     );
   }
-  if (!booking.doctor || !booking.days) return null;
+  if (booking.error || !booking.doctor || !booking.days) {
+    const back = { to: '/patient/appointments/book', label: 'Back to doctors' };
+    return <PageState error={booking.error} onRetry={booking.retry} skeleton="detail" back={back} />;
+  }
 
   const header = (
     <div className="hd">
@@ -41,6 +46,7 @@ export default function BookPage() {
   return (
     <>
       {header}
+      <UnsavedChanges when={Boolean(booking.time || booking.reason.trim())} />
       {booking.alert && <Alert tone="er" icon="alert">{booking.alert}</Alert>}
       <SlotPicker days={booking.days} day={booking.day} onDay={booking.chooseDay} time={booking.time} onTime={booking.setTime}>
         <section className="sec">

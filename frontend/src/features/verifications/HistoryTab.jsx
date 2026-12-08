@@ -10,11 +10,11 @@ const DECISIONS = {
 };
 
 export default function HistoryTab({ status }) {
-  const { applications, failed } = useApplications(status);
+  const { data: applications, error, reload } = useApplications(status);
   const decision = DECISIONS[status];
 
-  if (!applications?.length) {
-    return <ListState applications={applications} failed={failed} emptyText={decision.empty} />;
+  if (error || !applications?.length) {
+    return <ListState applications={applications} error={error} onRetry={reload} emptyText={decision.empty} />;
   }
   return (
     <section className="sec tscroll">

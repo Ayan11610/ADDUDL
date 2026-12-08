@@ -1,6 +1,6 @@
 // Route table. The public site (F14) takes over "/" later; until then it opens the login page.
-// Inside each role's area, pages of features not built yet render an empty frame.
-import { Navigate, Route, Routes } from 'react-router-dom';
+// Any address the app does not have shows ERR-01, inside a role's area too (after its sign-in check).
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import AppShell from '../components/layout/AppShell.jsx';
 import AdminLoginPage from '../features/auth/AdminLoginPage.jsx';
 import EmailVerifiedPage from '../features/auth/EmailVerifiedPage.jsx';
@@ -14,6 +14,7 @@ import ResetPasswordPage from '../features/auth/ResetPasswordPage.jsx';
 import ResetSentPage from '../features/auth/ResetSentPage.jsx';
 import VerifyEmailPage from '../features/auth/VerifyEmailPage.jsx';
 import AdminDashboard from '../features/dashboard/AdminDashboard.jsx';
+import NotFoundPage from '../features/errors/NotFoundPage.jsx';
 import DoctorDashboard from '../features/dashboard/DoctorDashboard.jsx';
 import PatientDashboard from '../features/dashboard/PatientDashboard.jsx';
 import PasswordTab from '../features/profile/PasswordTab.jsx';
@@ -141,15 +142,18 @@ export default function AppRoutes() {
           path={path}
           element={(
             <RequireAuth role={role}>
-              <AppShell />
+              <Outlet />
             </RequireAuth>
           )}
         >
-          <Route index element={home} />
-          {pages}
-          <Route path="*" element={null} />
+          <Route element={<AppShell />}>
+            <Route index element={home} />
+            {pages}
+          </Route>
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       ))}
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

@@ -1,14 +1,16 @@
 // ProfileEditForm (pat-ProfileEdit PAT-52, doc-ProfileEdit DOC-33; UC-03 updateProfile). Email is
 // shown read-only and the PMDC number as a locked field (the backend refuses changes to it too);
-// errors follow the ERR-14 pattern;
-// a save shows the "Changes saved" toast (decided 5 Dec 2026).
+// errors follow the ERR-14 pattern with the "fields need attention" summary; a save shows the
+// "Changes saved" toast (decided 5 Dec 2026). Leaving with edits asks first (decided 8 Dec 2026).
 import { useState } from 'react';
 import { updateMe } from '../../api/me.js';
 import useAuth from '../../auth/useAuth.js';
 import Alert from '../../components/ui/Alert.jsx';
 import Field from '../../components/ui/Field.jsx';
+import FieldsAlert from '../../components/ui/FieldsAlert.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import PhoneInput from '../../components/ui/PhoneInput.jsx';
+import UnsavedChanges from '../../components/ui/UnsavedChanges.jsx';
 import useForm from '../../hooks/useForm.js';
 import useToast from '../../hooks/useToast.js';
 import { GENDERS, SPECIALIZATIONS, validateProfile } from '../../lib/validators.js';
@@ -46,7 +48,9 @@ export default function ProfileEditForm({ user, onDone }) {
 
   return (
     <form className="sec profile-form" noValidate onSubmit={submit}>
+      <UnsavedChanges when={form.dirty && !busy} />
       {failure && <Alert tone="er" icon="alert">{failure}</Alert>}
+      <FieldsAlert errors={errors} />
       <div className="fg">
         <Field id="full_name" label="Full name" error={errors.full_name}>
           <input {...bind('full_name')} autoComplete="name" />

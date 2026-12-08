@@ -1,13 +1,13 @@
 // The patient's appointments (pat-Appointments PAT-30, pat-AppointmentsEmpty PAT-31): Upcoming, Past
 // and Cancelled tabs. "Requested" is PENDING; "Past" comes from the date (no "Completed" state, 5.5).
 // "Type" is not in the ERD and is left out. The date opens the appointment (PAT-37).
-import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { listAppointments } from '../../api/appointments.js';
-import Alert from '../../components/ui/Alert.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import NameCell from '../../components/ui/NameCell.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import { formatDate } from '../../lib/format.js';
 import { statusOf } from './appointmentLabels.js';
 
@@ -18,32 +18,27 @@ const TABS = [
 ];
 
 export default function AppointmentsPage() {
-  const [rows, setRows] = useState(null);
-  const [failed, setFailed] = useState(false);
+  const { data: rows, error, reload } = usePageData(listAppointments, []);
   const [params] = useSearchParams();
   const tab = TABS.find((item) => item.key === params.get('tab')) ?? TABS[0];
 
-  useEffect(() => {
-    listAppointments().then(setRows).catch(() => setFailed(true));
-  }, []);
-
+  if (error || !rows) return <PageState error={error} onRetry={reload} />;
   const book = <Link className="btn bp" to="/patient/appointments/book"><Icon name="plus" />Book appointment</Link>;
-  const shown = rows ? rows.filter(tab.pick) : [];
+  const shown = rows.filter(tab.pick);
   if (tab.newestFirst) shown.reverse();
 
   return (
     <>
       <div className="hd">
         <h1 className="t">Appointments</h1>
-        {rows?.length > 0 && <div className="row">{book}</div>}
+        {rows.length > 0 && <div className="row">{book}</div>}
       </div>
-      {failed && <Alert tone="er" icon="alert">Could not reach ADDS. Try again.</Alert>}
-      {rows?.length === 0 && (
+      {rows.length === 0 && (
         <EmptyState icon="calendar" title="No appointments">
           <Link className="btn bp" to="/patient/appointments/book">Book appointment</Link>
         </EmptyState>
       )}
-      {rows?.length > 0 && (
+      {rows.length > 0 && (
         <>
           <nav className="tabs">
             {TABS.map((item) => (

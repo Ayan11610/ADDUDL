@@ -27,7 +27,7 @@ The team works one person at a time. This file is committed together with the co
 | F12 | 2 | Appointments | Done | 2026-12-07 Muhammad Yahya |
 | F13 | 2 | Doctor: my patients | Done | 2026-12-07 Muhammad Yahya |
 | F14 | Site | Public website | Not started | |
-| F15 | All | Global states, dialogs, toasts | Not started | |
+| F15 | All | Global states, dialogs, toasts | Done | 2026-12-08 Muhammad Yahya |
 | F16 | All | Hardening, demo data, deployment dry run | Not started | |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
@@ -61,6 +61,49 @@ Copy this block for each new entry, newest first.
 **Next:** the very next step, so a new session can start from it.
 -->
 
+### 2026-12-08 (PKT) · Muhammad Yahya · F15
+
+**Asked:** build F15 (global states) before F14. Decided: data router with the unsaved-changes dialog on every form; offline text "You're offline. Reconnect to save changes."; ERR-04 on a page load's server error and ERR-05 on any 503; "Update browser" to browsehappy.com.
+**Done:**
+- Frontend:
+  - **Error pages:** `components/ui/ErrorPage.jsx` (shared layout); `features/errors/NotFoundPage.jsx` (404, top level and inside each area); `ServerErrorGate.jsx` (500/503); AccessDeniedPage now uses ErrorPage.
+  - **Page loading:** `components/ui/PageState.jsx` (skeleton, ERR-09, ERR-12, refusal message) and `Skeleton.jsx`; `hooks/usePageData.js` now loads about 20 pages, dashboards and tabs (LoadState removed).
+  - **Shell:** `components/layout/OfflineBanner.jsx` and `TopLoader.jsx` in the app frame.
+  - **Forms:** `components/ui/UnsavedChanges.jsx` with `lib/leaving.js` on profile, password, registration, booking, reschedule, screening and upload; `FieldsAlert.jsx` on profile and password; "Upload failed" toast in `useUpload`.
+  - **App setup:** `App.jsx` uses `createBrowserRouter`; `api/client.js` has the 15 s timeout, the request events (`lib/serverEvents.js`) and 503 handling; `styles/states.css`; `wifi` icon; ERR-13 check and markup in `index.html`, with `main.jsx` not starting the app there.
+- Backend: `core/errors.py` catches unexpected errors as a 500 in the API's error shape, and `main.py` registers it before CORS so the browser can read it.
+
+**Verified by Claude Code:** temporary patient, doctor and admin; my own backend on port 8001 and a built frontend on port 5174, so your servers on 8000 and 5173 were not touched. Both were stopped afterwards and the ports checked free.
+- **Backend 5/5:** a crash answers 500 with the JSON shape and the CORS header; 409 and unknown routes are unchanged.
+- **API 10/10:** 404 with its code and message for an unknown scan, appointment, screening, doctor, patient, user and application; 401 signed out; 403 for the wrong role.
+- **Playwright 32/32, states:**
+  - 404 (signed out, signed in, `/patient/nope` without the shell, Go home) and 403.
+  - Record not found on four detail pages, each with a working Back button.
+  - Skeletons for a table, a detail page and a dashboard, plus the top loader, all against slowed responses.
+  - A network failure shows "Request timed out" and Try again recovers; a hanging request shows it after 15 s.
+  - The offline banner appears and goes away again.
+  - A 500 on a list shows ERR-04 and Try again recovers; a 503 shows ERR-05 and Refresh recovers.
+  - A failed save keeps its alert inside the form.
+  - At phone width: the 404 page, record not found and the offline banner fit with no sideways scroll.
+  - An old browser gets ERR-13 with the browsehappy link.
+- **Playwright 39/39, forms and regressions:**
+  - The unsaved-changes dialog on profile edit (Stay, Leave, browser Back), password, booking, reschedule, screening, upload and registration.
+  - No dialog after a save, a booking, a reschedule, a successful registration or a logout; the browser's own prompt when closing a tab with edits.
+  - "2 fields need attention", then "1 field needs attention", then none.
+  - The "Upload failed" toast and the drop zone coming back.
+  - The dialog at phone width.
+  - Doctor: dashboard, Accept, patient search keeps focus, profile, calendar, scans, unknown patient.
+  - Admin: dashboard, user search keeps focus, verifications, unknown user and application.
+  - No page errors.
+- **Boards:** compared with err-404, err-403, err-500, err-503, err-Browser, err-NotFound, err-Timeout, err-Offline, load-Table, load-Detail, load-Dashboard, load-TopBar, err-FormValidation, cmp-Dialogs2 and ntf-Toasts. They match apart from the decided offline text and the leave-outs in docs/DECISIONS.md. The browser page's title spacing was fixed after the first comparison.
+- **Not re-checked this round:** cmp-Menus, cmp-ListControls and cmp-Badges (built and compared in F5 to F12).
+- **Cleanup:** temporary users, rows and scripts deleted; no Storage objects were made.
+
+**Decisions:** recorded in docs/DECISIONS.md ("F15 Global states, 8 Dec 2026"), with the rules applied by Claude Code to confirm.
+**Plan check:** all three F15 criteria ticked.
+**Git:** not committed. F12 and F13 are committed but not pushed.
+**Next:** the user reviews and commits F15; push when agreed; then F14 (public website; needs D9 and D17).
+
 ### 2026-12-07 (PKT) · Muhammad Yahya · F13
 
 **Asked:** build F13 (doctor: my patients); commit F12 first.
@@ -73,7 +116,7 @@ Copy this block for each new entry, newest first.
 - Temporary users, rows and scripts deleted; no Storage objects made.
 **Decisions:** Last visit, Visits tile, Recent contents, F13 by Muhammad Yahya; rules applied by Claude Code listed in docs/DECISIONS.md for the team to confirm.
 **Plan check:** both F13 criteria ticked.
-**Git:** committed: Add doctor patients list and profile (not pushed).
+**Git:** committed `d604ba8`: Add doctor patients list and profile (not pushed).
 **Next:** push F12 and F13 when agreed; then F14 (public website, needs D9 and D17).
 
 ### 2026-12-07 (PKT) · Muhammad Yahya · F12

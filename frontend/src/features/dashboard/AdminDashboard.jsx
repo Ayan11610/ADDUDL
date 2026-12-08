@@ -2,7 +2,7 @@
 // ones this week), Doctors (approved) and Pending verifications tiles, Scans per month and the
 // Pending verifications list. "Scans analysed" is 8th-semester and left out.
 import { adminDashboard } from '../../api/dashboard.js';
-import LoadState from './LoadState.jsx';
+import PageState from '../../components/ui/PageState.jsx';
 import PendingList from './PendingList.jsx';
 import ScansChart from './ScansChart.jsx';
 import StatTile from './StatTile.jsx';
@@ -11,9 +11,9 @@ import useDashboard from './useDashboard.js';
 const count = (value) => value.toLocaleString('en-US');
 
 export default function AdminDashboard() {
-  const { data, failed } = useDashboard(adminDashboard);
+  const { data, error, reload } = useDashboard(adminDashboard);
 
-  if (!data) return <LoadState failed={failed} />;
+  if (error || !data) return <PageState error={error} onRetry={reload} skeleton="dashboard" tiles={3} />;
   return (
     <>
       <div className="hd">

@@ -1,8 +1,9 @@
 // The screening wizard's state (UC-05, sequence 5.4.5): one question per screen with Back and Next,
 // a review before submit, then evaluation. Answers stay in the browser until submit. A Yes in the
 // safety check submits at once; the backend then needs only the About you answers.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { getQuestionnaire, submitScreening } from '../../api/screening.js';
+import usePageData from '../../hooks/usePageData.js';
 
 const EMPTY_RECALL = ['', '', ''];
 
@@ -20,18 +21,13 @@ export function problemOf(question, answer) {
 const unansweredText = (count) => `${count} question${count === 1 ? '' : 's'} unanswered`;
 
 export default function useScreening() {
-  const [questionnaire, setQuestionnaire] = useState(null);
-  const [loadFailed, setLoadFailed] = useState(false);
+  const { data: questionnaire, error: loadError, reload: reloadQuestionnaire } = usePageData(getQuestionnaire, []);
   const [phase, setPhase] = useState('intro');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [alert, setAlert] = useState(null);
   const [fromReview, setFromReview] = useState(false);
   const [result, setResult] = useState(null);
-
-  useEffect(() => {
-    getQuestionnaire().then(setQuestionnaire).catch(() => setLoadFailed(true));
-  }, []);
 
   const questions = questionnaire?.questions ?? [];
   const question = questions[index];
@@ -100,7 +96,8 @@ export default function useScreening() {
 
   return {
     questionnaire,
-    loadFailed,
+    loadError,
+    reloadQuestionnaire,
     phase,
     index,
     question,

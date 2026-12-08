@@ -1,10 +1,11 @@
 // UserPage (adm-PatientUser ADM-10, adm-DoctorUser ADM-11; UC-04 View User Details, sequence 5.4.4
 // viewUserDetails(userId) → viewProfile()): the profile with its ERD fields and the account. Block
 // shows while the account is active; Update status always. No clinical records here.
-import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { viewUserDetails } from '../../api/users.js';
 import Alert from '../../components/ui/Alert.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import { initials } from '../../lib/format.js';
 import AccountSection from './AccountSection.jsx';
 import ChangeDialogs from './ChangeDialogs.jsx';
@@ -13,19 +14,13 @@ import useStatusChange from './useStatusChange.js';
 
 export default function UserPage() {
   const { userId } = useParams();
-  const [user, setUser] = useState(null);
-  const [failure, setFailure] = useState(null);
+  const { data: user, error, reload } = usePageData(() => viewUserDetails(userId), [userId]);
+  const change = useStatusChange(reload);
 
-  const load = useCallback(() => viewUserDetails(userId)
-    .then(setUser)
-    .catch((error) => setFailure(error.detail ?? 'Could not reach ADDS. Try again.')), [userId]);
-  const change = useStatusChange(load);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  if (!user) return failure && <Alert tone="er" icon="alert">{failure}</Alert>;
+  if (error || !user) {
+    const back = { to: '/admin/users', label: 'Back to users' };
+    return <PageState error={error} onRetry={reload} skeleton="detail" back={back} />;
+  }
   const isDoctor = user.role === 'DOCTOR';
   return (
     <>

@@ -1,5 +1,6 @@
 // Form state for the password and profile forms: values, per-field errors (ERR-14 pattern: the
-// control turns red and the message shows under it) and a bind() for each control.
+// control turns red and the message shows under it), a bind() for each control and whether anything
+// differs from the starting values (for the unsaved-changes dialog).
 import { useState } from 'react';
 import { controlClass } from '../components/ui/Field.jsx';
 
@@ -31,5 +32,7 @@ export default function useForm(initial) {
     setErrors({});
   };
 
-  return { values, errors, setErrors, bind, check, reset };
+  const dirty = Object.keys(initial).some((name) => values[name] !== initial[name]);
+
+  return { values, errors, setErrors, bind, check, reset, dirty };
 }

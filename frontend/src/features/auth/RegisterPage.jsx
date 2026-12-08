@@ -1,8 +1,10 @@
 // RegisterPage (auth-RegisterPatient/Doctor and their step 2, AUTH-09a to AUTH-12; UC-02,
-// sequence 5.4.2). The patient step 2 has Back; the doctor step 2 board has only Submit.
+// sequence 5.4.2). The patient step 2 has Back; the doctor step 2 board has only Submit. Leaving
+// with anything typed asks first (cmp-Dialogs2, decided 8 Dec 2026).
 import { Navigate, useParams } from 'react-router-dom';
 import AuthLayout from '../../components/layout/AuthLayout.jsx';
 import StepBar from '../../components/ui/StepBar.jsx';
+import UnsavedChanges from '../../components/ui/UnsavedChanges.jsx';
 import AccountStep from './AccountStep.jsx';
 import DoctorDetailsStep from './DoctorDetailsStep.jsx';
 import PatientDetailsStep from './PatientDetailsStep.jsx';
@@ -17,6 +19,7 @@ function RegisterForm({ role }) {
   return (
     <AuthLayout>
       <form className="auth-form" noValidate onSubmit={form.submit}>
+        <UnsavedChanges when={form.dirty} />
         <StepBar steps={STEPS} current={form.step} />
         {form.step === 0 && <AccountStep form={form} title={form.config.title} />}
         {form.step === 1 && <Details form={form} />}

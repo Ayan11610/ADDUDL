@@ -5,10 +5,10 @@ import { Link } from 'react-router-dom';
 import { patientDashboard } from '../../api/dashboard.js';
 import useAuth from '../../auth/useAuth.js';
 import Icon from '../../components/ui/Icon.jsx';
+import PageState from '../../components/ui/PageState.jsx';
 import { formatDayMonth } from '../../lib/format.js';
 import { riskOf } from '../screening/labels.js';
 import ActivityList from './ActivityList.jsx';
-import LoadState from './LoadState.jsx';
 import NewPatientDashboard from './NewPatientDashboard.jsx';
 import StatTile from './StatTile.jsx';
 import StepBar from './StepBar.jsx';
@@ -17,9 +17,9 @@ import useDashboard from './useDashboard.js';
 
 export default function PatientDashboard() {
   const { user } = useAuth();
-  const { data, failed } = useDashboard(patientDashboard);
+  const { data, error, reload } = useDashboard(patientDashboard);
 
-  if (!data) return <LoadState failed={failed} />;
+  if (error || !data) return <PageState error={error} onRetry={reload} skeleton="dashboard" tiles={2} />;
   if (data.is_new) return <NewPatientDashboard fullName={user.full_name} />;
   return (
     <>

@@ -15,7 +15,8 @@ export default function useBooking(doctorId) {
   const [alert, setAlert] = useState(null);
   const [busy, setBusy] = useState(false);
   const [booked, setBooked] = useState(null);
-  const [failed, setFailed] = useState(null);
+  const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
 
   const loadSlots = useCallback(() => doctorSlots(doctorId).then((rows) => {
     setDays(rows);
@@ -32,11 +33,16 @@ export default function useBooking(doctorId) {
         const first = rows.find((row) => row.slots.some((slot) => slot.free));
         setDay((picked) => picked ?? first?.date ?? null);
       })
-      .catch((error) => current && setFailed(error.detail ?? 'Could not reach ADDS. Try again.'));
+      .catch((failure) => current && setError(failure));
     return () => {
       current = false;
     };
-  }, [doctorId, loadSlots]);
+  }, [doctorId, loadSlots, attempt]);
+
+  const retry = () => {
+    setError(null);
+    setAttempt((count) => count + 1);
+  };
 
   const chooseDay = (key) => {
     setDay(key);
@@ -48,9 +54,9 @@ export default function useBooking(doctorId) {
     setAlert(null);
     try {
       setBooked(await bookAppointment({ doctor_id: doctorId, appointment_date: day, time_slot: time, reason }));
-    } catch (error) {
-      setAlert(REFUSED.includes(error.code) ? error.detail : 'Could not reach ADDS. Try again.');
-      if (REFUSED.includes(error.code)) {
+    } catch (failure) {
+      setAlert(REFUSED.includes(failure.code) ? failure.detail : 'Could not reach ADDS. Try again.');
+      if (REFUSED.includes(failure.code)) {
         setTime(null);
         await loadSlots().catch(() => {});
       }
@@ -59,5 +65,5 @@ export default function useBooking(doctorId) {
     }
   };
 
-  return { doctor, days, day, time, reason, alert, busy, booked, failed, chooseDay, setTime, setReason, confirm };
+  return { doctor, days, day, time, reason, alert, busy, booked, error, retry, chooseDay, setTime, setReason, confirm };
 }

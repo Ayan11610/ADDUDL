@@ -2,28 +2,23 @@
 // count (the score is not shown, decided 6 Dec 2026), then the answers. "Duration" is not in the ERD and "Download" is 8th semester (reports); both are left out.
 // A screening whose evaluation was deferred is evaluated again when it is opened (backend). A back
 // button to the history sits where the board's Download was (decided 6 Dec 2026).
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getScreening } from '../../api/screening.js';
-import Alert from '../../components/ui/Alert.jsx';
 import Icon from '../../components/ui/Icon.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import { formatDate } from '../../lib/format.js';
 import StatTile from '../dashboard/StatTile.jsx';
 import { answerText, questionParts, riskOf } from './labels.js';
 
 export default function ScreeningDetailPage() {
   const { screeningId } = useParams();
-  const [screening, setScreening] = useState(null);
-  const [failure, setFailure] = useState(null);
+  const { data: screening, error, reload } = usePageData(() => getScreening(screeningId), [screeningId]);
 
-  useEffect(() => {
-    getScreening(screeningId)
-      .then(setScreening)
-      .catch((error) => setFailure(error.detail ?? 'Could not reach ADDS. Try again.'));
-  }, [screeningId]);
-
-  if (failure) return <Alert tone="er" icon="alert">{failure}</Alert>;
-  if (!screening) return null;
+  if (error || !screening) {
+    const back = { to: '/patient/screening/history', label: 'Back to history' };
+    return <PageState error={error} onRetry={reload} skeleton="detail" back={back} />;
+  }
   return (
     <>
       <div className="hd">

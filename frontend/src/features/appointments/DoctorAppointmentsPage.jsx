@@ -2,13 +2,15 @@
 // Requests (PENDING, with "Accept" = confirmAppointment, sequence 5.4.6), Upcoming (CONFIRMED) and
 // Past (from the date). "Decline" is not built (no such transition in 5.5) and "Type" is not in the
 // ERD. The tabs stay above "No pending requests", as on the verifications page (decided 5 Dec 2026).
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { confirmAppointment, listAppointments } from '../../api/appointments.js';
 import { refreshNavBadges } from '../../components/layout/useNavBadges.js';
 import Alert from '../../components/ui/Alert.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import NameCell from '../../components/ui/NameCell.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import useToast from '../../hooks/useToast.js';
 import { formatDate } from '../../lib/format.js';
 import { failureText, statusOf } from './appointmentLabels.js';
@@ -21,19 +23,11 @@ const TABS = [
 
 export default function DoctorAppointmentsPage() {
   const showToast = useToast();
-  const [rows, setRows] = useState(null);
+  const { data: rows, error, reload } = usePageData(listAppointments, []);
   const [failure, setFailure] = useState(null);
   const [busy, setBusy] = useState(null);
   const [params] = useSearchParams();
   const tab = TABS.find((item) => item.key === params.get('tab')) ?? TABS[0];
-
-  const load = useCallback(() => listAppointments()
-    .then(setRows)
-    .catch(() => setFailure('Could not reach ADDS. Try again.')), []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const accept = async (appointmentId) => {
     setBusy(appointmentId);
@@ -46,10 +40,11 @@ export default function DoctorAppointmentsPage() {
       setFailure(failureText(error));
     }
     setBusy(null);
-    load();
+    reload();
   };
 
-  const shown = rows ? rows.filter(tab.pick) : [];
+  if (error || !rows) return <PageState error={error} onRetry={reload} />;
+  const shown = rows.filter(tab.pick);
   if (tab.newestFirst) shown.reverse();
   const requests = tab.key === 'requests';
 
@@ -59,14 +54,12 @@ export default function DoctorAppointmentsPage() {
         <h1 className="t">{tab.title}</h1>
       </div>
       {failure && <Alert tone="er" icon="alert">{failure}</Alert>}
-      {rows && (
-        <nav className="tabs">
-          {TABS.map((item) => (
-            <Link key={item.key} to={item === TABS[0] ? '' : `?tab=${item.key}`} className={item === tab ? 'on' : ''}>{item.label}</Link>
-          ))}
-        </nav>
-      )}
-      {rows && shown.length === 0 && <EmptyState icon={requests ? 'inbox' : 'calendar'} title={tab.empty} />}
+      <nav className="tabs">
+        {TABS.map((item) => (
+          <Link key={item.key} to={item === TABS[0] ? '' : `?tab=${item.key}`} className={item === tab ? 'on' : ''}>{item.label}</Link>
+        ))}
+      </nav>
+      {shown.length === 0 && <EmptyState icon={requests ? 'inbox' : 'calendar'} title={tab.empty} />}
       {shown.length > 0 && (
         <section className="sec tscroll">
           <table>

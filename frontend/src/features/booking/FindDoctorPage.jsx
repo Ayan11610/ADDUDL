@@ -5,10 +5,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listDoctors, specializations } from '../../api/booking.js';
-import Alert from '../../components/ui/Alert.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import FilterMenu from '../../components/ui/FilterMenu.jsx';
 import Icon from '../../components/ui/Icon.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import DoctorCard from './DoctorCard.jsx';
 
 const SEARCH_DELAY = 300;
@@ -17,26 +18,18 @@ export default function FindDoctorPage() {
   const [search, setSearch] = useState('');
   const [specialization, setSpecialization] = useState('');
   const [options, setOptions] = useState([]);
-  const [doctors, setDoctors] = useState(null);
-  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     specializations().then(setOptions).catch(() => setOptions([]));
   }, []);
 
-  useEffect(() => {
-    let live = true;
-    const timer = setTimeout(() => {
-      listDoctors({ search, specialization })
-        .then((rows) => live && (setDoctors(rows), setFailed(false)))
-        .catch(() => live && setFailed(true));
-    }, SEARCH_DELAY);
-    return () => {
-      live = false;
-      clearTimeout(timer);
-    };
-  }, [search, specialization]);
+  const { data: doctors, error, reload } = usePageData(
+    () => listDoctors({ search, specialization }),
+    [search, specialization],
+    { delay: SEARCH_DELAY, keep: true },
+  );
 
+  if (error || !doctors) return <PageState error={error} onRetry={reload} />;
   const filtered = Boolean(search.trim() || specialization);
   return (
     <>
@@ -61,15 +54,14 @@ export default function FindDoctorPage() {
           onChange={setSpecialization}
         />
       </div>
-      {failed && <Alert tone="er" icon="alert">Could not reach ADDS. Try again.</Alert>}
-      {doctors?.length === 0 && (
+      {doctors.length === 0 && (
         <EmptyState icon="users" title={filtered ? 'No doctors match your search' : 'No doctors available yet'}>
           {filtered && (
             <button type="button" className="btn" onClick={() => { setSearch(''); setSpecialization(''); }}>Clear filters</button>
           )}
         </EmptyState>
       )}
-      {doctors?.length > 0 && (
+      {doctors.length > 0 && (
         <div className="g3">
           {doctors.map((doctor) => <DoctorCard key={doctor.doctor_id} doctor={doctor} />)}
         </div>

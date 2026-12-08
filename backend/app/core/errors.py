@@ -1,4 +1,6 @@
 """API error shape from docs/CONVENTIONS.md: {"detail": "...", "code": "..."} with the right status."""
+import logging
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -10,6 +12,9 @@ _FALLBACK = {
     "int_type": "Enter a number",
     "extra_forbidden": "This field cannot be changed",
 }
+
+
+logger = logging.getLogger(__name__)
 
 
 class ApiError(Exception):
@@ -41,3 +46,14 @@ def register_error_handlers(app: FastAPI) -> None:
             status_code=422,
             content={"detail": "Check the highlighted fields.", "code": "VALIDATION_ERROR", "fields": fields},
         )
+
+    # An unexpected failure answers 500 in the same shape. Caught here rather than by an exception
+    # handler so the response still passes through CORS (added after this in main.py) and the
+    # browser can read it; the app then shows ERR-04 (F15).
+    @app.middleware("http")
+    async def handle_server_error(request: Request, call_next):
+        try:
+            return await call_next(request)
+        except Exception:
+            logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+            return JSONResponse(status_code=500, content={"detail": "Something went wrong.", "code": "SERVER_ERROR"})

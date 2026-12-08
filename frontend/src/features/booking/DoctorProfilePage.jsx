@@ -1,10 +1,10 @@
 // Doctor profile (pat-DoctorProfile PAT-33): name, specialization and PMDC number (license_no), and
 // the next days with free slots (D4), up to six times a day as the board lists a few. Hospital,
 // experience, languages and fee are not in the ERD.
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { doctorProfile } from '../../api/booking.js';
-import Alert from '../../components/ui/Alert.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import { initials } from '../../lib/format.js';
 import { weekdayDate } from './bookingLabels.js';
 
@@ -17,17 +17,12 @@ function timesText(slots) {
 
 export default function DoctorProfilePage() {
   const { doctorId } = useParams();
-  const [doctor, setDoctor] = useState(null);
-  const [error, setError] = useState(null);
+  const { data: doctor, error, reload } = usePageData(() => doctorProfile(doctorId), [doctorId]);
 
-  useEffect(() => {
-    doctorProfile(doctorId)
-      .then(setDoctor)
-      .catch((failure) => setError(failure.detail ?? 'Could not reach ADDS. Try again.'));
-  }, [doctorId]);
-
-  if (error) return <Alert tone="er" icon="alert">{error}</Alert>;
-  if (!doctor) return null;
+  if (error || !doctor) {
+    const back = { to: '/patient/appointments/book', label: 'Back to doctors' };
+    return <PageState error={error} onRetry={reload} skeleton="detail" back={back} />;
+  }
   return (
     <>
       <div className="hd">

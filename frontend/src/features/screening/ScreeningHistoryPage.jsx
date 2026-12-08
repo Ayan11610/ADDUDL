@@ -1,21 +1,17 @@
 // Screening history (pat-ScreeningHistory PAT-11): the patient's screenings, newest first, each
 // opening its read-only detail. A screening still waiting for evaluation shows as Pending.
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { screeningHistory } from '../../api/screening.js';
-import Alert from '../../components/ui/Alert.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import { formatDate } from '../../lib/format.js';
 import { riskOf } from './labels.js';
 
 export default function ScreeningHistoryPage() {
-  const [rows, setRows] = useState(null);
-  const [failed, setFailed] = useState(false);
+  const { data: rows, error, reload } = usePageData(screeningHistory, []);
 
-  useEffect(() => {
-    screeningHistory().then(setRows).catch(() => setFailed(true));
-  }, []);
-
+  if (error || !rows) return <PageState error={error} onRetry={reload} />;
   return (
     <>
       <div className="hd">
@@ -24,9 +20,8 @@ export default function ScreeningHistoryPage() {
           <Link className="btn bp" to="/patient/screening">New screening</Link>
         </div>
       </div>
-      {failed && <Alert tone="er" icon="alert">Could not reach ADDS. Try again.</Alert>}
-      {rows?.length === 0 && <EmptyState icon="list" title="No screenings yet" />}
-      {rows?.length > 0 && (
+      {rows.length === 0 && <EmptyState icon="list" title="No screenings yet" />}
+      {rows.length > 0 && (
         <section className="sec tscroll">
           <table>
             <thead>

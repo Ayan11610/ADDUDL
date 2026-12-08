@@ -2,11 +2,11 @@
 // and age, "Upload scan" (F9, for this patient), the Screening, Scans and Visits tiles on Overview
 // (decided 7 Dec 2026) and the Overview and Scans tabs. Latest result, History, Reports and "Open
 // case" are 8th semester. Only the doctor's own patients open (D11); others get the backend's 403.
-import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useParams } from 'react-router-dom';
 import { patientProfile } from '../../api/patients.js';
-import Alert from '../../components/ui/Alert.jsx';
 import Icon from '../../components/ui/Icon.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import { initials } from '../../lib/format.js';
 import StatTile from '../dashboard/StatTile.jsx';
 import { riskOf } from '../screening/labels.js';
@@ -14,18 +14,12 @@ import { riskOf } from '../screening/labels.js';
 export default function PatientPage() {
   const { patientId } = useParams();
   const { pathname } = useLocation();
-  const [patient, setPatient] = useState(null);
-  const [failure, setFailure] = useState(null);
+  const { data: patient, error, reload } = usePageData(() => patientProfile(patientId), [patientId]);
 
-  useEffect(() => {
-    setPatient(null);
-    setFailure(null);
-    patientProfile(patientId)
-      .then(setPatient)
-      .catch((error) => setFailure(error.detail ?? 'Could not reach ADDS. Try again.'));
-  }, [patientId]);
-
-  if (!patient) return failure && <Alert tone="er" icon="alert">{failure}</Alert>;
+  if (error || !patient) {
+    const back = { to: '/doctor/patients', label: 'Back to patients' };
+    return <PageState error={error} onRetry={reload} skeleton="detail" back={back} />;
+  }
   const onScans = pathname.endsWith('/scans');
   const base = `/doctor/patients/${patient.patient_id}`;
   const facts = [patient.patient_id, patient.gender, patient.age].filter((fact) => fact !== null && fact !== '');

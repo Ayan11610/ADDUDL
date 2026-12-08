@@ -20,13 +20,14 @@ from app.core.errors import register_error_handlers
 
 app = FastAPI(title="ADDS API")
 
+# Error handlers first, so CORS (added last, outermost) also covers the 500 answer.
+register_error_handlers(app)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[get_settings().frontend_origin],
     allow_methods=["*"],
     allow_headers=["Authorization", "Content-Type"],
 )
-register_error_handlers(app)
 
 app.include_router(health.router)
 app.include_router(me.router)

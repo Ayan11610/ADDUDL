@@ -257,9 +257,9 @@ Section 3.3.1 (figs 3.15 to 3.18). Boards: `Main`, `pub-HowItWorks`, `pub-Stages
 
 ## F15 Global states, dialogs, toasts
 Section 4.2. Boards: `err-404`, `err-403`, `err-401`, `err-500`, `err-503`, `err-Offline`, `err-Timeout`, `err-NotFound`, `err-Browser`, `err-FormValidation`, `load-App`, `load-Dashboard`, `load-Table`, `load-Detail`, `load-Inline`, `load-TopBar`, `empty-Pattern`, `empty-SearchNoResults`, `cmp-Dialogs1`, `cmp-Dialogs2`, `cmp-Menus`, `cmp-ListControls`, `cmp-Badges`, `cmp-MobileNav`, `ntf-Toasts`.
-- [ ] Error pages, offline banner, timeouts and "record not found" as designed.
-- [ ] Page loader, top-bar loader and skeletons; unsaved-changes dialog on every form; toasts (except "New notification").
-- [ ] Mobile navigation and every Phase 1 screen usable at phone width. (Done on 6 Dec 2026 for every screen built up to F7: auth, settings, verifications, users, dashboards; later features add their own phone layout.)
+- [x] Error pages, offline banner, timeouts and "record not found" as designed.
+- [x] Page loader, top-bar loader and skeletons; unsaved-changes dialog on every form; toasts (except "New notification"; "Session expires" left to the ERR-19 dialog, to confirm in docs/DECISIONS.md).
+- [x] Mobile navigation and every Phase 1 screen usable at phone width. (Done on 6 Dec 2026 for every screen built up to F7: auth, settings, verifications, users, dashboards; later features add their own phone layout.)
 
 **Claude Code verifies** with Playwright: a wrong URL, another role's URL, the network off and on, slow loading, a failed save, a server error, phone width; compares each with its PNG; checks the matching API errors return the right status and message.
 

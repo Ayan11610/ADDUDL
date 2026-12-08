@@ -2,31 +2,24 @@
 // review (PAT-07), evaluating (PAT-08), then the result (PAT-09), evaluation deferred (PAT-10) or
 // the service unavailable (ERR-07, answers kept for Retry). The intro also links to the patient's
 // earlier screenings once there is one (decided 6 Dec 2026; the board shows only Start screening).
+// Leaving with answers not yet evaluated asks first (cmp-Dialogs2, decided 8 Dec 2026).
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { screeningHistory } from '../../api/screening.js';
-import Alert from '../../components/ui/Alert.jsx';
-import Icon from '../../components/ui/Icon.jsx';
 import CenterState from '../../components/ui/CenterState.jsx';
+import Icon from '../../components/ui/Icon.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import UnsavedChanges from '../../components/ui/UnsavedChanges.jsx';
 import QuestionStep from './QuestionStep.jsx';
 import ReviewAnswers from './ReviewAnswers.jsx';
 import ScreeningResult from './ScreeningResult.jsx';
 import useScreening from './useScreening.js';
 
 const MINUTES = 10;
+const UNSAVED = ['question', 'review', 'unavailable'];
 
-export default function ScreeningPage() {
-  const screening = useScreening();
-  const { questionnaire, loadFailed, phase } = screening;
-  const [hasHistory, setHasHistory] = useState(false);
-
-  useEffect(() => {
-    screeningHistory().then((rows) => setHasHistory(rows.length > 0)).catch(() => {});
-  }, []);
-
-  if (loadFailed) return <Alert tone="er" icon="alert">Could not reach ADDS. Try again.</Alert>;
-  if (!questionnaire) return null;
-
+function Step({ screening, hasHistory }) {
+  const { questionnaire, phase } = screening;
   if (phase === 'question') return <QuestionStep screening={screening} />;
   if (phase === 'review') return <ReviewAnswers screening={screening} />;
   if (phase === 'result') return <ScreeningResult result={screening.result} />;
@@ -60,5 +53,24 @@ export default function ScreeningPage() {
       <button type="button" className="btn bp" onClick={screening.start}><Icon name="arrowRight" />Start screening</button>
       {hasHistory && <Link className="btn" to="/patient/screening/history"><Icon name="clock" />Screening history</Link>}
     </CenterState>
+  );
+}
+
+export default function ScreeningPage() {
+  const screening = useScreening();
+  const [hasHistory, setHasHistory] = useState(false);
+
+  useEffect(() => {
+    screeningHistory().then((rows) => setHasHistory(rows.length > 0)).catch(() => {});
+  }, []);
+
+  if (screening.loadError || !screening.questionnaire) {
+    return <PageState error={screening.loadError} onRetry={screening.reloadQuestionnaire} skeleton="detail" />;
+  }
+  return (
+    <>
+      <UnsavedChanges when={UNSAVED.includes(screening.phase)} />
+      <Step screening={screening} hasHistory={hasHistory} />
+    </>
   );
 }

@@ -1,10 +1,9 @@
-// What a verification tab shows when it has no table: loading (nothing), a failed load (alert) or
-// the empty state (ADM-04 "All caught up" pattern).
-import Alert from '../../components/ui/Alert.jsx';
+// What a verification tab shows when it has no table: the skeleton rows while loading, the failure
+// (PageState) or the empty state (ADM-04 "All caught up" pattern).
 import EmptyState from '../../components/ui/EmptyState.jsx';
+import PageState from '../../components/ui/PageState.jsx';
 
-export default function ListState({ applications, failed, emptyText }) {
-  if (failed) return <Alert tone="er" icon="alert">Could not reach ADDS. Try again.</Alert>;
-  if (!applications) return null;
+export default function ListState({ applications, error, onRetry, emptyText }) {
+  if (error || !applications) return <PageState error={error} onRetry={onRetry} skeleton="rows" />;
   return <EmptyState icon="shield" title={emptyText} />;
 }

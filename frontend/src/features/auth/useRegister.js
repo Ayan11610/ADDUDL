@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { registerDoctor, registerPatient } from '../../api/register.js';
 import { controlClass } from '../../components/ui/Field.jsx';
+import { leaveFreely } from '../../lib/leaving.js';
 import { validateAccount, validateDoctorDetails, validatePatientDetails } from '../../lib/validators.js';
 
 const ACCOUNT = { full_name: '', email: '', password: '' };
@@ -68,6 +69,7 @@ export default function useRegister(role) {
     setFailure(null);
     try {
       await config.send(values);
+      leaveFreely();
       navigate('/register/done', { replace: true, state: { role, email: values.email.trim() } });
     } catch (error) {
       setBusy(false);
@@ -88,5 +90,7 @@ export default function useRegister(role) {
     else submitDetails();
   };
 
-  return { config, step, setStep, values, errors, emailTaken, failure, busy, bind, submit };
+  const dirty = Object.values(values).some((value) => value !== '');
+
+  return { config, step, setStep, values, errors, emailTaken, failure, busy, dirty, bind, submit };
 }

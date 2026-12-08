@@ -7,6 +7,7 @@ import Icon from '../../components/ui/Icon.jsx';
 import ChangeDialogs from './ChangeDialogs.jsx';
 import FilterMenu from '../../components/ui/FilterMenu.jsx';
 import NoUsers from './NoUsers.jsx';
+import PageState from '../../components/ui/PageState.jsx';
 import Pager from '../../components/ui/Pager.jsx';
 import UsersTable from './UsersTable.jsx';
 import useStatusChange from './useStatusChange.js';
@@ -22,9 +23,8 @@ export default function UsersTab({ role }) {
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState(null);
   const [page, setPage] = useState(1);
-  const [reload, setReload] = useState(0);
-  const { result, failed } = useUsers({ role, status, search, page, reload });
-  const change = useStatusChange(() => setReload((count) => count + 1));
+  const { data: result, error, reload } = useUsers({ role, status, search, page });
+  const change = useStatusChange(reload);
 
   const filter = (setter) => (value) => {
     setter(value);
@@ -36,10 +36,10 @@ export default function UsersTab({ role }) {
     setPage(1);
   };
 
+  if (error || !result) return <PageState error={error} onRetry={reload} skeleton="rows" />;
   return (
     <>
       {change.failure && <Alert tone="er" icon="alert">{change.failure}</Alert>}
-      {failed && <Alert tone="er" icon="alert">Could not reach ADDS. Try again.</Alert>}
       <div className="row">
         <label className="sr">
           <Icon name="search" />
@@ -53,14 +53,14 @@ export default function UsersTab({ role }) {
         </label>
         <FilterMenu label="Status" options={STATUS_OPTIONS} value={status} onChange={filter(setStatus)} />
       </div>
-      {result && (result.items.length
+      {result.items.length
         ? (
           <>
             <UsersTable users={result.items} onMore={(user) => change.open(user, 'status')} />
             <Pager page={page} pageSize={result.page_size} total={result.total} onPage={setPage} />
           </>
         )
-        : <NoUsers filtered={Boolean(search.trim() || status)} onClear={clearFilters} />)}
+        : <NoUsers filtered={Boolean(search.trim() || status)} onClear={clearFilters} />}
       <ChangeDialogs change={change} />
     </>
   );

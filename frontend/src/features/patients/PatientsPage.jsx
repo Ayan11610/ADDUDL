@@ -1,14 +1,15 @@
 // My patients (doc-Patients DOC-10, doc-PatientsEmpty DOC-11): the doctor's patients (D11), searched
 // by name or ID, 20 per page. Columns: patient, ID, age, last visit (decided 7 Dec 2026) and Open.
 // "Last result" and the Stage filter are 8th semester.
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listPatients } from '../../api/patients.js';
-import Alert from '../../components/ui/Alert.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import NameCell from '../../components/ui/NameCell.jsx';
+import PageState from '../../components/ui/PageState.jsx';
 import Pager from '../../components/ui/Pager.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import { formatDate } from '../../lib/format.js';
 
 const SEARCH_DELAY = 300;
@@ -16,30 +17,20 @@ const SEARCH_DELAY = 300;
 export default function PatientsPage() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
-  const [result, setResult] = useState(null);
-  const [failed, setFailed] = useState(false);
+  const { data: result, error, reload } = usePageData(
+    () => listPatients({ search, page }),
+    [search, page],
+    { delay: SEARCH_DELAY, keep: true },
+  );
 
-  useEffect(() => {
-    let live = true;
-    const timer = setTimeout(() => {
-      listPatients({ search, page })
-        .then((data) => live && (setResult(data), setFailed(false)))
-        .catch(() => live && setFailed(true));
-    }, SEARCH_DELAY);
-    return () => {
-      live = false;
-      clearTimeout(timer);
-    };
-  }, [search, page]);
-
+  if (error || !result) return <PageState error={error} onRetry={reload} />;
   const searching = Boolean(search.trim());
-  const none = result && result.total === 0;
+  const none = result.total === 0;
   return (
     <>
       <div className="hd">
         <h1 className="t">Patients</h1>
       </div>
-      {failed && <Alert tone="er" icon="alert">Could not reach ADDS. Try again.</Alert>}
       {(!none || searching) && (
         <div className="row">
           <label className="sr">
@@ -59,7 +50,7 @@ export default function PatientsPage() {
           {searching && <button type="button" className="btn" onClick={() => setSearch('')}>Clear search</button>}
         </EmptyState>
       )}
-      {result?.items.length > 0 && (
+      {result.items.length > 0 && (
         <>
           <section className="sec tscroll">
             <table>

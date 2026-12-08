@@ -16,7 +16,8 @@ export default function useReschedule(appointmentId) {
   const [alert, setAlert] = useState(null);
   const [busy, setBusy] = useState(false);
   const [moved, setMoved] = useState(null);
-  const [failed, setFailed] = useState(null);
+  const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
 
   const loadSlots = useCallback((doctorId) => doctorSlots(doctorId).then((rows) => {
     setDays(rows);
@@ -35,11 +36,16 @@ export default function useReschedule(appointmentId) {
           if (current) setDay((picked) => picked ?? first?.date ?? null);
         });
       })
-      .catch((error) => current && setFailed(failureText(error)));
+      .catch((failure) => current && setError(failure));
     return () => {
       current = false;
     };
-  }, [appointmentId, loadSlots]);
+  }, [appointmentId, loadSlots, attempt]);
+
+  const retry = () => {
+    setError(null);
+    setAttempt((count) => count + 1);
+  };
 
   const chooseDay = (key) => {
     setDay(key);
@@ -51,9 +57,9 @@ export default function useReschedule(appointmentId) {
     setAlert(null);
     try {
       setMoved(await rescheduleAppointment(appointmentId, { appointment_date: day, time_slot: time }));
-    } catch (error) {
-      setAlert(failureText(error));
-      if (SLOT_REFUSED.includes(error.code)) {
+    } catch (failure) {
+      setAlert(failureText(failure));
+      if (SLOT_REFUSED.includes(failure.code)) {
         setTime(null);
         await loadSlots(appointment.doctor_id).catch(() => {});
       }
@@ -62,5 +68,5 @@ export default function useReschedule(appointmentId) {
     }
   };
 
-  return { appointment, days, day, time, alert, busy, moved, failed, chooseDay, setTime, confirm };
+  return { appointment, days, day, time, alert, busy, moved, error, retry, chooseDay, setTime, confirm };
 }

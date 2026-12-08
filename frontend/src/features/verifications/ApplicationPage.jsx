@@ -1,10 +1,12 @@
 // ApplicationPage (adm-Application, ADM-05; UC-04 View User Details and Verify Doctor, sequence
 // 5.4.4 verifyDoctor(doctorId)): the application with its ERD fields, then Reject or Approve after
 // a confirmation. Hospital, phone and Documents are not in the ERD and are left out.
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { approveDoctor, getApplication, rejectDoctor } from '../../api/verifications.js';
 import Alert from '../../components/ui/Alert.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import useToast from '../../hooks/useToast.js';
 import { formatDate, initials } from '../../lib/format.js';
 import DecisionDialog from './DecisionDialog.jsx';
@@ -15,18 +17,10 @@ export default function ApplicationPage() {
   const { doctorId } = useParams();
   const navigate = useNavigate();
   const showToast = useToast();
-  const [doctor, setDoctor] = useState(null);
+  const { data: doctor, error, reload } = usePageData(() => getApplication(doctorId), [doctorId]);
   const [failure, setFailure] = useState(null);
   const [confirming, setConfirming] = useState(null);
   const [busy, setBusy] = useState(false);
-
-  const load = useCallback(() => getApplication(doctorId)
-    .then(setDoctor)
-    .catch((error) => setFailure(error.detail ?? 'Could not reach ADDS. Try again.')), [doctorId]);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const decide = async () => {
     setBusy(true);
@@ -39,11 +33,14 @@ export default function ApplicationPage() {
       setConfirming(null);
       setBusy(false);
       // Another admin may have decided first (409): reload, so the buttons go away.
-      load();
+      reload();
     }
   };
 
-  if (!doctor) return failure && <Alert tone="er" icon="alert">{failure}</Alert>;
+  if (error || !doctor) {
+    const back = { to: '/admin/verifications', label: 'Back to verifications' };
+    return <PageState error={error} onRetry={reload} skeleton="detail" back={back} />;
+  }
   return (
     <>
       <div className="hd">

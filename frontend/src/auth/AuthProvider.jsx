@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { getMe } from '../api/me.js';
 import { SESSION_ENDED_EVENT } from '../api/client.js';
 import LoadingScreen from '../components/ui/LoadingScreen.jsx';
+import { leaveFreely } from '../lib/leaving.js';
 import {
   BRAND_LOADER_MIN_MS,
   NETWORK_FAILURE,
@@ -83,6 +84,7 @@ export default function AuthProvider({ children }) {
 
   useEffect(() => {
     const endSession = (event) => {
+      leaveFreely();
       navigate('/login', { replace: true, state: { notice: event.detail } });
       signOut();
     };
@@ -125,6 +127,7 @@ export default function AuthProvider({ children }) {
       logOut: async () => {
         setBusy(true);
         await Promise.all([supabase.auth.signOut({ scope: 'local' }), wait(BRAND_LOADER_MIN_MS)]);
+        leaveFreely();
         setUser(null);
         setBusy(false);
       },

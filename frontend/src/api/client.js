@@ -1,6 +1,9 @@
 // Fetch wrapper for the FastAPI backend: base URL, the Supabase access token and the
-// { detail, code } error shape (docs/CONVENTIONS.md).
+// { detail, code } error shape (docs/CONVENTIONS.md). A request that takes longer than
+// REQUEST_TIMEOUT_MS fails as a NetworkError (ERR-09); any 503 opens ERR-05 (decided 8 Dec 2026).
 import { supabase } from '../auth/supabase.js';
+import { NetworkError, REQUEST_TIMEOUT_MS } from '../lib/loading.js';
+import { reportServerError, trackRequest } from '../lib/serverEvents.js';
 
 // Fired when the backend refuses the session on a later request, so the app signs out
 // (a blocked user's session stops working on their next request, F1).
@@ -22,18 +25,31 @@ export class ApiError extends Error {
   }
 }
 
-// quiet: the caller handles a refused session itself (the login page).
-export async function apiFetch(path, { quiet = false, ...options } = {}) {
+async function send(path, token, options) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    return await fetch(`${import.meta.env.VITE_API_URL}${path}`, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...options.headers,
+      },
+    });
+  } catch (error) {
+    throw controller.signal.aborted ? new NetworkError('timeout') : error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function request(path, quiet, options) {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
-  const response = await fetch(`${import.meta.env.VITE_API_URL}${path}`, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers,
-    },
-  });
+  const response = await send(path, token, options);
+  if (response.status === 503) reportServerError(503);
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
     if (token && ENDED_NOTICES[body.code] && !quiet) {
@@ -43,3 +59,6 @@ export async function apiFetch(path, { quiet = false, ...options } = {}) {
   }
   return body;
 }
+
+// quiet: the caller handles a refused session itself (the login page).
+export const apiFetch = (path, { quiet = false, ...options } = {}) => trackRequest(request(path, quiet, options));

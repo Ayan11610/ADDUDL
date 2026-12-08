@@ -2,25 +2,22 @@
 // with the week's confirmed appointments and the requests marked "Requested" (decided 7 Dec 2026).
 // Each entry opens the appointment. "Availability" is not built (fixed clinic hours). On a weekend
 // the next week opens, as the clinic is closed.
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listAppointments } from '../../api/appointments.js';
-import Alert from '../../components/ui/Alert.jsx';
 import Icon from '../../components/ui/Icon.jsx';
+import PageState from '../../components/ui/PageState.jsx';
+import usePageData from '../../hooks/usePageData.js';
 import { addDays, entryNote, firstWeekday, hoursOf, shortName, weekDays, weekTitle } from './calendarLabels.js';
 
 export default function CalendarPage() {
   const [monday, setMonday] = useState(firstWeekday);
-  const [rows, setRows] = useState(null);
-  const [failed, setFailed] = useState(false);
+  const { data: rows, error, reload } = usePageData(listAppointments, []);
 
-  useEffect(() => {
-    listAppointments().then(setRows).catch(() => setFailed(true));
-  }, []);
-
+  if (error || !rows) return <PageState error={error} onRetry={reload} skeleton="detail" />;
   const days = weekDays(monday);
   const keys = new Set(days.map((day) => day.key));
-  const week = (rows ?? []).filter((row) => row.status !== 'CANCELLED' && keys.has(row.appointment_date));
+  const week = rows.filter((row) => row.status !== 'CANCELLED' && keys.has(row.appointment_date));
   const at = (key, hour) => week.filter((row) => row.appointment_date === key && Number(row.time_slot.slice(0, 2)) === hour);
 
   return (
@@ -35,7 +32,6 @@ export default function CalendarPage() {
           <button type="button" className="btn bi" aria-label="Next week" onClick={() => setMonday(addDays(monday, 7))}><Icon name="arrowRight" /></button>
         </div>
       </div>
-      {failed && <Alert tone="er" icon="alert">Could not reach ADDS. Try again.</Alert>}
       <section className="sec tscroll">
         <div className="wk">
           <div />
