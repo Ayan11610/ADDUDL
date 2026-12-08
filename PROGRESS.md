@@ -50,7 +50,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 **Asked:** full name must take only words (no numbers or special characters); login email must contain @ or be refused.
 **Done:** `fields.check_name` (backend, registration and `PATCH /me`) and `nameError` in `lib/validators.js` (registration, profile, Contact): letters of any alphabet, single spaces. Login and admin login now check the email format first and show "Enter a valid email" on the field (`useLogin.js`, `LoginFields.jsx`). Recorded in docs/DECISIONS.md.
 **Verified by Claude Code:** Playwright: both login pages refuse `ahmed.example.com` without calling Supabase and still show the neutral error for a valid unknown email; registration refuses "Ahmed2 Raza", "Ali-Khan", "Dr. Sana" and accepts "Ahmed Raza"; Contact refuses a name with digits. API: registration (patient and doctor) and `PATCH /me` return 422 "Use letters only"; a valid name is saved with extra spaces trimmed. All 4 existing account names pass the rule. Temporary patient removed. Not opened in the browser: the profile edit form (it uses the same frontend rule as registration).
-**Git:** committed (Restrict names to letters and check login email), not pushed.
+**Git:** committed (Restrict names to letters and check login email), pushed to origin/main (8 Dec 2026).
 
 ### 2026-12-08 (PKT) · Muhammad Yahya · F16
 
@@ -67,7 +67,7 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - Demo and test accounts removed from Supabase; the team's own six scans (6 and 7 Dec) left untouched.
 **Plan check:** F16 criteria 2 to 5 ticked. Criterion 1 partly (bucket and CORS done; HTTPS and headers with deployment). Criterion 6 (deployment) open.
 **Next:** set `DEMO_PASSWORD` in `backend/.env`, run `python -m app.scripts.seed_demo`, upload real MRI images as Ahmed. Team approves `docs/LEGAL-TEXT.md`. Deployment when the team is ready. Then the after-Phase-1 list (doctor Decline, doctor view of cancelled appointments).
-**Git:** committed (Add demo seed and close public table access), not pushed.
+**Git:** committed (Add demo seed and close public table access), pushed to origin/main (8 Dec 2026).
 
 ### 2026-12-08 (PKT) · Muhammad Yahya · F14
 
