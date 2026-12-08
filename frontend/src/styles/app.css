@@ -18,5 +18,8 @@
 @import './booking.css';
 @import './appointments.css';
 @import './states.css';
+@import './site.css';
+@import './site-pages.css';
+@import './site-mobile.css';
 @import './mobile.css';
 @import './responsive.css';

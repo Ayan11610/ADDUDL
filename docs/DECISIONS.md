@@ -10,11 +10,28 @@ This file records what the team has decided and what is still open. Where a deci
 
 | ID | Question | Options | Recommendation | SRDS impact | Needed by |
 | --- | --- | --- | --- | --- | --- |
-| D9 | Contact form (PUB-08) with no table to store messages | A: "Send message" opens the user's email app addressed to the support email, with the form text filled in. B: show contact details only and leave out the form. | A | None | F14 |
 | D12 | How AD appears in results and reports under dataset Option B (`docs/DATASET.md`) | Its own label, or reported as the most advanced stage | Decide in the 8th semester | Deviation noted in the final report | 8th |
-| D17 | Text of the Disclaimer, Privacy and Terms pages | The boards hold placeholder clauses ("Short clause text."). The team writes the text, or Claude Code drafts it from the SRDS (4.2.1.3 decision support, 4.3 security and privacy) for the team to approve. | Claude Code drafts from the SRDS; the team approves before F14 is marked done | None | F14 |
 
 ## Decided
+
+### F14 Public website, 8 Dec 2026 (decided by Muhammad Yahya)
+
+- **D9 Contact form: option A.** "Send message" opens the visitor's email app addressed to the support email, with the name, email and message filled in. Nothing is stored and no backend endpoint is added.
+- **Support email: `adds.cuiwah@gmail.com`.** Used by the D9 contact form, the Contact page details and the legal pages, in place of the board's `support@adds.pk`.
+- **D17 Legal page text: Claude Code drafts from the SRDS.** Draft in `docs/LEGAL-TEXT.md` (8 Dec 2026). The team approves it before F14 is marked done.
+- **Contact page:** shows Email (`adds.cuiwah@gmail.com`) and Address only; the board's placeholder phone row is left out.
+- **FAQ answers:** the board has questions only. Claude Code drafts short answers in `docs/LEGAL-TEXT.md`, approved with the legal text. Answers about analysis time and reports say they come in a later release.
+- **Cookie banner:** Accept hides it and remembers the choice in the browser only. Settings opens the Privacy policy (ADDS stores only the sign-in session and this choice, so there is nothing to switch off).
+- **Footer on public pages:** the existing auth-page footer look, with "© 2026 ADDS · Disclaimer · Privacy · Terms", so the legal pages can be reached (the public boards have no footer).
+- **Applied by Claude Code with these answers (to confirm):**
+  - The footer also links **About**: the board's navigation has no About item, so it could not be reached otherwise.
+  - The marketing examples are kept as drawn, as static content, on the landing page (SCREENS.md note), How it works, For doctors and About: the sample result card, the example output bars, the sample case table and "Four-stage deep learning model". None of it is a real record and nothing is predicted.
+  - Buttons into the app: "Get started" opens the role choice, "Start screening" opens the patient screening, "Apply as doctor" opens doctor registration, and a doctor's Book or name opens the patient booking pages. Signed-out visitors go to login first (the page is not remembered, decided 5 Dec 2026).
+  - `/` now shows the landing page to everyone, signed in or not. The auth pages' logo, "Back to home" and 404 "Go home" (when signed out) lead there.
+  - The public Find a doctor uses the same list as the patient's page (search and Specialty; City left out, decided 6 Dec 2026).
+  - The contact email's subject is "ADDS contact: <name>", and its body is the message, then the name and email. The message is capped at 1,500 characters because some email apps cut off long mail links. The form asks before leaving with typed text, like every other form.
+  - The legal pages say "Updated 8 Dec 2026" (the draft date), in place of the board's "1 Nov 2026".
+  - Below 1200 px the navigation folds into a menu button; below 1024 px the grids stack. The boards are desktop only.
 
 ### F15 Global states, 8 Dec 2026 (decided by Muhammad Yahya)
 

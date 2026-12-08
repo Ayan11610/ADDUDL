@@ -1,6 +1,7 @@
 // Outline icons copied from the board HTML (24px grid, 1.8px stroke; design-guidelines.md).
 const PATHS = {
   home: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
+  brain: <path d="M12 5a3 3 0 0 0-5.6 1.4A3.3 3.3 0 0 0 4 9.7c0 .9.3 1.7.9 2.3A3.3 3.3 0 0 0 7 18.3 2.9 2.9 0 0 0 12 20zM12 5a3 3 0 0 1 5.6 1.4A3.3 3.3 0 0 1 20 9.7c0 .9-.3 1.7-.9 2.3a3.3 3.3 0 0 1-2.1 6.3A2.9 2.9 0 0 1 12 20" />,
   list: <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />,
   arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,

@@ -26,7 +26,7 @@ The team works one person at a time. This file is committed together with the co
 | F11 | 2 | Find a doctor and booking | Done | 2026-12-06 Muhammad Yahya |
 | F12 | 2 | Appointments | Done | 2026-12-07 Muhammad Yahya |
 | F13 | 2 | Doctor: my patients | Done | 2026-12-07 Muhammad Yahya |
-| F14 | Site | Public website | Not started | |
+| F14 | Site | Public website | Built; legal and FAQ text waits for team approval | 2026-12-08 Muhammad Yahya |
 | F15 | All | Global states, dialogs, toasts | Done | 2026-12-08 Muhammad Yahya |
 | F16 | All | Hardening, demo data, deployment dry run | Not started | |
 
@@ -38,13 +38,64 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 
 - Database exposure without RLS (decided 5 Dec 2026): before deployment, choose how to stop the anon key reaching the tables through Supabase's REST API (for example revoke the anon and authenticated grants on the public tables, or turn off the Data API in the Supabase dashboard).
 - AD8 wording (D1, 6 Dec 2026): confirm permission and attribution for the official AD8 wording; neutral wording is seeded until then.
-- D17 (legal page text) before F14.
+- D17 legal text (8 Dec 2026): the team approves the draft in `docs/LEGAL-TEXT.md` before F14 is marked done. Support email decided: `adds.cuiwah@gmail.com`.
 - Doctor "Decline" for appointment requests (raised 7 Dec 2026 by Muhammad Yahya): left out for now; revisit after all Phase 1 features. It would be PENDING → CANCELLED by the doctor (no new state), but it reverses the 30 Nov "no decline" decision, so both developers decide.
 - Doctor's view of appointments a patient cancelled (raised 7 Dec 2026 by Muhammad Yahya): left out for now; revisit after all Phase 1 features. Today they just leave the doctor's lists and calendar. Catch: under D5 a reschedule also leaves a CANCELLED row and the ERD has no field to tell "cancelled" from "moved", so the two would mix.
 - Supabase password policy (decided 5 Dec 2026): **Ayan** runs `python -m app.scripts.apply_auth_emails` in `backend/` (needs `SUPABASE_ACCESS_TOKEN`, only in Ayan's `.env`) so the reset page enforces the stronger rules too.
 - Dataset open actions (`docs/DATASET.md`) are for the team and the supervisor; they do not block Phase 1.
 
 ## Log
+
+### 2026-12-08 (PKT) · Muhammad Yahya · F14
+
+**Asked:** build F14 now; do not push. Decided: support email `adds.cuiwah@gmail.com`. Contact page without the placeholder phone. Claude Code drafts the FAQ answers. Cookie Settings opens the Privacy policy. Public pages get the auth-style footer.
+**Done:**
+- `features/site/` (16 files):
+  - `SiteLayout.jsx`: pill navigation, footer, phone menu.
+  - `CookieBanner.jsx`: the choice is kept in the browser's localStorage only.
+  - `HomePage.jsx`, `HowItWorksPage.jsx`, `StagesPage.jsx`, `AboutPage.jsx` and `ForDoctorsPage.jsx`, with `stages.js`, `StageMark.jsx` and `ExampleBars.jsx`.
+  - `FaqPage.jsx`, an accordion.
+  - `ContactPage.jsx`, which opens a mail link (D9 option A), and `ContactSentPage.jsx`.
+  - `LegalPage.jsx` with `siteText.js` (the D17 and FAQ text) and `PublicFindDoctorPage.jsx`.
+- `booking/DoctorDirectory.jsx`: the doctor list, now shared by the patient and public Find a doctor pages.
+- Routes: `/` now opens the landing page, not login. New addresses: `/how-it-works`, `/stages`, `/about`, `/for-doctors`, `/find-a-doctor`, `/faq`, `/contact`, `/contact/sent`, `/disclaimer`, `/privacy`, `/terms`.
+- Smaller changes:
+  - `validateContact` in `lib/validators.js`.
+  - A `brain` icon.
+  - `.av.a3` in `tables.css`.
+  - `UnsavedChanges` no longer shows the browser prompt when the app lets a navigation pass.
+  - New styles: `styles/site.css`, `site-pages.css` and `site-mobile.css`.
+- `docs/LEGAL-TEXT.md`: the FAQ answers were added. The Privacy "Your rights" text now matches the access rule: a doctor sees a patient only after a confirmed appointment.
+
+**Verified by Claude Code:** my own backend on port 8001 and a built frontend on port 5174 (yours on 8000 and 5173 were not touched). Both were stopped afterwards and the ports checked free.
+- **Screens:** every public page compared with its board at 1440 px. They match apart from the decided changes (footer, no phone row, real doctors, Updated date). Board differences found on the first pass were fixed and rechecked: the menu button showing on desktop, small card icons, card padding and FAQ text size. At 390 px and 900 px there is no sideways scroll on any page.
+- **Playwright 44/44** (38 passed on the first run; the 6 failures were script mistakes, fixed and rerun):
+  - Cookie banner: shown first; Settings opens Privacy; Accept hides it and is remembered after reload.
+  - Every navigation link and its active pill; the four footer links.
+  - Log in, Get started, Start screening and Apply as doctor go to the right pages; signed-out visitors land on login.
+  - The auth logo and Help, 404 and Go home.
+  - FAQ: answers open and close, one at a time.
+  - Contact: errors for an empty form and a bad email; the unsaved dialog; Send builds the mail link to `adds.cuiwah@gmail.com` with the right subject and body, then shows "Message sent" without a leave prompt; Back to home.
+  - Public Find a doctor loads signed out; search with no match and Clear filters; Book goes to login.
+  - The phone menu opens, shows the links and closes after a choice.
+  - No page errors.
+- **API:** `GET /doctors` and `/doctors/specializations` answer 200 without login; a doctor's profile and slots answer 401.
+- **Not checked:** the public pages while signed in.
+- **After the checks:** the CSS was split into three files to stay under 250 lines. The build passes and the rule order is unchanged.
+
+**Decisions:** recorded in docs/DECISIONS.md ("F14 Public website, 8 Dec 2026"), with the rules applied by Claude Code to confirm.
+**Plan check:** F14 criteria 1 and 2 ticked. Criterion 3 stays open: D9 is done, and the D17 legal and FAQ text waits for team approval.
+**Git:** committed as "Add public website and cookie banner" (not pushed; the user said not to push).
+**Next:** the team approves `docs/LEGAL-TEXT.md` (then tick F14 criterion 3); then F16.
+
+### 2026-12-08 (PKT) · Muhammad Yahya · F15 commit, D9, D17
+
+**Asked:** commit F15; D9 option A; Claude Code drafts the D17 legal text.
+**Done:** F15 committed as `8f3a9fb` (Add global error, loading and unsaved states). D9 and D17 recorded in docs/DECISIONS.md ("F14 Public website"). Legal text drafted in `docs/LEGAL-TEXT.md`: Disclaimer, Privacy and Terms, five clauses each.
+**Verified by Claude Code:** no code changed. The draft only describes what ADDS stores and does (ERD fields, roles, HTTPS, private storage, no self-service export or deletion).
+**Git:** F15 committed; F12, F13 and F15 not pushed. The D9/D17 doc changes are not committed.
+**Support email:** `adds.cuiwah@gmail.com` (Muhammad Yahya), replacing the board's `support@adds.pk`.
+**Next:** the team approves `docs/LEGAL-TEXT.md`; then build F14.
 
 <!--
 Copy this block for each new entry, newest first.

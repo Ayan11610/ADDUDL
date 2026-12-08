@@ -1,0 +1,226 @@
+/* Public site (Main and the pub-* boards, F14): pill navigation, page area, hero, step and stage
+   cards, FAQ, contact, legal pages and the cookie banner. The boards are desktop only; the smaller
+   layouts below fold the navigation into a menu and stack the grids. */
+.pub {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+}
+
+.pnav {
+  height: var(--h-topbar);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 48px 0;
+  padding: 0 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  flex: none;
+}
+
+.pnav a {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  color: var(--olive);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.pnav a:hover {
+  color: var(--forest);
+  background: var(--canvas);
+}
+
+.pnav a.on {
+  color: var(--forest);
+  background: var(--cream);
+  font-weight: 600;
+}
+
+.pnav .lg {
+  padding-left: 8px;
+}
+
+.pnav a.btn {
+  padding: 0 16px;
+}
+
+.pnav a.bp,
+.pnav a.bp:hover {
+  color: var(--surface);
+  background: var(--primary);
+}
+
+.pnav-links {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+}
+
+.pnav-actions {
+  margin-left: 16px;
+}
+
+.pnav .pnav-menu {
+  display: none;
+}
+
+.pw {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 0;
+  padding: 44px 64px;
+}
+
+.site-foot {
+  padding: 0 64px;
+}
+
+.stage-cn { --stage: var(--ok); }
+.stage-emci { --stage: var(--warn); }
+.stage-mci { --stage: var(--mci); }
+.stage-lmci { --stage: var(--err); }
+
+/* Landing hero (Main) */
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.hero-sub {
+  font-size: 18px;
+}
+
+.hero-stats {
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.hero-stats b {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.hero-stats span {
+  font-size: var(--fs-small);
+}
+
+.sec.hero-card {
+  padding: 8px;
+}
+
+.hero-card-head {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.hero-pred {
+  margin: 6px 0 20px;
+}
+
+.hero-pred span:first-child {
+  font-size: 32px;
+  font-weight: 600;
+  color: #9A6516;
+}
+
+.hero-steps {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* Example output bars and the stage meter */
+.ex-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ex-bars.tight {
+  gap: 0;
+}
+
+.ex-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ex-label {
+  justify-content: space-between;
+  font-size: var(--fs-small);
+}
+
+.ex-label span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.ex-label i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--stage);
+}
+
+.ex-bar .bar div {
+  background: var(--stage);
+}
+
+.m {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--forest);
+}
+
+.m span {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.m b {
+  display: block;
+  width: 5px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.m b.on {
+  background: var(--stage);
+}

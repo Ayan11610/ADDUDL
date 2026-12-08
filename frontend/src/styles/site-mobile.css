@@ -1,0 +1,113 @@
+/* Public site on smaller screens (F14). The boards are desktop only: below 1200 px the navigation
+   folds into a menu button, below 1024 px the grids stack, and phones get tighter spacing. */
+@media (max-width: 1199px) {
+  .pnav {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--h-topbar);
+  }
+
+  .pnav.open {
+    border-radius: var(--radius-panel);
+  }
+
+  .pnav .pnav-menu {
+    display: grid;
+    margin-left: auto;
+  }
+
+  .pnav-links,
+  .pnav-actions {
+    display: none;
+  }
+
+  .pnav.open .pnav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    margin: 0;
+    padding: 4px 0 8px;
+  }
+
+  .pnav.open .pnav-actions {
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 16px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .pnav {
+    margin: 16px 24px 0;
+  }
+
+  .pw {
+    padding: 32px;
+  }
+
+  .site-foot {
+    padding: 0 32px;
+  }
+
+  .hero,
+  .g11 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .steps5,
+  .stages4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cookie {
+    right: 32px;
+    left: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pnav {
+    margin: 12px 12px 0;
+    padding: 0 12px;
+  }
+
+  .pw {
+    padding: 24px 16px;
+    gap: 20px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .site-pitch .t {
+    font-size: 32px;
+  }
+
+  .steps5,
+  .stages4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-split .sec {
+    overflow-x: auto;
+  }
+
+  .site-foot {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 8px 18px;
+    padding: 16px;
+  }
+
+  .cookie {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+}

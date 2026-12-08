@@ -249,9 +249,9 @@ Section 2.4. Boards: `doc-Patients`, `doc-PatientsEmpty`, `doc-Patient`. Depends
 
 ## F14 Public website
 Section 3.3.1 (figs 3.15 to 3.18). Boards: `Main`, `pub-HowItWorks`, `pub-Stages`, `pub-About`, `pub-ForDoctors`, `pub-Faq`, `pub-Contact`, `pub-ContactSent`, `pub-Disclaimer`, `pub-Privacy`, `pub-Terms`, `pub-Cookies`. Depends on: D9, D17.
-- [ ] All pages as designed, with working navigation to login, register and Find a doctor.
-- [ ] Cookie banner: the choice is kept in the browser only.
-- [ ] Contact form behaves as decided in D9 (nothing is stored). Legal text as decided in D17.
+- [x] All pages as designed, with working navigation to login, register and Find a doctor.
+- [x] Cookie banner: the choice is kept in the browser only.
+- [ ] Contact form behaves as decided in D9 (nothing is stored). Legal text as decided in D17. (D9 done; the D17 text in docs/LEGAL-TEXT.md is built in and waits for team approval.)
 
 **Claude Code verifies:** opens every page at desktop and phone width with Playwright, follows every link, compares with the PNGs.
 

@@ -1,6 +1,6 @@
-// Route table. The public site (F14) takes over "/" later; until then it opens the login page.
+// Route table: the public site (F14) under its own frame, the sign-in pages, then each role's area.
 // Any address the app does not have shows ERR-01, inside a role's area too (after its sign-in check).
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { Outlet, Route, Routes } from 'react-router-dom';
 import AppShell from '../components/layout/AppShell.jsx';
 import AdminLoginPage from '../features/auth/AdminLoginPage.jsx';
 import EmailVerifiedPage from '../features/auth/EmailVerifiedPage.jsx';
@@ -15,6 +15,17 @@ import ResetSentPage from '../features/auth/ResetSentPage.jsx';
 import VerifyEmailPage from '../features/auth/VerifyEmailPage.jsx';
 import AdminDashboard from '../features/dashboard/AdminDashboard.jsx';
 import NotFoundPage from '../features/errors/NotFoundPage.jsx';
+import AboutPage from '../features/site/AboutPage.jsx';
+import ContactPage from '../features/site/ContactPage.jsx';
+import ContactSentPage from '../features/site/ContactSentPage.jsx';
+import FaqPage from '../features/site/FaqPage.jsx';
+import ForDoctorsPage from '../features/site/ForDoctorsPage.jsx';
+import HomePage from '../features/site/HomePage.jsx';
+import HowItWorksPage from '../features/site/HowItWorksPage.jsx';
+import LegalPage from '../features/site/LegalPage.jsx';
+import PublicFindDoctorPage from '../features/site/PublicFindDoctorPage.jsx';
+import SiteLayout from '../features/site/SiteLayout.jsx';
+import StagesPage from '../features/site/StagesPage.jsx';
 import DoctorDashboard from '../features/dashboard/DoctorDashboard.jsx';
 import PatientDashboard from '../features/dashboard/PatientDashboard.jsx';
 import PasswordTab from '../features/profile/PasswordTab.jsx';
@@ -124,7 +135,20 @@ const AREAS = [
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route element={<SiteLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/stages" element={<StagesPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/for-doctors" element={<ForDoctorsPage />} />
+        <Route path="/find-a-doctor" element={<PublicFindDoctorPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/contact/sent" element={<ContactSentPage />} />
+        <Route path="/disclaimer" element={<LegalPage key="disclaimer" page="disclaimer" />} />
+        <Route path="/privacy" element={<LegalPage key="privacy" page="privacy" />} />
+        <Route path="/terms" element={<LegalPage key="terms" page="terms" />} />
+      </Route>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route path="/register" element={<RegisterRolePage />} />

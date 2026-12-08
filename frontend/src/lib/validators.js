@@ -94,3 +94,8 @@ export function validateDoctorDetails({ license_no: license, specialization }) {
     specialization: SPECIALIZATIONS.includes(specialization) ? null : 'Required',
   });
 }
+
+// Contact form (PUB-08).
+export function validateContact({ name, email, message }) {
+  return collect({ name: required(name), email: emailError(email), message: required(message) });
+}

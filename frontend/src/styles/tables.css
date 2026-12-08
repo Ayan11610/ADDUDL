@@ -1,5 +1,5 @@
 /* Data tables (adm-Verifications, adm-VerifyHistory and later lists): table rows, the person cell
-   (.who with a small avatar .av.s and its colour .a0 to .a2) and the status chips .s.ok / .s.er. */
+   (.who with a small avatar .av.s and its colour .a0 to .a3) and the status chips .s.ok / .s.er. */
 table {
   width: 100%;
   border-collapse: separate;
@@ -63,6 +63,11 @@ tbody tr:hover td {
 .av.a2 {
   background: var(--sand);
   color: var(--sand-ink);
+}
+
+.av.a3 {
+  background: var(--clay);
+  color: var(--clay-ink);
 }
 
 .s.ok {

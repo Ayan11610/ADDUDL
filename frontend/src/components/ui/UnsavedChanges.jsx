@@ -14,6 +14,7 @@ export default function UnsavedChanges({ when }) {
   useEffect(() => {
     if (!when) return undefined;
     const warn = (event) => {
+      if (leavingFreely()) return;
       event.preventDefault();
       event.returnValue = '';
     };
