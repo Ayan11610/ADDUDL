@@ -45,6 +45,13 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 
 ## Log
 
+### 2026-12-08 (PKT) · Muhammad Yahya · Name and login email rules
+
+**Asked:** full name must take only words (no numbers or special characters); login email must contain @ or be refused.
+**Done:** `fields.check_name` (backend, registration and `PATCH /me`) and `nameError` in `lib/validators.js` (registration, profile, Contact): letters of any alphabet, single spaces. Login and admin login now check the email format first and show "Enter a valid email" on the field (`useLogin.js`, `LoginFields.jsx`). Recorded in docs/DECISIONS.md.
+**Verified by Claude Code:** Playwright: both login pages refuse `ahmed.example.com` without calling Supabase and still show the neutral error for a valid unknown email; registration refuses "Ahmed2 Raza", "Ali-Khan", "Dr. Sana" and accepts "Ahmed Raza"; Contact refuses a name with digits. API: registration (patient and doctor) and `PATCH /me` return 422 "Use letters only"; a valid name is saved with extra spaces trimmed. All 4 existing account names pass the rule. Temporary patient removed. Not opened in the browser: the profile edit form (it uses the same frontend rule as registration).
+**Git:** committed (Restrict names to letters and check login email), not pushed.
+
 ### 2026-12-08 (PKT) · Muhammad Yahya · F16
 
 **Asked:** skip deployment for now and carry on with F16. Decided: demo data by a seed script plus real scans uploaded through the app; secure headers left to deployment; database exposure closed by a migration revoking grants.

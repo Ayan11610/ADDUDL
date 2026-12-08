@@ -1,9 +1,11 @@
-// Field rules for registration, profile and passwords (decided 5 Dec 2026, docs/DECISIONS.md),
+// Field rules for registration, login, profile and passwords (decided 5 Dec 2026, docs/DECISIONS.md),
 // with the AUTH-11 wording. The backend checks the same rules; these only give instant feedback.
 export const GENDERS = ['Male', 'Female'];
 export const SPECIALIZATIONS = ['Neurology', 'Psychiatry', 'Geriatric medicine', 'Radiology', 'General medicine'];
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+// A full name is words of letters only, any alphabet; no digits or symbols (decided 8 Dec 2026).
+const NAME = /^\p{L}+(?: \p{L}+)*$/u;
 // 0 or +92, then the 10-digit mobile number starting with 3 (11 digits in the 0 form); spaces and
 // dashes are ignored. The backend saves it as +92 3XX XXXXXXX (decided 5 Dec 2026).
 const PHONE_PK = /^(?:0|\+92)3\d{9}$/;
@@ -23,6 +25,8 @@ function collect(checks) {
 }
 
 const required = (value) => (String(value).trim() ? null : 'Required');
+const nameError = (name) => required(name)
+  || (!NAME.test(name.trim().split(/\s+/).join(' ')) && 'Use letters only');
 const emailError = (email) => required(email) || (!EMAIL.test(email.trim()) && 'Enter a valid email');
 
 // Password rules (decided 5 Dec 2026), the same as app/schemas/fields.py and Supabase's policy:
@@ -48,7 +52,7 @@ function passwordError(password, email = '') {
 }
 
 export function validateAccount({ full_name: name, email, password }) {
-  return collect({ full_name: required(name), email: emailError(email), password: passwordError(password, email) });
+  return collect({ full_name: nameError(name), email: emailError(email), password: passwordError(password, email) });
 }
 
 export function validateEmail({ email }) {
@@ -74,7 +78,7 @@ const DETAIL_RULES = {
 };
 
 export function validateProfile(role, values) {
-  return collect({ full_name: required(values.full_name), ...DETAIL_RULES[role](values) });
+  return collect({ full_name: nameError(values.full_name), ...DETAIL_RULES[role](values) });
 }
 
 export function validatePatientDetails({ age, gender, contact_no: phone }) {
@@ -97,5 +101,5 @@ export function validateDoctorDetails({ license_no: license, specialization }) {
 
 // Contact form (PUB-08).
 export function validateContact({ name, email, message }) {
-  return collect({ name: required(name), email: emailError(email), message: required(message) });
+  return collect({ name: nameError(name), email: emailError(email), message: required(message) });
 }

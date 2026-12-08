@@ -14,6 +14,11 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### Name and login email rules, 8 Dec 2026 (decided by Muhammad Yahya)
+
+- A full name takes letters only (any alphabet), words separated by spaces; no digits or special characters, so hyphens, apostrophes and dots are refused too. Extra spaces are trimmed. Applies to registration, profile edit and the Contact form, in the frontend and the backend. Message: "Use letters only".
+- The login pages (main and admin console) refuse an email that is not in name@domain form, with "Enter a valid email" under the field, before Supabase is asked. Registration and Forgot password already did.
+
 ### F16 Hardening and demo data, 8 Dec 2026 (decided by Muhammad Yahya)
 
 - **Deployment is skipped for now.** F16 goes on without the host, HTTPS or the dry run; those come back when the team chooses the host.

@@ -3,6 +3,8 @@ decided on 5 Dec 2026 (docs/DECISIONS.md) and use the wording of the AUTH-11 boa
 import re
 
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+# A full name is words of letters only, any alphabet; no digits or symbols (decided 8 Dec 2026).
+NAME = re.compile(r"^[^\W\d_]+(?: [^\W\d_]+)*$")
 # 0 or +92, then the 10-digit mobile number starting with 3 (11 digits in the 0 form).
 PHONE_PK = re.compile(r"^(?:0|\+92)(3\d{9})$")
 PMDC = re.compile(r"^\d{3,6}-[A-Z]$")
@@ -16,6 +18,13 @@ def required(value: str | None) -> str:
     value = (value or "").strip()
     if not value:
         raise ValueError("Required")
+    return value
+
+
+def check_name(value: str | None) -> str:
+    value = " ".join(required(value).split())
+    if not NAME.match(value):
+        raise ValueError("Use letters only")
     return value
 
 

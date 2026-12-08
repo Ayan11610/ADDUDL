@@ -20,6 +20,7 @@ export default function AdminLoginPage() {
         {notice && <Alert tone={notice.tone} icon={notice.icon}>{notice.text}</Alert>}
         <LoginFields
           email={form.email}
+          emailError={form.emailError}
           password={form.password}
           onEmail={form.setEmail}
           onPassword={form.setPassword}

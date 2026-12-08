@@ -11,7 +11,7 @@ class AccountIn(BaseModel):
     email: str
     password: str
 
-    _name = field_validator("full_name")(fields.required)
+    _name = field_validator("full_name")(fields.check_name)
     _email = field_validator("email")(fields.check_email)
 
     @field_validator("password")

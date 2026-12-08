@@ -42,7 +42,7 @@ class ProfileIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     full_name: str | None = None
-    _name = field_validator("full_name")(fields.required)
+    _name = field_validator("full_name")(fields.check_name)
 
 
 class PatientProfileIn(ProfileIn):
