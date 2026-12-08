@@ -14,6 +14,13 @@ This file records what the team has decided and what is still open. Where a deci
 
 ## Decided
 
+### F16 Hardening and demo data, 8 Dec 2026 (decided by Muhammad Yahya)
+
+- **Deployment is skipped for now.** F16 goes on without the host, HTTPS or the dry run; those come back when the team chooses the host.
+- **Demo data:** a seed script, `backend/app/scripts/seed_demo.py`, creates the accounts, screenings and appointments, and can remove them again. The demo password is read from `.env` and never committed. MRI scans are uploaded through the app with real images from the team's dataset; no images are committed or generated for the demo.
+- **Secure headers:** left to deployment, for both frontend and backend.
+- **Database exposure (open since 5 Dec 2026):** an Alembic migration revokes the `anon` and `authenticated` roles' access to ADDS's tables, including tables made later. The backend connects as the database owner, so it is not affected. No tables or columns change.
+
 ### F14 Public website, 8 Dec 2026 (decided by Muhammad Yahya)
 
 - **D9 Contact form: option A.** "Send message" opens the visitor's email app addressed to the support email, with the name, email and message filled in. Nothing is stored and no backend endpoint is added.

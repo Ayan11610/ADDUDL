@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     admin_password: str = ""
     admin_access_level: str = "FULL"
 
+    # Password of the demo accounts made by app/scripts/seed_demo.py (F16).
+    demo_password: str = ""
+
     # Auth emails (D15): Gmail SMTP, applied to Supabase by app/scripts/apply_auth_emails.py
     supabase_access_token: str = ""
     smtp_host: str = "smtp.gmail.com"

@@ -28,7 +28,7 @@ The team works one person at a time. This file is committed together with the co
 | F13 | 2 | Doctor: my patients | Done | 2026-12-07 Muhammad Yahya |
 | F14 | Site | Public website | Built; legal and FAQ text waits for team approval | 2026-12-08 Muhammad Yahya |
 | F15 | All | Global states, dialogs, toasts | Done | 2026-12-08 Muhammad Yahya |
-| F16 | All | Hardening, demo data, deployment dry run | Not started | |
+| F16 | All | Hardening, demo data, deployment dry run | In progress: deployment skipped for now; HTTPS and headers wait for it | 2026-12-08 Muhammad Yahya |
 
 Status values: Not started, In progress, Blocked (say on what), Done (all acceptance criteria met and verified by Claude Code).
 
@@ -36,7 +36,6 @@ Status values: Not started, In progress, Blocked (say on what), Done (all accept
 
 List anything Claude Code asked that has not been answered yet. Remove it once the answer is in `docs/DECISIONS.md`.
 
-- Database exposure without RLS (decided 5 Dec 2026): before deployment, choose how to stop the anon key reaching the tables through Supabase's REST API (for example revoke the anon and authenticated grants on the public tables, or turn off the Data API in the Supabase dashboard).
 - AD8 wording (D1, 6 Dec 2026): confirm permission and attribution for the official AD8 wording; neutral wording is seeded until then.
 - D17 legal text (8 Dec 2026): the team approves the draft in `docs/LEGAL-TEXT.md` before F14 is marked done. Support email decided: `adds.cuiwah@gmail.com`.
 - Doctor "Decline" for appointment requests (raised 7 Dec 2026 by Muhammad Yahya): left out for now; revisit after all Phase 1 features. It would be PENDING → CANCELLED by the doctor (no new state), but it reverses the 30 Nov "no decline" decision, so both developers decide.
@@ -45,6 +44,23 @@ List anything Claude Code asked that has not been answered yet. Remove it once t
 - Dataset open actions (`docs/DATASET.md`) are for the team and the supervisor; they do not block Phase 1.
 
 ## Log
+
+### 2026-12-08 (PKT) · Muhammad Yahya · F16
+
+**Asked:** skip deployment for now and carry on with F16. Decided: demo data by a seed script plus real scans uploaded through the app; secure headers left to deployment; database exposure closed by a migration revoking grants.
+**Done:**
+- `backend/app/scripts/seed_demo.py` and `demo_data.py`: three doctors (Dr. Sana Malik verified, Dr. Usman Ali pending, Dr. Hina Khan rejected) and three patients (Ahmed Raza high + confirmed appointment, Nasreen Akhtar high + requested, Tariq Mehmood low + cancelled), created through the app's own services. No emails sent. `--remove` deletes them with their scans. Needs `DEMO_PASSWORD` in `backend/.env` (added to `.env.example` and `config.py`) and the admin from `seed_admin`.
+- Migration `0011_revoke_public_api_access`: revokes all anon and authenticated rights on the public tables and sequences, also for future tables. Applied to Supabase (head is 0011). Before it they could not read or write already; only REFERENCES, TRIGGER and TRUNCATE were left.
+- `docs/DEMO-SCRIPT.md`: setup, accounts, six steps (modules 1, 3, 4, 2, 11), points to make.
+**Verified by Claude Code (scratch servers 8001/5174, all outside the repo, removed afterwards):**
+- Demo script end to end in Playwright: admin approves Dr. Usman; a new patient screens High with MRI recommended; a PDF is refused and a brain-like PNG uploads; Tariq (Low) sees the upload gate; booking with Dr. Sana; she accepts and opens the patient's scan in the viewer; Dr. Hina gets "Application not approved". 13/14 first run; the one miss was the script counting rows before the list loaded (the same list passed 3/3 later).
+- API, F0 to F13: 78/78 (401/403 per role, blocked token, duplicate email, password rules, PATCH /me limits, verify twice, gate, every scan rejection rule, image access by owner/doctor/others, slot taken, rejected doctor not bookable, every allowed and refused appointment transition, doctor patient ownership).
+- Screens, F1 to F15: 30/30 after fixing 5 script selectors (the pages were right). Dashboards compared with the boards. No sideways scroll at 390 px.
+- Bucket private (`public: false`; public and anon-key URLs refused). No file over 250 lines. No test files; the only images are the logo PNGs.
+- Demo and test accounts removed from Supabase; the team's own six scans (6 and 7 Dec) left untouched.
+**Plan check:** F16 criteria 2 to 5 ticked. Criterion 1 partly (bucket and CORS done; HTTPS and headers with deployment). Criterion 6 (deployment) open.
+**Next:** set `DEMO_PASSWORD` in `backend/.env`, run `python -m app.scripts.seed_demo`, upload real MRI images as Ahmed. Team approves `docs/LEGAL-TEXT.md`. Deployment when the team is ready. Then the after-Phase-1 list (doctor Decline, doctor view of cancelled appointments).
+**Git:** committed (Add demo seed and close public table access), not pushed.
 
 ### 2026-12-08 (PKT) · Muhammad Yahya · F14
 

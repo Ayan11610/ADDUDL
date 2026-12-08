@@ -265,11 +265,11 @@ Section 4.2. Boards: `err-404`, `err-403`, `err-401`, `err-500`, `err-503`, `err
 
 ## F16 Hardening, demo data, deployment dry run
 Sections 4.1 to 4.3.
-- [ ] HTTPS in the deployed setup; secure headers; CORS limited to the frontend origin; the Storage bucket is private.
-- [ ] Demo seed: one admin, three doctors (one pending, one rejected, one verified), patients with low and high screenings, scans, appointments in each status. MRI images are uploaded through the app and never committed.
-- [ ] Claude Code has verified every feature again, F0 to F15; no file over about 250 lines.
-- [ ] No test files, fixtures, test scripts, test dependencies, screenshots or test images in the repository.
-- [ ] A written demo script for the evaluation, one step per module: admin verifies a doctor (1) → patient registers and screens, MRI recommended (1, 3) → patient uploads an MRI (4) → patient books (2) → doctor confirms and opens the patient's scans (2, 4) → data is in Supabase and the bucket is private (11).
+- [ ] HTTPS in the deployed setup; secure headers; CORS limited to the frontend origin; the Storage bucket is private. *(8 Dec 2026: bucket private and CORS limited to `FRONTEND_ORIGIN`, checked; HTTPS and headers wait for deployment, which is skipped for now.)*
+- [x] Demo seed: one admin, three doctors (one pending, one rejected, one verified), patients with low and high screenings, scans, appointments in each status. MRI images are uploaded through the app and never committed.
+- [x] Claude Code has verified every feature again, F0 to F15; no file over about 250 lines.
+- [x] No test files, fixtures, test scripts, test dependencies, screenshots or test images in the repository.
+- [x] A written demo script for the evaluation, one step per module: admin verifies a doctor (1) → patient registers and screens, MRI recommended (1, 3) → patient uploads an MRI (4) → patient books (2) → doctor confirms and opens the patient's scans (2, 4) → data is in Supabase and the bucket is private (11).
 - [ ] Deployment target agreed with the user (ask; likely Vercel for the frontend and Render for the backend) and a dry run done.
 
 **Claude Code verifies:** repeats the checks for F0 to F15; runs the demo script end to end on the deployed build with Playwright; checks HTTPS, headers, CORS and the private bucket; confirms nothing related to testing is in the repository.
